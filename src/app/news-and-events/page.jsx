@@ -12,7 +12,40 @@ import MediaCardSlider from "../components/general/media-card-slider";
 import StudentActivities from "../components/department/student_activities";
 import MomentsGallery from "../components/news_and_events/moments_gallery";
 import { getEventImage } from './[slug]/eventImageOverrides';
-import { EVENT_CALENDAR_SLUGS } from '../lib/localNewsEvents';
+import { EVENT_CALENDAR_SLUGS, REGISTRATION_CLOSED_SLUGS } from '../lib/localNewsEvents';
+
+const MONTH_INDEX = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+
+// An event is upcoming when its date ("23 Nov, 2026") is today or later, or,
+// when it has no date, when the CMS files it under "Upcoming Events".
+function isUpcomingEvent(item) {
+  const m = /(\d{1,2})\s+([A-Za-z]{3})[A-Za-z]*,?\s+(\d{4})/.exec(item.date || '');
+  if (m && MONTH_INDEX[m[2].toLowerCase()] !== undefined) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return new Date(+m[3], MONTH_INDEX[m[2].toLowerCase()], +m[1]) >= today;
+  }
+  return item.category_name === 'Upcoming Events';
+}
+
+// The Event Calendar's "All Categories" dropdown options
+const CALENDAR_CATEGORIES = [
+  {
+    id: 'registrations-open',
+    name: 'Upcoming Events (Registrations Open)',
+    match: (item) => isUpcomingEvent(item) && !REGISTRATION_CLOSED_SLUGS.has(item.slug),
+  },
+  {
+    id: 'registrations-close',
+    name: 'Upcoming Events (Registrations Close)',
+    match: (item) => isUpcomingEvent(item) && REGISTRATION_CLOSED_SLUGS.has(item.slug),
+  },
+  {
+    id: 'event-highlights',
+    name: 'Event Highlights',
+    match: (item) => !isUpcomingEvent(item),
+  },
+];
 
 const placementGalleryImages = [
   // // Training and Placement Cell
@@ -397,7 +430,7 @@ function NewsAndEvents() {
 
 
       {/* 1. Main Filters & List */}
-      <EventCalendar items={calendarItems} departments={departments} categories={categories} />
+      <EventCalendar items={calendarItems} departments={departments} categories={CALENDAR_CATEGORIES} />
 
       {/* 3. Newly Adds (This Week) */}
       {newlyAdds.length > 0 && (

@@ -36,7 +36,9 @@ function images(slug, count, alt) {
   }));
 }
 
-function record({ id, slug, date, heading, shortPara, content, dept = null, photoCount }) {
+// `unit` tags an event to a cell/committee in the Event Calendar's department
+// filter: "Sports", "NCC", "NSS", "DSW", "IQAC" or "CCRC".
+function record({ id, slug, date, heading, shortPara, content, dept = null, unit = null, photoCount }) {
   const imgs = images(slug, photoCount, heading);
   return {
     id,
@@ -61,6 +63,7 @@ function record({ id, slug, date, heading, shortPara, content, dept = null, phot
     category_data: { id: EVENTS_CATEGORY.id, name: EVENTS_CATEGORY.name, slug: "events" },
     department: dept ? dept.id : null,
     department_name: dept ? dept.name : undefined,
+    unit,
     form_category: null,
     form_category_data: null,
     isLocal: true,
@@ -257,6 +260,12 @@ export const EVENT_CALENDAR_SLUGS = new Set([
   ...Object.keys(CMS_EVENT_PATCHES),
   ...EXTRA_CALENDAR_SLUGS,
 ]);
+
+/**
+ * Upcoming events whose registrations have closed. Upcoming events not listed
+ * here show under "Upcoming Events (Registrations Open)" in the Event Calendar.
+ */
+export const REGISTRATION_CLOSED_SLUGS = new Set([]);
 
 const MONTHS = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
 
