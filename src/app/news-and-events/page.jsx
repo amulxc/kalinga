@@ -12,6 +12,7 @@ import MediaCardSlider from "../components/general/media-card-slider";
 import StudentActivities from "../components/department/student_activities";
 import MomentsGallery from "../components/news_and_events/moments_gallery";
 import { getEventImage } from './[slug]/eventImageOverrides';
+import { EVENT_CALENDAR_SLUGS } from '../lib/localNewsEvents';
 
 const placementGalleryImages = [
   // // Training and Placement Cell
@@ -205,9 +206,12 @@ function NewsAndEvents() {
     return [...fromCms, ...staticUpcomingEvents];
   }, [newsItems]);
 
-  // Event Calendar list, minus the events promoted to the Upcoming Events section
+  // Event Calendar list: only the events from the events sheet, minus the
+  // events promoted to the Upcoming Events section
   const calendarItems = useMemo(
-    () => newsItems.filter(item => !eventsHiddenFromCalendar.includes(item.slug)),
+    () => newsItems.filter(item =>
+      EVENT_CALENDAR_SLUGS.has(item.slug) && !eventsHiddenFromCalendar.includes(item.slug)
+    ),
     [newsItems]
   );
 

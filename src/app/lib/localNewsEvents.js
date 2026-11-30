@@ -245,6 +245,19 @@ export const CMS_EVENT_PATCHES = {
   },
 };
 
+/**
+ * Events shown in the News & Events page's Event Calendar: only the ones listed
+ * in the "Events Sheet - Website" sheet. Every CMS event not listed here is
+ * left out. Events added to LOCAL_NEWS_EVENTS or CMS_EVENT_PATCHES appear
+ * automatically; add a slug to EXTRA_CALENDAR_SLUGS to show an untouched CMS event.
+ */
+const EXTRA_CALENDAR_SLUGS = [];
+export const EVENT_CALENDAR_SLUGS = new Set([
+  ...LOCAL_NEWS_EVENTS.map((item) => item.slug),
+  ...Object.keys(CMS_EVENT_PATCHES),
+  ...EXTRA_CALENDAR_SLUGS,
+]);
+
 const MONTHS = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
 
 /** Parses the CMS "23 May, 2026" date format; returns NaN for anything else. */
