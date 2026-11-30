@@ -69,15 +69,19 @@ export default function EnquiryForm() {
             "45 Days - Python and R Programming",
             "45 Days - E-Vehicle",
             "45 Days - Forensic Science",
-            "6 Months - Zoological Techniques",
+            "6 Months - Ecozoology",
             "6 Months - Physics",
             "6 Months - Pharmaceutical Sciences",
-            "6 Months - Interior Design",
-            "6 Months - Fashion Design",
-            "6 Months - Data Science Using R Programming",
             "6 Months - Chemistry",
-            "6 Months - Botany & Microbiology",
-            "6 Months - Biotechnology"
+            "6 Months - Botany",
+            "6 Months - Microbiology",
+            "6 Months - Biotechnology",
+            "6 Months - Artificial Intelligence and Machine Learning",
+            "6 Months - Forensic Science",
+            "6 Months - Electric Vehicle (EV)",
+            "6 Months - EV & Smart Energy Technologies",
+            "6 Months - Conditions Affecting the Strength and Durability of Concrete",
+            "6 Months - Geotechnical Engineering: Soil & Flyash Stabilisation"
         ]
     }
 

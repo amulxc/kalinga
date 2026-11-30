@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { useRouter } from "next/navigation";
 import ProgramCard from "../general/program-card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../general/tab";
 import GlobalArrowButton from "../general/global-arrow_button";
@@ -11,7 +10,6 @@ export default function ProgramsTabs() {
   const [activeTab, setActiveTab] = useState("45Days");
   const [selectedProgram, setSelectedProgram] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const router = useRouter();
 
   // Detailed information for 45 Days programs
   const programs45DaysDetails = {
@@ -128,100 +126,204 @@ export default function ProgramsTabs() {
     }
   };
 
-  // Detailed information for 6 Months programs
+  // Detailed information for 6 Months programs (content from the Jan–June 2027 posters)
+  const programs6MonthsFee = "INR 22,500/-";
   const programs6MonthsDetails = {
-    "Zoological Techniques": {
-      about: "The main objective of this program is to encourage bright and well-motivated students of Kalinga University and other institutions to pursue innovative research and development of project work. This enables the trainees to gain first-hand knowledge, especially working skills with sophisticated instruments frequently used in research setups and in Life Sciences.",
-      advantages: [
-        "Students will be able to collect and analyse samples from biodiversity.",
-        "They will learn to use advanced lab instruments that are used in environmental analysis.",
-        "They will explore how animals, water systems, and soil interact with their surroundings.",
-        "They will be able to use software tools for scientific writing and data analysis work.",
-        "They will actively support scientific studies and participate in research projects.",
-        "They will receive an internship certificate."
+    "Ecozoology": {
+      about: "Explore the world of ecozoology through hands-on training and practical exposure to field research, laboratory techniques, and the study of animal interactions with their environment.",
+      why: [
+        "Learn animal identification, classification, and biodiversity studies",
+        "Gain practical experience in ecological surveys and field sampling",
+        "Understand soil and water analysis and microbial techniques",
+        "Learn ecological data analysis and scientific report writing",
+        "Receive a Certificate of Participation"
+      ],
+      who: [
+        "All UG, PG and PhD students from Zoology and Life Sciences",
+        "Research Scholars",
+        "Interested students from Environmental Science and related academic backgrounds"
       ]
     },
     "Physics": {
-      about: "The main objective of this program is to encourage bright and well-motivated students of Kalinga University and other institutions to pursue innovative research and development of project work.\n\nInternational level research activity, along with hands-on experience in certain aspects of physics (Scientific research, laboratory work, scientific problem solving, and computer programming) for academic credit.",
-      advantages: [
-        "Help the students develop skills and employability competencies.",
-        "It provides an opportunity for students to apply theoretical knowledge acquired in the classroom with the practical application of knowledge required to perform a task.",
-        "It will give them experience of the work environment in the research activities. They will have exposure to concurrent research in the field of material science and astrophysics.",
-        "Apart from theoretical knowledge, participants will learn about statistical tools and techniques required to present the results and outcomes.",
-        "Internships provide students numerous perks: They gain experience, develop skills, make connections, strengthen their resumes, learn about a field, assess their interests & abilities, and land desired jobs."
+      about: "Gain practical exposure to Physics through scientific research, laboratory experiments, and project work, with opportunities to explore specialised fields such as Materials Science and Astrophysics.",
+      why: [
+        "Understand advanced concepts of Physics through practical experiments",
+        "Gain hands-on experience with advanced laboratory instruments",
+        "Learn scientific data collection, analysis, and interpretation",
+        "Learn Python programming for scientific data analysis",
+        "Receive a Certificate of Participation"
+      ],
+      who: [
+        "All UG, PG and PhD students from Physics",
+        "Research Scholars",
+        "Interested students from related academic backgrounds"
       ]
     },
     "Pharmaceutical Sciences": {
-      about: "The main objective of this program is to encourage bright and well-motivated students to pursue innovative research and development of project work. This enables the trainees to gain first-hand knowledge, especially working skills with sophisticated instruments frequently used in research setups in pharmaceutical industries.",
-      advantages: [
-        "Students will learn to operate advanced instruments like HPLC, XRD, Biochemistry Analyser, and more.",
-        "Students will be able to turn their theoretical knowledge into real-time practice with lab experiments.",
-        "They will explore various pharmaceutical areas like Pharmacology, Pharmacognosy, pharmaceutical analysis, and more.",
-        "They will learn the process of preparing and testing different drug dosage forms.",
-        "They will understand animal-based screening techniques.",
-        "They will understand how herbal medicines are prepared in the lab.",
-        "They will receive an internship certificate."
-      ]
-    },
-    "Interior Design": {
-      about: "The primary goal of this program is to encourage bright and motivated students from Kalinga University and other institutions to pursue innovative research and project development. This enables the trainees to gain first-hand knowledge, especially working skills with design techniques frequently used in the interior design industry.",
-      advantages: [
-        "It helps the students develop skills and employability competencies.",
-        "It provides an opportunity for students to apply theoretical knowledge acquired in the classroom with the practical application of knowledge required to perform a task.",
-        "It gives a feel of how their work environment will be when they get employed. Research writing & case studies also give exposure to students on the tools used in the industry.",
-        "Developments of in-hand design process skills enable students to better understand interior design and perform better during interviews. Practical, skilled knowledge is the most important aspect of technology-driven science.",
-        "Internships provide students numerous perks: They gain experience, develop skills, make connections, strengthen their resumes, learn about a field, assess their interests & abilities, and land desired jobs."
-      ]
-    },
-    "Fashion Design": {
-      about: "The main objective of this program is to encourage bright and well-motivated students of Kalinga University and different institutions to pursue innovative research and development of project work. This enables the trainees to gain first-hand knowledge, especially working skills with design techniques frequently used in the Fashion & Apparel industry.",
-      advantages: [
-        "Help the students develop their skills and employability competencies.",
-        "It provides an opportunity for students to apply theoretical knowledge acquired in the classroom with the practical application of knowledge required to perform a task.",
-        "It gives them a feel of how their work environment will be when they get employed. Research writing & case studies also give exposure to students on the tools used in the industry.",
-        "Developments of in-hand design process skills enable students to better understand the fashion and perform better during interviews. Practical, skilled knowledge is the most important aspect of technology-driven science, such as Fashion Design.",
-        "Internships provide students numerous perks: They gain experience, develop skills, make connections, strengthen their resumes, learn about a field, assess their interests & abilities, and land desired jobs."
-      ]
-    },
-    "Data Science Using R Programming": {
-      about: "The main objective of this program is to encourage the bright and well-motivated students of Kalinga University and other institutions to pursue innovative research and development of project work. This enables the trainees to gain first-hand knowledge, especially working skills with sophisticated instruments frequently used in research setups and in Life Sciences.",
-      advantages: [
-        "Participants will learn R Programming fundamentals and effectively manage data using the language.",
-        "They will learn to fetch and clean data from different web sources.",
-        "They will learn to visualise and summarise data using statistical techniques.",
-        "They will learn to create smart reports using R Markdown and Knitr.",
-        "They will learn to analyse data using statistical concepts and real examples.",
-        "They will learn to use GitHub and create visual analytics using ggplot2."
+      about: "Gain hands-on experience in pharmaceutical research through practical training in drug formulation, experimental techniques, and laboratory procedures, while developing skills in pharmaceutical analysis and quality control.",
+      why: [
+        "Learn the fundamentals of drug formulation and development",
+        "Work with advanced pharmaceutical laboratory instruments",
+        "Understand drug testing and quality control procedures",
+        "Develop skills in research, data analysis, and dissertation writing",
+        "Receive a Certificate of Participation"
+      ],
+      who: [
+        "All UG, PG and PhD students from Pharmaceutical Sciences",
+        "Research Scholars",
+        "Interested students from Pharmacy and related disciplines"
       ]
     },
     "Chemistry": {
-      about: "The main objective of this program is to encourage bright and well-motivated students of Kalinga University and other institutions to pursue innovative research and development of project work. This enables the trainees to gain first-hand knowledge, especially working skills with practical techniques frequently used in Chemistry & Industrial Chemistry.",
-      advantages: [
-        "It helps the students develop skills and employability competencies.",
-        "It provides an opportunity for students to apply theoretical knowledge acquired in the classroom to the practical application of knowledge required to perform a task.",
-        "It gives a feel of how their work environment will be when they get employed. Research writing & case studies also expose students to the tools used in the industry.",
-        "The development of the in-hand design process skills enables students to understand Chemistry better and perform better during interviews. Practical, skilled knowledge is the most important aspect of technology-driven science, such as biochemistry, pharmaceutical chemistry, and analytical chemistry."
+      about: "Explore Chemistry through hands-on laboratory training in analytical techniques, chemical synthesis and research, while gaining practical experience with advanced instruments and laboratory procedures.",
+      why: [
+        "Gain hands-on experience in titration and chromatography",
+        "Learn spectrophotometric analysis techniques",
+        "Develop skills in qualitative and quantitative chemical analysis",
+        "Work with advanced instruments like FTIR and HPLC",
+        "Receive a Certificate of Participation"
+      ],
+      who: [
+        "All UG, PG and PhD students from Science backgrounds",
+        "Research Scholars",
+        "Interested students from all academic backgrounds"
       ]
     },
-    "Botany & Microbiology": {
-      about: "The main objective of this program is to encourage bright and well-motivated students of our institution, as well as different institutions, to pursue innovative research and development of project work.",
-      advantages: [
-        "Help the students develop their skills and employability competencies.",
-        "It provides an opportunity for students to apply theoretical knowledge acquired in the classroom with the practical application of knowledge required to perform a task.",
-        "It gives them a feel of how their work environment will be when they get employed. Industrial training also exposes students to the tools used in the industry.",
-        "Developments of in-hand biological science process skills enable students to better understand science and perform better during interviews. As practical, skilled knowledge is the most important aspect of technology-driven science, like Biotechnology or Bioinformatics.",
-        "Internships provide students with numerous perks: They gain experience, develop skills, make connections, strengthen their resumes, learn about a field, assess their interests & abilities and land in desired jobs."
+    "Botany": {
+      about: "Explore the world of plant sciences through hands-on training in plant identification, classification, morphology, anatomy, and physiology.",
+      why: [
+        "Learn plant identification, classification, and specimen preparation",
+        "Gain hands-on experience in microscopy and botanical experiments",
+        "Explore plant tissue culture and phytochemical analysis",
+        "Learn scientific data analysis and research report writing",
+        "Receive a Certificate of Participation"
+      ],
+      who: [
+        "All UG, PG and PhD students from Botany and Life Sciences",
+        "Research Scholars",
+        "Interested students from related academic backgrounds"
+      ]
+    },
+    "Microbiology": {
+      about: "Gain hands-on experience in microbial isolation, cultivation, identification, and characterization, along with practical exposure to laboratory experiments and research work.",
+      why: [
+        "Learn microbial isolation, cultivation, and culture techniques",
+        "Develop skills in microbial identification and biochemical testing",
+        "Perform antimicrobial activity and drug resistance studies",
+        "Understand fermentation, industrial microbiology, and bioremediation",
+        "Receive a Certificate of Participation"
+      ],
+      who: [
+        "All UG, PG and PhD students from Microbiology",
+        "Research Scholars",
+        "Interested students from Biotechnology, Life Sciences, and related disciplines"
       ]
     },
     "Biotechnology": {
-      about: "The main objective of this program is to encourage bright and well-motivated students of Kalinga University and other institutions to pursue innovative research and development of project work. This enables the trainees to gain first-hand knowledge, especially working skills with sophisticated instruments frequently used in research setups and in Life Sciences.",
-      advantages: [
-        "Participants will get complete practical training in advanced lab tools and techniques.",
-        "They will get the opportunity to work on innovative research projects.",
-        "They will explore sustainable and eco-friendly biotech solutions.",
-        "They will learn to formulate products like vitamins and herbal supplements.",
-        "From raw material selection to final testing, they will understand the complete product cycle.",
-        "They will receive an internship certificate."
+      about: "Explore the field of biotechnology through hands-on laboratory training in advanced instruments and techniques, while developing practical skills through research-based projects and activities.",
+      why: [
+        "Hands-on training in DNA isolation and PCR",
+        "Learn gel electrophoresis and molecular techniques",
+        "Gain practical skills in microbial culture",
+        "Work with advanced laboratory instruments",
+        "Receive a Certificate of Participation"
+      ],
+      who: [
+        "All UG, PG and PhD students of Biotechnology",
+        "Research Scholars",
+        "Interested students from all academic backgrounds"
+      ]
+    },
+    "Artificial Intelligence and Machine Learning": {
+      about: "Explore Artificial Intelligence and Machine Learning through hands-on training in Python programming, data analysis and intelligent model development.",
+      why: [
+        "Learn Python programming for AI and ML",
+        "Learn data analysis and visualisation",
+        "Develop skills in deep learning and NLP",
+        "Explore machine learning algorithms and predictive analytics",
+        "Work on a real-world AI & ML capstone project",
+        "Receive a Certificate of Participation"
+      ],
+      who: [
+        "All UG, PG and PhD students of Computer Science",
+        "Research Scholars",
+        "Interested students from all academic backgrounds"
+      ]
+    },
+    "Forensic Science": {
+      about: "Gain practical exposure to forensic science through hands-on training in crime scene investigation, forensic laboratory techniques, evidence examination, and digital forensics.",
+      why: [
+        "Learn biological evidence handling, forensic serology, and toxicology",
+        "Gain hands-on experience in fingerprint analysis",
+        "Explore crime scene investigation and trace evidence analysis",
+        "Develop skills in digital evidence acquisition and cyber forensic tools",
+        "Receive a Certificate of Participation"
+      ],
+      who: [
+        "All UG, PG and PhD students from Forensic Science",
+        "Research Scholars",
+        "Interested students from related academic backgrounds"
+      ]
+    },
+    "Electric Vehicle (EV)": {
+      about: "Explore the future of electric mobility through hands-on training in EV components, battery technologies, and charging systems, while gaining practical knowledge of EV design, simulation, and testing.",
+      why: [
+        "Understand EV architecture, components, and working principles",
+        "Explore electric motors, controllers, and power electronics",
+        "Gain knowledge of EV charging systems and infrastructure",
+        "Learn EV simulation, performance testing, and troubleshooting",
+        "Receive a Certificate of Participation"
+      ],
+      who: [
+        "All UG, PG and PhD students from Engineering and Technology",
+        "Research Scholars",
+        "Interested students from related technical backgrounds"
+      ]
+    },
+    "EV & Smart Energy Technologies": {
+      about: "Gain practical knowledge of electric vehicle technology and smart energy systems through hands-on training in EV fundamentals, battery technologies, and renewable energy applications.",
+      why: [
+        "Understand EV architecture, components, and performance",
+        "Learn about electric motors, power electronics, and regenerative braking",
+        "Understand EV charging, solar integration, and smart energy systems",
+        "Gain exposure to MATLAB/Simulink and EV performance simulation",
+        "Explore battery technologies, BMS, and thermal management",
+        "Receive a Certificate of Participation"
+      ],
+      who: [
+        "All UG, PG and PhD students from Engineering and Technology",
+        "Research Scholars",
+        "Interested students from related technical backgrounds"
+      ]
+    },
+    "Conditions Affecting the Strength and Durability of Concrete": {
+      about: "Explore the factors affecting concrete strength and durability through hands-on training in concrete mix design, material testing, and experimental analysis.",
+      why: [
+        "Learn concrete mix design and material testing",
+        "Gain hands-on experience in concrete casting and curing",
+        "Perform compressive, tensile, and flexural strength tests",
+        "Explore concrete durability and chemical resistance testing",
+        "Receive a Certificate of Participation"
+      ],
+      who: [
+        "All UG, PG and PhD students from Civil Engineering",
+        "Research Scholars",
+        "Interested students from all academic backgrounds"
+      ]
+    },
+    "Geotechnical Engineering: Soil & Flyash Stabilisation": {
+      about: "Explore geotechnical engineering through hands-on training in soil classification, soil testing, and fly ash stabilisation, while gaining practical experience in evaluating soil properties through laboratory tests.",
+      why: [
+        "Learn soil classification and sieve analysis techniques",
+        "Understand soil investigation and ground improvement techniques",
+        "Gain hands-on experience in compaction and CBR testing",
+        "Perform permeability, moisture content, and density tests",
+        "Receive a Certificate of Participation"
+      ],
+      who: [
+        "All UG, PG and PhD students from Civil Engineering",
+        "Research Scholars",
+        "Interested students from related technical backgrounds"
       ]
     }
   };
@@ -240,17 +342,32 @@ export default function ProgramsTabs() {
     { id: 11, title: "Forensic Science", specialization: "Start Date: May | End Date: July", duration: "45 Days", checkEligibilityLink: "#cif-form", applyNowLink: "#cif-form", hideScholarshipLink: true, hideExploreLink: true }
   ];
 
+  // applyNowLink = the "Scan To Register" Google Form on each poster
+  const sixMonthForm = (id) => `https://docs.google.com/forms/d/e/${id}/viewform`;
   const programs6Months = [
-    { id: 1, title: "Zoological Techniques", specialization: "Start Date: Jan | End Date: June", duration: "6 Months", checkEligibilityLink: "#cif-form", applyNowLink: "#cif-form", hideScholarshipLink: true, hideExploreLink: true },
-    { id: 2, title: "Physics", specialization: "Start Date: Jan | End Date: June", duration: "6 Months", checkEligibilityLink: "#cif-form", applyNowLink: "#cif-form", hideScholarshipLink: true, hideExploreLink: true },
-    { id: 3, title: "Pharmaceutical Sciences", specialization: "Start Date: Jan | End Date: June", duration: "6 Months", checkEligibilityLink: "#cif-form", applyNowLink: "#cif-form", hideScholarshipLink: true, hideExploreLink: true },
-    { id: 4, title: "Interior Design", specialization: "Start Date: Jan | End Date: June", duration: "6 Months", checkEligibilityLink: "#cif-form", applyNowLink: "#cif-form", hideScholarshipLink: true, hideExploreLink: true },
-    { id: 5, title: "Fashion Design", specialization: "Start Date: Jan | End Date: June", duration: "6 Months", checkEligibilityLink: "#cif-form", applyNowLink: "#cif-form", hideScholarshipLink: true, hideExploreLink: true },
-    { id: 6, title: "Data Science Using R Programming", specialization: "Start Date: Jan | End Date: June", duration: "6 Months", checkEligibilityLink: "#cif-form", applyNowLink: "#cif-form", hideScholarshipLink: true, hideExploreLink: true },
-    { id: 7, title: "Chemistry", specialization: "Start Date: Jan | End Date: June", duration: "6 Months", checkEligibilityLink: "#cif-form", applyNowLink: "#cif-form", hideScholarshipLink: true, hideExploreLink: true },
-    { id: 8, title: "Botany & Microbiology", specialization: "Start Date: Jan | End Date: June", duration: "6 Months", checkEligibilityLink: "#cif-form", applyNowLink: "#cif-form", hideScholarshipLink: true, hideExploreLink: true },
-    { id: 9, title: "Biotechnology", specialization: "Start Date: Jan | End Date: June", duration: "6 Months", checkEligibilityLink: "#cif-form", applyNowLink: "#cif-form", hideScholarshipLink: true, hideExploreLink: true }
-  ];
+    { title: "Ecozoology", formId: "1FAIpQLSdtKv8NxaXUZpbhLWs2dSoTjq2gUHwq2um0t8GT3s3BxTQkuw" },
+    { title: "Physics", formId: "1FAIpQLSds-QNA6FWnSf9vVS4MUBu0zLKjOYjTkZaVjmjVut8GDlrvDQ" },
+    { title: "Pharmaceutical Sciences", formId: "1FAIpQLSchk1BXjbmPX1mj-HhG_hHiuskY68zxRYMY-JO51Jka91rXjA" },
+    { title: "Chemistry", formId: "1FAIpQLSdMpZIx6-7ZqEyu4d_mT0IJthrI6ziUSm7sjscqUB97SXLtDg" },
+    { title: "Botany", formId: "1FAIpQLSfzK5mpIfvn1pniZUXg-QSBJvWNutsP_QlCR9h3eo8JDYSUog" },
+    { title: "Microbiology", formId: "1FAIpQLSfJTPbfLIF6sZen_50XNgggEsUA0ABqM2ZBFk-iSsPN5JX_qA" },
+    { title: "Biotechnology", formId: "1FAIpQLSehIVtfSHwGzms02XvtDIivyoHTDB5chiATWaBUVDHWV8g9Aw" },
+    { title: "Artificial Intelligence and Machine Learning", formId: "1FAIpQLSe_FJo2wu9pDTln-NIAEax-GXHz2LwMjwx7pt5yT2aPdcjLBw" },
+    { title: "Forensic Science", formId: "1FAIpQLSe1UKrZy_Ka3iLK5HVdNzw6puI_D7v4gm9Ry9SiuUP3_GidOA" },
+    { title: "Electric Vehicle (EV)", formId: "1FAIpQLSc_KmqNOOf0etWk53PiFg3vZnm7UpDZshUiAfboQ2k1cGj6Mg" },
+    { title: "EV & Smart Energy Technologies", formId: "1FAIpQLSe9TdfGwVWHUqcckYPm2N8HVxSLJtwU85XpaYzDtV4Egi8qwQ" },
+    { title: "Conditions Affecting the Strength and Durability of Concrete", formId: "1FAIpQLScIRC7AHy10JHiB9UJh5XPqtqqRJ5EQy4dFODZxpZ9ZKcORWQ" },
+    { title: "Geotechnical Engineering: Soil & Flyash Stabilisation", formId: "1FAIpQLSe9pIuD6rVadlLquHYMbHt_A9lZq7FQuBu_ngilQZ4q5De7fg" }
+  ].map(({ title, formId }, i) => ({
+    id: i + 1,
+    title,
+    specialization: "Start Date: Jan 2027 | End Date: June 2027",
+    duration: "6 Months",
+    checkEligibilityLink: "#cif-form",
+    applyNowLink: sixMonthForm(formId),
+    hideScholarshipLink: true,
+    hideExploreLink: true
+  }));
 
   const handleKnowMore = (program) => {
     setSelectedProgram(program);
@@ -351,18 +468,6 @@ export default function ProgramsTabs() {
                       onCheckEligibility={(program) => {
                         handleKnowMore(program);
                       }}
-                      onApplyNow={(program) => {
-                        if (program.applyNowLink) {
-                          if (program.applyNowLink.startsWith('#')) {
-                            const element = document.querySelector(program.applyNowLink);
-                            if (element) {
-                              element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                            }
-                          } else {
-                            router.push(program.applyNowLink);
-                          }
-                        }
-                      }}
                       onScholarshipsClick={(program) => console.log('Scholarships', program)}
                       onExploreProgramClick={(program) => handleKnowMore(program)}
                     />
@@ -423,6 +528,55 @@ export default function ProgramsTabs() {
                           ))}
                         </ul>
                       </div>
+                    )}
+
+                    {/* 6 Months poster sections */}
+                    {[
+                      ["Why Participate?", details.why],
+                      ["Who Can Participate?", details.who]
+                    ].map(([heading, items]) =>
+                      items && items.length > 0 ? (
+                        <div key={heading}>
+                          <h4 className="text-lg font-semibold text-[var(--button-red)] mb-3">
+                            {heading}
+                          </h4>
+                          <ul className="list-disc list-inside text-gray-700 space-y-2 ml-2">
+                            {items.map((item, index) => (
+                              <li key={index}>{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ) : null
+                    )}
+
+                    {details.why && (
+                      <>
+                        <div>
+                          <h4 className="text-lg font-semibold text-[var(--button-red)] mb-3">
+                            Registration Fees
+                          </h4>
+                          <p className="text-gray-700">{programs6MonthsFee}</p>
+                        </div>
+
+                        <div className="text-gray-700 space-y-1">
+                          <p className="font-semibold">For more information,</p>
+                          <p>
+                            Phone: <a href="tel:+919109179430" className="text-[var(--button-red)] hover:underline">+91-9109179430</a>
+                          </p>
+                          <p>
+                            Email: <a href="mailto:cif@kalingauniversity.ac.in" className="text-[var(--button-red)] hover:underline">cif@kalingauniversity.ac.in</a>
+                          </p>
+                        </div>
+
+                        <a
+                          href={selectedProgram.applyNowLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-block bg-[var(--button-red)] text-white px-5 py-2 rounded-lg font-medium hover:opacity-90"
+                        >
+                          Apply Now
+                        </a>
+                      </>
                     )}
                   </>
                 );
