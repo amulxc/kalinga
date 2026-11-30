@@ -407,7 +407,7 @@ const ICEASREConferencePage = () => {
                     </div>
 
                     <a
-                        href="/brochure/iceasre-2027.pdf"
+                        href="/brochure/iceasre-2027.pdf?v=2026-11-27"
                         target="_blank"
                         rel="noreferrer"
                         className="inline-flex items-center gap-2 rounded-xl bg-[var(--button-red)] px-5 py-3 text-white font-semibold hover:opacity-90 transition"
