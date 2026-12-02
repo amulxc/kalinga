@@ -49,9 +49,16 @@ export default function ProgramCard({
         <div className="mb-4 md:mb-6 md:flex  gap-5">
           {/* Duration */}
           {!program.hideDuration && program.duration && (
-            <p className="whitespace-nowrap">
-              Duration : {program.duration}
-            </p>
+            <div>
+              <p className="whitespace-nowrap">
+                Duration : {program.duration}
+              </p>
+              {program.venue && (
+                <p className="whitespace-nowrap">
+                  Venue : {program.venue}
+                </p>
+              )}
+            </div>
           )}
           {/* Eligibility */}
           {program.eligibility && (

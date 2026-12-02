@@ -363,6 +363,7 @@ export default function ProgramsTabs() {
     title,
     specialization: "Start Date: Jan 2027 | End Date: June 2027",
     duration: "6 Months",
+    venue: "Kalinga University",
     checkEligibilityLink: "#cif-form",
     applyNowLink: sixMonthForm(formId),
     hideScholarshipLink: true,

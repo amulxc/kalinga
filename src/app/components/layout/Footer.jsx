@@ -107,6 +107,7 @@ export default function Footer() {
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/voter-portal">Voter Portal</a></li>
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/careers">Careers</a></li>
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/institution-innovation-council">IIC</a></li>
+                    <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words cursor-pointer" onClick={() => setIsFraudModalOpen(true)}>Fraud Awareness Guidelines</a></li>
 
 
 
@@ -136,6 +137,7 @@ export default function Footer() {
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/other-committees">Other Committees</a></li>
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/national-council-teacher-education">NCTE</a></li>
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/rti">RTI</a></li>
+                    <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="https://www.aicte.gov.in/schemes/students-development-schemes">AICTE Scholarship/Fellowship Schemes</a></li>
 
 
                   </ul>
@@ -144,8 +146,6 @@ export default function Footer() {
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/radio">Kalinga Radio</a></li>
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/podcast">Kalinga Podcast</a></li>
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/kalinga-buzz">Kalinga Buzz</a></li>
-                    <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words cursor-pointer" onClick={() => setIsFraudModalOpen(true)}>Fraud Awareness Guidelines</a></li>
-                    <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="https://www.aicte.gov.in/schemes/students-development-schemes">AICTE Scholarship/Fellowship Schemes</a></li>
                     {/* <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="https://kusis.kalingauniversity.edu.in/" target="_blank" rel="noopener noreferrer">ERP Login</a></li> */}
                   </ul>
 
