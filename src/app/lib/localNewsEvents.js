@@ -6,8 +6,8 @@
  * event detail pages, department/course "Events and Activities" sliders, the
  * IQAC page, etc.) picks them up without any changes of its own.
  *
- * Source: "Events Sheet - Website" (sheet 20.11.2026) and "Events - Website"
- * doc; photos from the matching Drive folders, stored under
+ * Source: "Events Sheet - Website" (sheets 20.11.2026 to 02.12.2026) and the
+ * "Events - Website - 2026" doc; photos from the matching Drive folders, stored under
  * /public/news-and-events/2026-events/<slug>/.
  *
  * Remove an entry once the same event is published in the CMS.
@@ -17,8 +17,10 @@ const IMG = "/news-and-events/2026-events";
 
 // CMS department ids (see /api/departments/)
 const DEPT = {
+  informationTechnology: { id: 1, name: "Faculty of Information Technology" },
   commerceManagement: { id: 4, name: "Faculty of Commerce and Management" },
   science: { id: 5, name: "Faculty of Science" },
+  pharmacy: { id: 6, name: "Faculty of Pharmacy" },
   law: { id: 7, name: "Faculty of Law" },
   technology: { id: 8, name: "Faculty of Technology" },
   education: { id: 9, name: "Faculty of Education" },
@@ -74,6 +76,404 @@ const lawSeminarClosing =
   "Senior judicial officers, including Family Court Judges, Special Judges, Additional Sessions Judges, and Civil Judges, graced the seminar.";
 
 export const LOCAL_NEWS_EVENTS = [
+  // ---- Sheet 01.12.2026 ----
+  record({
+    id: 900015,
+    slug: "ideathon-6-0-successful-completion",
+    date: "23 Nov, 2026",
+    heading: "Successful Completion of Ideathon 6.0 - Business Plan Competition",
+    shortPara: "Round 2 of Ideathon 6.0 - Business Plan Competition successfully concluded.",
+    dept: DEPT.commerceManagement,
+    photoCount: 3,
+    content: `<p>Round 2 of Ideathon 6.0 - Business Plan Competition, organised by the Faculty of Commerce &amp; Management, successfully concluded by bringing together innovators from schools and colleges nationwide. The event was inaugurated and graced by prominent industry leaders: Chief Guest: Ms. Manjusha Parial, Director, ANM Strategic and Management Consultant; Guest of Honour: Mr. Amandeep Singh Bhatia, Founder, GKD and Konsole Group; and Special Guest: Mr. Umesh Bansi, Founder, Orgalife.</p>
+<p>Young innovators presented their business ideas and solutions to contemporary challenges, which were evaluated based on originality, feasibility, market potential, scalability, and practical impact. The competition was conducted in two categories: School Category and College Category.</p>
+<h3>The Winners of the School Category include:</h3>
+<ul>
+  <li><strong>Winner:</strong> Team AutoGST &mdash; Adarsh International School</li>
+  <li><strong>First Runner-Up:</strong> Team Gen-Vibe &mdash; Krishna Public School International, Naya Raipur, Chhattisgarh</li>
+  <li><strong>Second Runner-Up:</strong> Team VoltGuard &mdash; Krishna Public School International, Naya Raipur, Chhattisgarh</li>
+  <li><strong>Business Plan with Potential:</strong>
+    <ul>
+      <li><strong>Team MaaCare:</strong> Krishna Public School International, Naya Raipur, Chhattisgarh</li>
+      <li><strong>Team PHYTOPULSE (Leaf Lingo):</strong> Kaanger Valley Academy, Raipur, Chhattisgarh</li>
+    </ul>
+  </li>
+</ul>
+<h3>The Winners of the College Category include:</h3>
+<ul>
+  <li><strong>Winner:</strong> Team Weavora &mdash; MKSSS&rsquo;s Smt. Hiraben Nanavati Institute of Management and Research for Women, Pune, Maharashtra</li>
+  <li><strong>First Runner-Up:</strong> Team Gyaan Tribe Global &mdash; Symbiosis Institute of Health Sciences, Pune, Maharashtra</li>
+  <li><strong>Second Runner-Up:</strong> Team SaathiVedaIQ &mdash; Symbiosis International University, Pune, Maharashtra</li>
+  <li><strong>Business Plan with Potential:</strong>
+    <ul>
+      <li><strong>Team Shine:</strong> Maharaja Agrasen International College, Raipur, Chhattisgarh</li>
+      <li><strong>Team YUGMA:</strong> MKSSS&rsquo;s Smt. Hiraben Nanavati Institute of Management and Research for Women, Pune, Maharashtra</li>
+    </ul>
+  </li>
+</ul>`,
+  }),
+  record({
+    id: 900016,
+    slug: "global-conference-on-ai-and-legal-governance",
+    date: "20 Nov, 2026",
+    heading: "Two-Day Global Conference on Emerging Trends in Artificial Intelligence: Comparative Approaches of Legal Governance",
+    shortPara: "The Faculty of Law organised a two-day global conference in which participants from India and abroad participated.",
+    dept: DEPT.law,
+    photoCount: 4,
+    content: `<p>The Faculty of Law organised a two-day global conference on Emerging Trends in Artificial Intelligence: Comparative Approaches to Legal Governance, in which participants from India and abroad included judges, academicians, legal professionals, industry experts, researchers, and students. The conference witnessed a total of 528 registrations and 220 research paper presentations across 11 technical sessions. The chief guest of the conference was Hon&rsquo;ble Justice Indira Banerjee, Former Judge of the Supreme Court of India.</p>
+<p>The keynote addresses were delivered by Dr. Pavan Duggal, Senior Advocate, Supreme Court of India, and Prof. Andrii Paziuk, Ukraine, an international law and cybersecurity scholar and Fulbright Fellow. International speakers included Prof. Alfredo M. Ronchi (Italy), Prof. (Dr.) Farhana Helal Mehtab (Bangladesh), and Dr. Sara Jane Fox (United Kingdom). Eminent Indian academicians included Prof. (Dr.) Shashikala Gurpur and Prof. (Dr.) Tabrez Ahmad. Legal and industry perspectives were also shared by Adv. Raunak Rane, Adv. Rodney D. Ryder, Adv. Sameet Gambhir, Mr. Sanjay Kumar Mishra, I.B.S., and Adv. Rupal Vijay Pandey, Principal Associate, CGIAM and Advocate, High Court of Chhattisgarh.</p>
+<p>The inaugural ceremony recognised distinguished industry experts and legal professionals, including Mr. Zoheb Amin, Mr. Sameet Gambhir, Mr. Vijaykanth S., Mr. Nitin Namdeo, Dr. Chandrashekhar Sahu, Ms. Priyal Shrivastava, Adv. Aashutosh Shrivastava, Adv. Hamida Siddique, and Adv. Dr. K. Riju Raj S. Jamwal. The Young Professional Excellence Awards were conferred upon Adv. Prashant Jain and Adv. Shivani Bose.</p>
+<p>In her inaugural address, Justice Indira Banerjee emphasised fairness, transparency, accountability, and human dignity in the responsible adoption of AI. The Conference Abstract Proceedings were also released during the ceremony. A panel discussion was held on &ldquo;Artificial Intelligence, Law and the Future of Governance: Can Regulation Keep Pace with Technological Transformation?&rdquo; in which participants explored the emerging challenges of AI.</p>
+<p>The valedictory ceremony on 21 November 2026 was graced virtually by Hon&rsquo;ble Prof. Dr. (Mrs.) Viney Kapoor Mehra, Former Vice Chancellor, NLU Sonipat and Former Commissioner, State Information Commission, Punjab, as the Chief Guest. The Guests of Honour were Prof. (Dr.) Om Prakash Vyas, Director, IIIT Naya Raipur; Prof. (Dr.) Deepak Kumar Srivastava, Dean and Registrar (I/c), HNLU; and Dr. Satyanarayana Vollala, Associate Professor, IIIT Naya Raipur.</p>
+<p>The conference was organised under the academic leadership of Prof. (Dr.) Azimkhan B. Pathan, Professor and Dean, Faculty of Law. Ms. Ekta Chandrakar, Head of Department (In-Charge) and Assistant Professor of Law, served as the Convenor, supported by Dr. Payal Bohria and Dr. Savyasanchi Pandey, Assistant Professors, as Co-Convenors. Ms. Vishakha Sakharkar, Assistant Professor of Law, served as the Master of Ceremonies for the inaugural and valedictory ceremonies.</p>
+<p>The conference received support from several academic and industry partners, including Zycus, JRD &amp; Partners, Miss Lucy, Law Teachers of India, Cyber Law University, Knowledge Steez, IIIT Naya Raipur, CGIAM, Amritsar Law College, Aditya Law College, SLX Consultants, Shree Vashudev Dental and Implant Clinic, and The Chanakyaa Law Academy.</p>`,
+  }),
+  record({
+    id: 900017,
+    slug: "training-programme-on-good-laboratory-practices",
+    date: "20 Nov, 2026",
+    heading: "Training Programme on Good Laboratory Practices (GLP)",
+    shortPara: "We organised a one-day training programme for laboratory staff working across academic and research laboratories.",
+    dept: DEPT.pharmacy,
+    photoCount: 1,
+    content: `<p>We organised a one-day training programme on Good Laboratory Practices (GLP), aimed at strengthening the technical knowledge of laboratory staff working across academic and research laboratories.</p>
+<h3>The training featured three different technical sessions:</h3>
+<ul>
+  <li><strong>Session I (Fundamentals &amp; Safety):</strong> Conducted by Dr. Shilpi Shrivastava, Professor, Department of Chemistry, this session covered the core principles of GLP, personnel responsibilities, safety protocols, hazard identification, risk mitigation, and the proper use of Personal Protective Equipment (PPE).</li>
+  <li><strong>Session II (Equipment &amp; Waste Management):</strong> Delivered by Dr. Manoj Kumar Nigam, Professor, Department of Electrical Engineering, this session focused on equipment handling, calibration awareness, preventive maintenance, workplace organisation using the 5S methodology, inventory control, and scientific waste management.</li>
+  <li><strong>Session III (Documentation &amp; Emergency Preparedness):</strong> Led by Ms. Rajni Yadav, Assistant Professor, Department of Pharmacy, the final session addressed laboratory documentation, register maintenance, Standard Operating Procedures (SOPs), inventory recordkeeping, emergency response, incident reporting, and assessment practices.</li>
+</ul>
+<p>The initiative also aligned with the United Nations Sustainable Development Goals (SDGs), specifically SDG 3 (Good Health and Well-being), SDG 4 (Quality Education), SDG 9 (Industry, Innovation, and Infrastructure), and SDG 12 (Responsible Consumption and Production). The event concluded with a vote of thanks delivered by Ms. Rajni Yadav, Assistant Professor, Department of Pharmacy.</p>`,
+  }),
+  record({
+    id: 900018,
+    slug: "induction-program-for-bed-students-2026",
+    date: "19 Nov, 2026",
+    heading: "Induction Program for B.Ed. Students",
+    shortPara: "The Faculty of Education organised the &lsquo;First Step &ndash; Induction Programme 2026&rsquo; for first-year B.Ed. students.",
+    dept: DEPT.education,
+    photoCount: 4,
+    content: `<p>The Faculty of Education organised the &lsquo;First Step &ndash; Induction Programme 2026&rsquo; at the University auditorium to welcome the newly admitted first-year B.Ed. students of the 2026&ndash;28 batch. The inaugural ceremony began with a welcome address and a Saraswati Vandana. Institutional leaders conducted the orientation sessions and gave powerful keynote speeches.</p>
+<p>Vice-Chancellor Prof. (Dr.) R. Shridhar motivated students to develop a mindset of lifelong learning; Dr. Monika Sethi, Pro-Vice-Chancellor, encouraged the aspiring teachers to build professional competency and self-confidence; Dr. Sandeep Gandhi, Registrar, walked students through the University&rsquo;s academic structure and campus facilities; and Dr. Rahul Mishra, Controller of Examinations, took a detailed session on academic regulations and institutional guidelines.</p>
+<p>In a special session, Dr. Shraddha Verma emphasised the role of teacher education, professional ethics, and innovative pedagogy in achieving the goals of NEP 2020. Dr. Harsha Sharma, Assistant Professor, Faculty of Education, delivered a formal vote of thanks.</p>`,
+  }),
+  record({
+    id: 900019,
+    slug: "diwali-milan-2026",
+    date: "04 Nov, 2026",
+    heading: "Diwali Milan 2026",
+    shortPara: "We celebrated Diwali Milan 2026 with great enthusiasm and a spirit of togetherness.",
+    unit: "DSW",
+    photoCount: 7,
+    content: `<p>We celebrated Diwali Milan 2026 with great enthusiasm and a spirit of togetherness. The event brought together University leaders, faculty members, and staff for a memorable celebration featuring Saraswati Vandana, singing, dance performance, and poetry recitation.</p>
+<p>A fashion show competition was organised in which Mr. Shubham P. received the title of Mr. Kalinga, and Ms. Vartika Sachan received the title of Miss Kalinga. It also featured a gift distribution ceremony for everyone, recognising their dedication and support for the growth of the institution. The celebration concluded on a joyful note, leaving behind cherished memories among the members of the Kalinga University family.</p>`,
+  }),
+  // Runs September - December 2026 (see eventDateOverrides.js); dated to keep its
+  // place in the sheet's order, between Diwali Milan and the Tobacco-Free campaign.
+  record({
+    id: 900020,
+    slug: "dice-programme-2026",
+    date: "01 Nov, 2026",
+    heading: "Developing Innovation Culture and Entrepreneurship (DICE) Programme",
+    shortPara: "We conducted interactive mentorship sessions for students of PM SHRI Kendriya Vidyalaya, Naya Raipur.",
+    photoCount: 3,
+    content: `<p>We conducted interactive mentorship sessions for students of PM SHRI Kendriya Vidyalaya, Naya Raipur, under the Developing Innovation Culture and Entrepreneurship (DICE) programme - a flagship national initiative by the Ministry of Education (MoE), Department of School Education &amp; Literacy (DoSEL), MoE&rsquo;s Innovation Cell, and the All India Council for Technical Education (AICTE).</p>
+<p>The program covered entrepreneurial skills, field visits &amp; idea creation, Proof of Concepts (PoCs), prototypes and business models, along with the start-up ecosystem and Intellectual Property Rights (IPR) awareness, and an innovation contest. The initiative strengthened the collaboration between Kalinga University and PM SHRI Kendriya Vidyalaya and empowered next-gen innovators and entrepreneurs.</p>`,
+  }),
+  record({
+    id: 900021,
+    slug: "tobacco-free-youth-campaign-4-0",
+    date: "28 Oct, 2026",
+    heading: "Tobacco-Free Youth Campaign 4.0",
+    shortPara: "The campaign aimed at raising awareness about the harmful effects of tobacco consumption among youth.",
+    unit: "DSW",
+    photoCount: 3,
+    content: `<p>We actively supported the Tobacco-Free Youth Campaign (TFYC) 4.0, a nationwide initiative by the Ministry of Health and Family Welfare, Government of India. The campaign aimed at raising awareness about the harmful effects of tobacco consumption among youth.</p>
+<p>The campaign featured street play (Nukkad Natak), which illustrated the social and physical harms of tobacco use. NCC cadets and Young India (YI) volunteers actively participated in the awareness drive, and students and staff took the &ldquo;No Tobacco Online Pledge&rdquo; hosted on the Government of India&rsquo;s MyGov platform.</p>
+<p>The initiative was coordinated by NSS Program Officer Dr. Harsha Sharma, supported by the Dean of Student Welfare (DSW) department, and Chief Proctor Dr. Rupesh Thakur attended as the Chief Guest. The campaign highlighted the University&rsquo;s commitment towards youth empowerment, public health awareness, community engagement and social responsibility.</p>`,
+  }),
+  record({
+    id: 900022,
+    slug: "induction-program-2026",
+    date: "05 Aug, 2026",
+    heading: "Induction Program 2026",
+    shortPara: "We successfully organised the Induction Program 2026 to welcome newly enrolled students.",
+    unit: "DSW",
+    photoCount: 5,
+    content: `<p>We successfully organised the Induction Program 2026 to welcome newly enrolled students. The program began with the lamp lighting ceremony, followed by diverse cultural performances by our students that filled the auditorium with enthusiasm. The program introduced students to the University&rsquo;s faculties, departments, and academic ecosystem. They were also introduced to the important dignitaries and faculty members of different departments, while also allowing them to interact with them.</p>
+<p>Dr. A. Rajshekhar, Professor, Faculty of Arts, and Ms. Abhismita Roy, Assistant Professor, Faculty of Science, hosted the session. Prof. Dr. R. Shridhar, Vice Chancellor, advised students to pursue their education in research and innovation, while Prof. Dr. Monika Sethi Sharma, Pro Vice Chancellor, inspired students with real-world examples through an engaging presentation and gave best wishes for their future academic endeavours. Dr. Sandeep Gandhi, Registrar, highlighted the University&rsquo;s growth over the past 12 years and shared its future academic vision.</p>
+<p>Kalinga University wishes its students the best of luck for the new chapter of their lives.</p>`,
+  }),
+  record({
+    id: 900023,
+    slug: "robotics-bootcamp-for-government-girl-students",
+    date: "03 Aug, 2026",
+    heading: "Robotics Bootcamp for Government Girl Students",
+    shortPara: "We successfully inaugurated a 30-day &ldquo;Robotics Bootcamp for Government Girl Students&rdquo;.",
+    unit: "IQAC",
+    photoCount: 3,
+    content: `<p>We successfully inaugurated a 30-day &ldquo;Robotics Bootcamp for Government Girl Students &ndash; Encourage Them Towards STEM Education&rdquo; at our Centre of Excellence on AI, Robotics &amp; Drones. The bootcamp is being organised with the support of the National Council for Science and Technology Communication (NCSTC), Department of Science &amp; Technology (DST), Government of India, to encourage government school girls to explore the fields of Science, Technology, Engineering and Mathematics through practical exposure to robotics, Arduino programming, electronics, sensors, automation, coding, and emerging technologies.</p>
+<p>Dr. Monika Sethi Sharma, Pro-Vice Chancellor, emphasised that continuous learning, dedication, and self-belief are the keys to success, while Dr. Sandeep Gandhi, Registrar, encouraged the students to learn futuristic skills. The technical sessions of the Robotics Bootcamp were led by Dr. Vijayalaxmi Biradar, Director, IQAC and coordinated by student volunteers Mr. Ashutosh Kumar and Mr. Piyush Srivastava. The program was well coordinated by the IQAC staff members, who assisted with various activities and ensured the smooth commencement of the Robotics Bootcamp.</p>`,
+  }),
+  record({
+    id: 900024,
+    slug: "fdp-on-nanotechnology-2026",
+    date: "27 Jul, 2026",
+    heading: "Faculty Development Programme (FDP) on &ldquo;Nanotechnology - Driving Breakthrough Innovations for Societal Advancement&rdquo;",
+    shortPara: "Over the six days, the FDP featured 10 technical sessions delivered by 8 experts from leading institutions.",
+    dept: DEPT.science,
+    photoCount: 3,
+    content: `<p>The Department of Physics and the Department of Chemistry, Faculty of Science, organised a six-day Faculty Development Programme (FDP) on &ldquo;Nanotechnology - Driving Breakthrough Innovations for Societal Advancement&rdquo; under the AICTE Training and Learning (ATAL) Academy, Government of India. Conducted under the focus area &ldquo;Advanced Materials, Rare Earths and Critical Minerals,&rdquo; a total of 45 faculty members and researchers from 19 institutions across the country actively participated.</p>
+<p>Over the six days, the FDP featured 10 technical sessions delivered by 8 experts from leading institutions. The sessions covered various developments in nanotechnology and their applications in healthcare, energy, electronics, and environmental sustainability. Participants were given practical exposure through training in labs and industry visits, helping them understand real-world industrial applications of nanotechnology. The FDP concluded with a valedictory session, congratulating all the participants on the successful completion of the program.</p>`,
+  }),
+  record({
+    id: 900025,
+    slug: "kalingaconf-2026",
+    date: "24 Jul, 2026",
+    heading: "KalingaConf 2026",
+    shortPara: "The IEEE Student Branch of Kalinga University successfully organised the Kalinga Conference on Communication &amp; Computing (KalingaConf 2026).",
+    unit: "IQAC",
+    photoCount: 4,
+    content: `<p>The IEEE Student Branch of Kalinga University successfully organised the Kalinga Conference on Communication &amp; Computing (KalingaConf 2026). The three-day international conference was technically sponsored by the IEEE Madhya Pradesh Section and brought together researchers, academicians, industry experts, and students from across the world. The conference focused on emerging areas including Communication, Computing, Artificial Intelligence, Computational Intelligence, Blockchain, Internet of Things (IoT), and more. It aimed to provide an international platform for presenting research, exchanging ideas, and promoting interdisciplinary collaboration.</p>
+<p>The delegates were welcomed by Dr. Vijayalaxmi Biradar, Director, IQAC, IEEE Student Branch Counsellor, and General Chair of KalingaConf 2026, who presented an overview of the conference. She acknowledged the contributions of 32+ Session Chairs and 28+ Session Coordinators, who ensured smooth conduct of all technical sessions. Over 2,165 research papers were submitted by researchers across 28+ technical tracks, of which 170 high-quality papers were selected for presentation. The inaugural session concluded with a Vote of Thanks speech delivered by Dr. Anita Verma, Assistant Professor &amp; IQAC Coordinator.</p>`,
+  }),
+  record({
+    id: 900026,
+    slug: "inauguration-of-ultratech-centre-of-excellence",
+    date: "23 Jul, 2026",
+    heading: "Inauguration of UltraTech Centre of Excellence",
+    shortPara: "We inaugurated our 8th Centre of Excellence for Training and Research in collaboration with UltraTech Cement.",
+    dept: DEPT.technology,
+    photoCount: 6,
+    content: `<p>We inaugurated our 8th Centre of Excellence for Training and Research in collaboration with UltraTech Cement. The centre empowers civil engineers with industry-ready skills through industry-relevant technical knowledge, hands-on training, experiential learning, industry interaction, and applied research.</p>
+<p>The inaugural ceremony began with the lamp-lighting ceremony by Chief Guest Shri Yashwant Kumar, Principal Accountant General (AG Office), who emphasised supporting the vision of Atmanirbhar Bharat and Viksit Bharat, and Guest of Honour Shri Sheetanshu Shekhar, General Manager, NABARD, stated that the centre will play an important role in preparing the youth for future industrial challenges. Dr. Sandeep Gandhi, Registrar, Kalinga University, highlighted that the centre will prepare students with technical expertise and futuristic skills.</p>
+<p>The Centre will organise industry-oriented training programs, guest lectures by industry experts, internship and placement support, live industrial projects and case studies, certification programmes, Faculty Development Programmes (FDPs), collaborative research work, industrial visits, conferences, workshops, and seminars.</p>`,
+  }),
+  record({
+    id: 900027,
+    slug: "fdp-on-research-reimagined-2026",
+    date: "20 Jul, 2026",
+    heading: "One-Week Faculty Development Programme on &ldquo;Research Reimagined 2026&rdquo;",
+    shortPara: "It aimed to prepare academicians, research scholars, and postgraduate students with advanced research methodologies.",
+    dept: DEPT.commerceManagement,
+    photoCount: 2,
+    content: `<p>The Faculty of Commerce &amp; Management successfully organised a One-Week Faculty Development Programme (FDP) on &ldquo;Research Reimagined 2026&rdquo;, in association with Ojha Publication and Research House. It aimed to prepare academicians, research scholars, and postgraduate students with advanced research methodologies, AI-enabled research tools, publication strategies, and data analytics.</p>
+<p>The program began with a keynote address by Dr. Georgios Mamanis, International Hellenic University, Greece, who highlighted emerging trends in the evolving dynamics of global research. Eminent experts from leading institutions, including Medicaps University, NMIMS Hyderabad, Sandip University, University of Allahabad, Jaipuria Institute of Management, MIT-WPU Pune, SIIB-Symbiosis, Dayalbagh Educational Institute, SR University, and Symbiosis International University, delivered impactful sessions.</p>`,
+  }),
+  record({
+    id: 900028,
+    slug: "surana-and-surana-judex-4-0-inaugural-ceremony",
+    date: "10 Jul, 2026",
+    heading: "Inaugural Ceremony And Online Preliminary Rounds Of Surana &amp; Surana Judex 4.0 Human Rights Law Moot Court Competition 2026-27",
+    shortPara: "The Faculty of Law successfully inaugurated the Surana &amp; Surana JUDEX 4.0 Human Rights Law Moot Court Competition 2026-27.",
+    dept: DEPT.law,
+    photoCount: 4,
+    content: `<p>The Faculty of Law, in collaboration with Surana &amp; Surana International Attorneys (SSIA), successfully inaugurated the Surana &amp; Surana JUDEX 4.0 Human Rights Law Moot Court Competition 2026-27. Around 26 teams from leading law schools and universities across India participated in the competition.</p>
+<p>Hon&rsquo;ble Justice U.C. Dhyani, Former Judge of the Uttarakhand High Court and Chairman, Uttarakhand Public Service Tribunal, Dehradun, served as the Chief Guest in the inaugural ceremony and emphasised the importance of constitutional values, judicial ethics, and the rule of law in protecting human rights. Mr. Pritam Surana, Partner &ndash; Dispute Resolution and Head, Academic Initiatives, Surana &amp; Surana International Attorneys, encouraged participants to view the competition as an opportunity for learning, collaboration, and professional growth.</p>
+<p>Dr. R. Shridhar, Vice-Chancellor, Dr. Monika Sethi Sharma, Pro Vice-Chancellor, and Prof. (Dr.) Azim Khan B. Pathan, Dean, Faculty of Law, Kalinga University, inspired participants to strengthen their legal knowledge and advocacy skills. The Online Preliminary Rounds I &amp; II were successfully conducted, and 16 teams qualified for the upcoming offline rounds.</p>`,
+  }),
+  record({
+    id: 900029,
+    slug: "international-yoga-day-celebration-2026",
+    date: "21 Jun, 2026",
+    heading: "International Yoga Day Celebration",
+    shortPara: "The Department of Yoga and the Dean of Students&rsquo; Welfare organised the Yoga Day celebration on the campus.",
+    unit: "DSW",
+    photoCount: 5,
+    content: `<p>The Department of Yoga and the Dean of Students&rsquo; Welfare organised the Yoga Day celebration on the campus, in which faculty members and staff actively participated. This year&rsquo;s theme was Yoga for Healthy Ageing. The inaugural session began with speeches by Dr. Sandeep Gandhi, Registrar &amp; Dr. Anjaneyulu Bendi, Dean, Faculty of Science.</p>
+<p>The International Yoga Day began with the chanting of Om and Yogasana performed by Dr. Rajesh Manik, Assistant Professor and Head of the Yoga Department. He explained the benefits of each Yogasana. Meditation was practised by the participants, conducted by Dr. Dhananjay Jain, Assistant Professor of the Yoga Department. In the Yoga Hall, a 30-minute yoga session was conducted. The session inspired everyone to adopt yoga for a healthy and balanced life.</p>`,
+  }),
+  // ---- Sheet 02.12.2026 ----
+  record({
+    id: 900030,
+    slug: "icdiacs-2026-conference",
+    date: "27 Oct, 2026",
+    heading: "3rd International Conference on Digital Intelligence, AI, and Cybersecurity",
+    shortPara: "The conference provided a platform for knowledge exchange and research paper presentations.",
+    dept: DEPT.informationTechnology,
+    photoCount: 3,
+    content: `<p>The Department of Computer Science and the Faculty of Information Technology organised the 3rd International Conference on &ldquo;Digital Intelligence: AI, Cybersecurity and Computing for a Sustainable Future (ICDIACS-2026)&rdquo;. The conference provided a platform for academicians, researchers, industry professionals, and students to exchange knowledge, present their research, and explore emerging technologies. Key themes of the conference were Artificial Intelligence (AI), Machine Learning, Cybersecurity, Digital Intelligence, Data Science, Cloud Computing, the Internet of Things (IoT), and Sustainable Computing.</p>
+<p>The chief guest of the conference was Dr. Vikash Swarnakar, Assistant Professor, Department of Management, College of Business and Economics, UAE. The technical sessions featured insightful talks by Dr. Vikash Swarnakar and Mr. Mohammad Adil, Solution Architect at Mphasis, Atlanta, USA. They emphasised the importance of research-driven development, responsible technology adoption, and collaboration between academia and industry.</p>
+<p>The conference witnessed a total of 791 registrations, with 36 research paper presentations across different technical tracks. Dr. Anurag Sharma, Convenor and Dean, Department of Computer Science and Information Technology, delivered the vote of thanks and expressed gratitude to the dignitaries.</p>`,
+  }),
+  record({
+    id: 900031,
+    slug: "distinguished-jurist-lecture-and-moot-court-hall-naming-ceremony",
+    date: "24 Oct, 2026",
+    heading: "Distinguished Jurist Lecture &amp; Moot Court Hall Naming Ceremony",
+    shortPara: "The Faculty of Law organised the Distinguished Jurists&rsquo; Lecture Series featuring Adv. (Dr.) Lalit Bhasin.",
+    dept: DEPT.law,
+    photoCount: 8,
+    content: `<p>The Faculty of Law organised the Distinguished Jurists&rsquo; Lecture Series featuring Adv. (Dr.) Lalit Bhasin, Senior Advocate, Supreme Court of India, President of the Society of Indian Law Firms (SILF), New Delhi. He emphasised the importance of ethical standards, professional integrity, and constitutional values in the legal field. A major highlight of the event was naming the Moot Court of the Kalinga University after Adv. (Dr.) Lalit Bhasin, recognising his contributions in the legal profession.</p>
+<p>The moot court hall is equipped with modern infrastructure along with audio-visual technology to provide real courtroom environments to students. It facilitates national and international moot court competitions, legal advocacy workshops, and trial practice sessions.</p>
+<p>The programme was conducted under the guidance of Prof. (Dr.) Azim Khan B. Pathan, Dean and Professor, Faculty of Law, and Ms. Ekta Chandrakar, HOD In-charge, Faculty of Law. The event was coordinated by faculty members Ms. Vanshika Kapoor, Ms. Navanshu Shrivastava, and Ms. Ainam Fatima, Assistant Professor, Faculty of Law, Kalinga University.</p>`,
+  }),
+  record({
+    id: 900032,
+    slug: "garba-night-celebration-2026",
+    date: "15 Oct, 2026",
+    heading: "Garba Night Celebration",
+    shortPara: "Our students, faculty, and staff celebrated Navratri with great devotion and enthusiasm.",
+    unit: "DSW",
+    photoCount: 11,
+    content: `<p>Organised by the Dean of Students&rsquo; Welfare (DSW) and sponsored by RC Blood Centre, our students, faculty, and staff celebrated Navratri with great devotion and enthusiasm. The program began with a lamp lighting ceremony, followed by the Aarti of Maa Ambe, seeking blessings for prosperity and well-being. The special guest of the event was Ms. Deepika Sinha from RC Blood Centre.</p>
+<p>Hostlers of the University enthusiastically participated in colourful traditional attire. A major highlight of the evening was the Garba dance to traditional songs, which filled the campus environment with cheer and joy. Adding to the excitement, a prize distribution ceremony was also organised under various titles and categories. The programme concluded with the felicitation of the Guest of Honour, with a memento as a token of appreciation, followed by a special dinner for the participants.</p>`,
+  }),
+  record({
+    id: 900033,
+    slug: "wildlife-week-2026-competitions-and-awards-ceremony",
+    date: "07 Oct, 2026",
+    heading: "Wildlife Week 2026 - Competitions and Awards Ceremony",
+    shortPara: "Schools and college students actively participated in the celebrations and awards distribution ceremony.",
+    dept: DEPT.science,
+    photoCount: 7,
+    content: `<p>Organised by the Raipur Forest Division, Forest and Climate Change Department, Government of Chhattisgarh, in collaboration with the Green Club and Department of Zoology, Kalinga University, schools and college students actively participated in the celebrations and awards distribution ceremony of Wildlife Week 2026 which was held at the Dandakaryanya Auditorium of Aaranya Bhawan, Naya Raipur. The special guest of the event was Shri Arun Pandey, IFS, Principal Chief Conservator of Forests and Head of Forest Force.</p>
+<p>On day one, a total of 124 participants from schools and colleges across Raipur participated in the &ldquo;Wildlife Through Art and Images&rdquo; program. The program featured a wildlife quiz, painting, rangoli, essay writing, reel-making, photography, nature walks, Bioblitz, origami, nest model-making, and seed ball workshops. It included six teams in the wildlife awareness quiz, 52 participants in painting, 19 teams in rangoli, and 16 participants in essay writing. The program concluded with a motivating speech by Shri Arun Pandey and the distribution of complimentary prizes.</p>
+<p>On day two, outstanding performances and winners were recognised with prizes. In the reel-making competition, Devesh Minj of Kalinga University secured first place, followed by Siddhant Nagpure and Varsha Sahu in second and third places. Shreya Sahu of Kendriya Vidyalaya won the essay competition. Team Lion, comprising Bhavishya and Kavya of Krishna Public School, won the wildlife quiz competition.</p>
+<p>In the college rangoli competition, Bhumika Dewangan and her team from Chhattisgarh College, Raipur, won first place, while Saanika and her team from BZBC, first semester, Kalinga University, secured second place, followed by Jyoti Sahu and her team from GNC, Nawagaon. Consolation prizes went to Greldy and her team from BZBC (fifth semester) and Simran Borkar and her team from BZBC (third semester), Kalinga University. In the school rangoli competition, Toman and the Christel House India School team secured first place. In the school painting competition, Sunidhi Sahu of Christel House India School won first place. The college painting competition was won by Naisa Kundu of Kalinga University.</p>`,
+  }),
+  record({
+    id: 900034,
+    slug: "organ-donation-pledge-and-awareness-seminar",
+    date: "06 Oct, 2026",
+    heading: "Organ Donation Pledge and Awareness Seminar under AICTE&rsquo;s &lsquo;Jug Jug Jiyo Abhiyaan&rsquo;",
+    shortPara: "It aimed to educate students about how organ donation can save lives and encourage them to take part in the life-saving cause.",
+    dept: DEPT.technology,
+    unit: "DSW",
+    photoCount: 5,
+    content: `<p>In alignment with the Government of India&rsquo;s initiative to promote awareness around organ donation and transplantation, we organised a Pledge and Awareness Seminar under AICTE&rsquo;s &ldquo;Jug Jug Jiyo Abhiyaan&rdquo;. It aimed to educate students about how organ donation can save lives and encourage them to take part in the life-saving cause. The seminar was jointly organised by the Dean of Students&rsquo; Welfare and the Department of Technology, Kalinga University, in collaboration with the State Organ and Tissue Transplant Organisation (SOTTO), Chhattisgarh.</p>
+<p>Dr. Khemraj Sonwani, Nodal Officer, Transplantation of Human Organs Act (HOTA), Directorate of Health Services, Chhattisgarh and Additional Project Director, Chhattisgarh State AIDS Control Society (CGSACS), shared insights on organ and tissue donation and addressed common misconceptions. University leaders, faculty members, and students took a pledge promoting organ donation. Participants also engaged in an HIV/AIDS awareness pledge, and the program concluded with a vote of thanks delivered by Mr. Ajay Kashyap, In-charge, Dean of Students&rsquo; Welfare.</p>`,
+  }),
+  record({
+    id: 900035,
+    slug: "wildlife-week-2026",
+    date: "03 Oct, 2026",
+    heading: "Wildlife Week 2026",
+    shortPara: "Wildlife Week 2026 was organised on the theme &ldquo;Connecting Habitats, Thriving Wildlife&rdquo;.",
+    dept: DEPT.science,
+    photoCount: 4,
+    content: `<p>The programme was organised by the Raipur Forest Division, Chhattisgarh Forest &amp; Climate Change Department, in collaboration with Kalinga University&rsquo;s Green Club and Department of Zoology on the theme - <strong>&ldquo;Connecting Habitats, Thriving Wildlife&rdquo;</strong>. A total of 160 students from five government schools and three colleges participated along with forest officials and educators for conservation awareness and interactive learning.</p>
+<p>Chief Guest Shri Tarun Tiwari, SDO, Chhattisgarh Forest &amp; Climate Change Department, inaugurated the event by lighting the ceremonial lamp. He emphasised the importance of conserving endangered species and shared incidents of human&ndash;wildlife coexistence from different parts of Chhattisgarh. The Forest Department Officials also highlighted &ldquo;Ek Ped Maa Ke Naam,&rdquo; encouraging participants to plant and nurture a tree to contribute towards environmental conservation.</p>
+<p>Following the inaugural session, workshops on origami, bird nest building and seed ball preparation gave students opportunities to engage creatively with the conservation message. The activities helped students connect wildlife conservation with the protection and restoration of green spaces.</p>`,
+  }),
+  record({
+    id: 900036,
+    slug: "nature-walk-and-bioblitz-at-mohrenga-nature-safari",
+    date: "02 Oct, 2026",
+    heading: "Nature Walk and BIOBLITZ Promote Wildlife Conservation at Mohrenga Nature Safari",
+    shortPara: "In collaboration with the Chhattisgarh Forest and Climate Change Department, the event brought together 129 participants.",
+    photoCount: 5,
+    content: `<p>In collaboration with the Chhattisgarh Forest and Climate Change Department, we organised a nature walk and wildlife awareness programme at Mohrenga Nature Safari, Kharora, Raipur, as part of Wildlife Week 2026. The event brought together 129 participants, including 75 college students and 54 school students from Government Higher Secondary School, Kharora; Helping Hands School, Kharora; and Holy Hearts School.</p>
+<p>A key highlight was the BIOBLITZ activity, which encouraged students to observe and document wildlife species. Participants took photographs and received guidance on species identification. They also interacted with Forest Department officials and learnt about the local wildlife and habitat protection. The program included a seed ball dispersal activity, and participants received kits containing a cloth bag, cap, water bottle, notepad, pen, and T-shirt.</p>
+<p>The programme concluded with a wildlife conservation awareness rally from Mohrenga Nature Safari to a nearby village, certificate distribution, and group photographs.</p>`,
+  }),
+  record({
+    id: 900037,
+    slug: "conference-on-frontiers-in-pharmaceutical-and-allied-sciences",
+    date: "17 Mar, 2026",
+    heading: "Two-Day International Conference on &ldquo;Frontiers in Pharmaceutical and Allied Sciences&rdquo;",
+    shortPara: "Our Faculty of Pharmacy organised an International Conference to discuss the advancements and challenges in pharmaceutical sciences.",
+    dept: DEPT.pharmacy,
+    photoCount: 6,
+    content: `<p>Our Faculty of Pharmacy successfully organised a Two-Day International Conference on &ldquo;Frontiers in Pharmaceutical and Allied Sciences: Translating Innovation into Impact for Sustainable and Equitable Healthcare&rdquo;. In collaboration with the Natural Products Research and Development Centre (NPRDC), Faculty of Medicine, University of Ruhuna, the conference was conducted under the guidance of Dr. Sandip Prasad Tiwari and Dr. Ashok Kumar.</p>
+<p>The Chief Guest of the conference was Mr. B. R. Sahu, Additional Drug Controller &amp; Regulatory Officer, State Food &amp; Drug Administration, Naya Raipur. He emphasised the importance of research, innovation, and regulatory excellence. The Special Guest, Prof. (Dr.) Manju Singh, Institute of Pharmacy, Pt. Ravishankar Shukla University, Raipur, spoke about the emerging trends in healthcare, such as AI-driven precision medicine, gene therapy, lab-on-chip technology, and smart drug delivery systems, emphasising their role in improving patient care.</p>
+<p>The conference featured scientific sessions by eminent speakers. It brought together academicians, researchers, industry experts, healthcare professionals, and students from across the globe to discuss the advancements and challenges in pharmaceutical and allied sciences. Participants actively presented their research through oral presentations, posters, and e-posters.</p>
+<h3>The winners were:</h3>
+<ul>
+  <li><strong>Poster Presentation (Offline):</strong> Rachna Sahu, M. Pharm 4th Sem, Faculty of Pharmacy, Kalinga University</li>
+  <li><strong>Oral Presentation (Offline):</strong> Shubhojeet Nandi, B. Pharm 4th Sem, Faculty of Pharmacy, Kalinga University</li>
+  <li><strong>E-Poster:</strong> Suvarna Shelke, Assistant Professor, SMBT College of Pharmacy, Nashik.</li>
+</ul>
+<p>The Valedictory Ceremony of the International Conference was conducted with great enthusiasm.</p>`,
+  }),
+  record({
+    id: 900038,
+    slug: "mou-with-siddhachalam-laboratory",
+    date: "16 Mar, 2026",
+    heading: "MoU signed between Kalinga University and Siddhachalam Laboratory",
+    shortPara: "We signed an MoU with Siddhachalam Laboratory, Birgaon, to contribute to the advancement of education and society.",
+    photoCount: 1,
+    content: `<p>We signed an MoU with Siddhachalam Laboratory, Birgaon, which aims to promote joint research activities, academic exchange programs, skill development initiatives, training programs, collaborative projects, student internships, faculty exchange, workshops, seminars, and joint publications. This partnership will create opportunities for students, faculty members, and researchers to enhance their academic and research competencies.</p>
+<p>The MoU was signed by Dr. Bhawana Jain, Director, Siddhachalam Laboratory and Dr. Sandeep Gandhi, Registrar, Kalinga University, in the presence of Dr. Sanyogita Shahi, Professor, Department of Chemistry and Dr. Shilpi Shrivastava, Professor &amp; Head, Department of Chemistry, Kalinga University. This collaboration will contribute to the advancement of education and society.</p>`,
+  }),
+  record({
+    id: 900039,
+    slug: "masterclass-on-labour-codes-2025",
+    date: "14 Mar, 2026",
+    heading: "The Employer&rsquo;s One-Day Masterclass on Labour Codes 2025",
+    shortPara: "We successfully organised a one-day Masterclass on &ldquo;New Labour Codes 2025&rdquo;.",
+    unit: "CCRC",
+    photoCount: 2,
+    content: `<p>The Career and Corporate Resource Centre (CCRC) of Kalinga University successfully organised a one-day Masterclass on &ldquo;New Labour Codes 2025 &ndash; From Compliance Burden to Strategic Advantage&rdquo;. The objective of the program was to provide participants with a comprehensive understanding of the upcoming labour law reforms and to help organisations transform regulatory compliance into a strategic advantage for sustainable business growth. Mr. Pankaj Tiwari, Director &ndash; CCRC, emphasised the importance of understanding labour law reforms from a strategic business perspective. The technical sessions of the masterclass were led by Adv. Aabha Dogra, a renowned legal expert in labour and corporate law.</p>
+<h3>The major topics covered during the masterclass included:</h3>
+<ul>
+  <li>Labour Codes 360&deg; &ndash; Understanding the reforms from a Business Owner&rsquo;s Perspective</li>
+  <li>Raipur/Chhattisgarh Industry Impact Map</li>
+  <li>Code on Wages &ndash; Core Concepts and Payroll Structuring Workshop</li>
+  <li>Code on Social Security &ndash; Key Responsibilities for Employers</li>
+  <li>Industrial Relations Code &ndash; Disputes, Discipline, and Exit Frameworks</li>
+  <li>Occupational Safety, Health and Working Conditions (OSH Code)</li>
+  <li>Case Law Clinic and Frequently Asked Questions based on Business Scenarios</li>
+</ul>
+<p>The event also featured a presentation by the university&rsquo;s incubated startup Graeon AI, showcasing innovative technological solutions and entrepreneurial initiatives. Participants from diverse sectors such as manufacturing, steel, engineering, consulting, education, and service industries actively engaged in the sessions. The program concluded with a Valedictory Ceremony, during which certificates were distributed to the participants. The Vote of Thanks was delivered by Ms. Bangaru Jyotsna, Soft Skills Trainer &ndash; CCRC.</p>`,
+  }),
+  record({
+    id: 900040,
+    slug: "seminar-on-artificial-intelligence-in-law-chandrapur",
+    date: "13 Mar, 2026",
+    heading: "A Seminar on &ldquo;Artificial Intelligence in Law&rdquo;",
+    shortPara: "We organised a seminar on &ldquo;Artificial Intelligence in Law&rdquo; at the District Court, Chandrapur, Maharashtra.",
+    dept: DEPT.law,
+    photoCount: 3,
+    content: `<p>We organised a seminar on &ldquo;Artificial Intelligence in Law&rdquo; at the District Court, Chandrapur, Maharashtra. It was conducted within the court premises with the support of the local Bar Association. The seminar was graced by Adv. Vikram Tandon (President, Bar Association), Adv. Aman Mayekar (Vice-President), Adv. Abhijit Kinhikar (Secretary), and Adv. Munidhar Bawankar (Treasurer) and other participating advocates. The program aimed to highlight the growing role of Artificial Intelligence (AI) in the legal profession.</p>
+<p>Dr. Paluck Sharma and Ms. Vishakha Sakharkar, Assistant Professor, Faculty of Law at Kalinga University, delivered the expert session. They discussed the application of artificial intelligence in legal research, the use of predictive analytics in litigation, automation in legal drafting, and the ethical and regulatory challenges linked to the use of AI in the justice delivery system. Advocates were encouraged to use AI tools to increase their working efficiency. The session also addressed the topic Artificial Intelligence and Its Misuse: Legal Challenges and the Role of the Information Technology Act, 2000 (India), focusing on the legal concerns arising from the misuse of AI technologies.</p>`,
+  }),
+  record({
+    id: 900041,
+    slug: "icssa-2026",
+    date: "12 Mar, 2026",
+    heading: "2nd International Conference on Climate Change, Sustainable Development, and Smart Agriculture (ICSSA - 2026)",
+    shortPara: "Our Department of Zoology successfully organised the two-day International Conference to discuss environmental challenges and sustainable solutions.",
+    dept: DEPT.science,
+    photoCount: 5,
+    content: `<p>Our Department of Zoology successfully organised the two-day International Conference on Climate Change, Sustainable Development, and Smart Agriculture (ICSSA-2026). Scientists, academicians, researchers, and students from across India and abroad actively participated in the conference.</p>
+<p>Chief Guest Shri Sunil Mishra, IFS, Nodal Officer, Chhattisgarh State Centre for Climate Change, addressed that climate change requires changes in personal lifestyle and consumption patterns, and misuse of national resources should be avoided to maintain ecological balance. Shri Mishra also highlighted the impact of global conflicts on natural resources and schemes implemented by the Government of Chhattisgarh to mitigate climate change. Guest of Honour Mrs. Samanti Sarkar, Scientist &lsquo;F&rsquo; and Head, Meteorological Centre, Raipur, spoke about the role of the India Meteorological Department (IMD) in supporting agriculture through weather forecasting, climate services, and early warning systems that help farmers make informed decisions.</p>
+<p>A total of 166 research papers, through oral and poster forms, were presented on various themes. The conference received financial support from the Ministry of Earth Sciences (MoES), the Anusandhan National Research Foundation (ANRF), and the Chhattisgarh State Centre for Climate Change. Academic collaboration was provided by knowledge partners Shaheed Mahendra Karma Vishwavidyalaya Bastar, Wilson College Mumbai, and Microbiologists Society India, while Sunrek and Wildlife Acoustics supported the event as corporate partners.</p>
+<p>The valedictory ceremony was graced by the Chief Guest, Shri Gurunathan N., IFS, Conservator of Forests (Climate Change), Chhattisgarh State Centre for Climate Change, and Dr. Sanjay Arora, Registrar, Gurugram University, as the Guest of Honour. It concluded with the announcement of the Best Oral and Poster Presentation Awards, followed by the vote of thanks.</p>`,
+  }),
+  record({
+    id: 900042,
+    slug: "expert-session-on-how-to-pitch-for-your-start-up",
+    date: "12 Mar, 2026",
+    heading: "An Expert Session on &ldquo;How to Pitch for Your Start-Up&rdquo;",
+    shortPara: "We organised an informative session on &ldquo;How to Pitch for Your Start-Up&rdquo; delivered by public speaking coach Mr. Manav Gupta.",
+    dept: DEPT.commerceManagement,
+    photoCount: 3,
+    content: `<p>We organised an informative session on &ldquo;How to Pitch for Your Start-Up&rdquo; delivered by public speaking coach Mr. Manav Gupta. It was organised by the Young Indians in collaboration with the Faculty of Commerce and Management. The session was conducted as part of Bharat Entrepreneurship Week, an initiative supported by the Confederation of Indian Industry to promote entrepreneurship among young students.</p>
+<p>Mr. Manav Gupta shared essential tips for explaining a business concept, identifying problems and their solutions, and confidently presenting ideas to investors. He also highlighted the importance of having good communication skills and maintaining appropriate body language. More than 60 students from the Management, Journalism, and Pharmacy departments attended the session. It helped them understand the basic elements of a start-up pitch and encouraged them to develop new business ideas.</p>`,
+  }),
+  record({
+    id: 900043,
+    slug: "launch-of-we-smriti-3-0",
+    date: "08 Mar, 2026",
+    heading: "Launch of WE स्मृति 3.0 on International Women&rsquo;s Day",
+    shortPara: "We organised the online launch of the magazine &ldquo;WE स्मृति 3.0&rdquo; on International Women&rsquo;s Day.",
+    photoCount: 2,
+    content: `<p>The IEEE Women in Engineering (WIE) Madhya Pradesh Section, in collaboration with the IEEE Kalinga University Student Branch, organised the online launch of the magazine &ldquo;WE स्मृति 3.0&rdquo; on International Women&rsquo;s Day. The event began with a welcome address by Mr. Piyush Srivastava, Chairperson of the IEEE Kalinga University Student Branch, who highlighted the significance of International Women&rsquo;s Day and the role of IEEE Women in Engineering (WIE) in promoting diversity, inclusion, and opportunities for women in engineering and technology. Ms. Simpi Kumari, Chairperson of the IEEE Kalinga University Student Branch Women in Engineering Affinity Group, highlighted the importance of uplifting women&rsquo;s leadership, confidence, and participation in engineering, innovation, and professional growth.</p>
+<p>This edition received 213 articles from contributors across India and abroad, including students, educators, professionals, and homemakers on themes such as Healthy Life, Stress Management, Positivity, Creative Thinking, and &ldquo;Me Hours.&rdquo; The publication was led by Chief Editor Dr. Vijayalaxmi, with Dr. Anita Verma and Mr. Abhishek Kumar Gupta as Editors, supported by the Student Editorial Team.</p>`,
+  }),
+  record({
+    id: 900044,
+    slug: "seminar-on-cyber-law-and-digital-evidence-sambalpur",
+    date: "28 Feb, 2026",
+    heading: "Seminar on Cyber Law &amp; Digital Evidence and Admissibility of Digital Evidence at District Court, Sambalpur",
+    shortPara: "We organised a Seminar on &ldquo;Cyber Law &amp; Digital Evidence and Admissibility of Digital Evidence&rdquo; at the District Court, Sambalpur.",
+    dept: DEPT.law,
+    photoCount: 4,
+    content: `<p>We organised a Seminar on &ldquo;Cyber Law &amp; Digital Evidence and Admissibility of Digital Evidence&rdquo; at the District Court, Sambalpur. The seminar was conducted within the court premises with the support of the Advocates Association and witnessed active participation from a large number of advocates, and was honoured by Pradeep Kumar Bohidar (President), Adv. Pradyot Kumar Sharma (Secretary) and Adv. Mahendra Badhei (Joint Secretary).</p>
+<p>The session was addressed by Mrs. Ekta Chandrakar, Assistant Professor, Faculty of Law, who discussed digital offences, regulatory mechanisms, and the evidentiary significance of electronic records. A detailed discussion was held on the legal framework governing cybercrimes and the admissibility of digital evidence. ${lawSeminarClosing}</p>`,
+  }),
+  // ---- Sheet 20.11.2026 ----
   record({
     id: 900002,
     slug: "nba-accreditation-for-mba-program",
@@ -234,6 +634,23 @@ export const LOCAL_NEWS_EVENTS = [
  * `extraImages` are appended to the CMS gallery.
  */
 export const CMS_EVENT_PATCHES = {
+  "science-working-model-competition-5-0": {
+    heading: "<p>Science Working Model Competition 5.0 and Anand Mela</p>",
+    short_para: "<p>We organised the Science Working Model Competition 5.0 and Anand Mela for school students.</p>",
+    unit: "DSW",
+    content: `<p>To encourage young scientific minds and innovators, we organised the Science Working Model Competition 5.0 at Kalinga University for school students. A total of 400 participants from more than 40 schools presented over 70 working models. The program began with a ribbon-cutting ceremony by the Vice Chancellor, Dr. R. Shridhar, who emphasised that learning should involve exploration and experimentation. The Chief Guest, Mr. Jagdish Barman, Regional Officer, CBSE Regional Office, Raipur, addressed the participants to develop scientific thinking and curiosity, while the Registrar, Dr. Sandeep Gandhi, motivated students to explore new ideas and pursue innovation.</p>
+<p>The models were evaluated by a distinguished jury headed by Dr. Bendi Anjaneyulu, Deputy Dean, Academic Affairs and Dean, Faculty of Science, along with Dr. Deepa Biswas, Associate Professor and HoD of Botany; Dr. Manoj Singh, Associate Professor and HoD of Zoology; and Dr. Gopeshwar Dwivedi, Associate Professor, Dept. of Physics. The models were assessed based on scientific understanding, innovation, practical application, and the effectiveness of their demonstrations.</p>
+<p>The competition recognised outstanding ideas across eight award categories. <strong>Brighton International School</strong> got the Best Model Award and INR 15,000/- for its model MORPHISM. Next-Gen Inventor Award and INR 12,000/- went to <strong>PM SHRI SAGES, Abhanpur</strong>, for R4 for Water Conservation. <strong>Krishna Public School, Nehru Nagar, Bhilai,</strong> received the Best Idea in Action Award, along with INR 10,000/-, for WEED ROVER.</p>
+<p>The Science Meets Reality Award, carrying INR 5,000/-, was secured by Adarsh International School, Naya Raipur, for Foot Power Footstep &ndash; Electricity. The Best Use of Scientific Principles Award, with a prize of INR 5,000/-, was presented to Krishna Public School International, New Raipur, for ARESGUARD &ndash; Autonomous Emergency Detection System Rover. Maitri Vidya Niketan, Risali, Bhilai, got the Curious Mind Award of INR 5,000/-, for Leaf Cycle Pro. The Aesthetic Vision Award, carrying INR 5,000/-, went to Bharat Mata E.M.H.S. School, Bilaspur, for AI for Society: Challengers. The Spark of Discovery Award was jointly secured by Ahilya International School, Balodabazar, for JAL &ndash; RAKSHAK 360&deg; (Smart Irrigation &amp; Elevating Flood Protection), and Kaanger Valley Academy, Raipur, for FarmFam &ndash; FarmX &amp; AgroVault. Both teams received INR 5,000/- each.</p>
+<p>The university also announced that the best working model would be considered for incubation support through the Kalinga Incubation Foundation (KIF).</p>
+<p>Adding colour and excitement to the occasion, <strong>Anand Mela 2026</strong> was also organised, featuring The Fomo Shop, Rosebloom Bouquet, Aarya Cafe, Mathuravasi Chaat, Ekta Boutique, Shake N Shakers, Chill-Dozer, Zeenoraa.Co, Velvet Cafe, Cheers Hub, B.S. Mehandi Art, Style Story, Foodies Hub, and Kerala Ayurdhara.</p>
+<p>Admission Director Abhishek Sharma highlighted the contribution of the university&rsquo;s marketing team in the planning and execution of the competition.</p>`,
+    extraImages: images(
+      "science-working-model-competition-5-0",
+      8,
+      "Science Working Model Competition 5.0 and Anand Mela"
+    ).map((img) => ({ ...img, is_featured: false })),
+  },
   "toppers-felicitation-ceremony": {
     heading: "<p>&ldquo;Topper&rsquo;s Felicitation Ceremony 5.0&rdquo; to Honour CGBSE 2026 Meritorious Students</p>",
     short_para:
