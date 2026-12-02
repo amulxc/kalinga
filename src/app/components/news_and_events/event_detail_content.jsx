@@ -7,6 +7,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
+import ImageLightbox, { useImageLightbox } from '@/app/components/general/ImageLightbox';
 
 const EventDetailContent = ({
   tags = [],
@@ -21,7 +22,8 @@ const EventDetailContent = ({
   link = '',
   linkLabel = 'Know More',
   linkCard = null,
-  showMainImage = true
+  showMainImage = true,
+  enableLightbox = false
 }) => {
   // State to track the currently selected image
   const [selectedImage, setSelectedImage] = useState(mainImage);
@@ -32,9 +34,22 @@ const EventDetailContent = ({
   }, [mainImage]);
 
   // Handle image click
+  const lightbox = useImageLightbox(galleryImages.length);
+
+  // Handle image click: show it as the large image and, where enabled, open
+  // it in the full-screen viewer.
   const handleImageClick = (image) => {
     setSelectedImage(image);
+    if (enableLightbox) {
+      const index = galleryImages.findIndex((img) => img.src === image.src);
+      if (index !== -1) lightbox.open(index);
+    }
   };
+
+  const mainImageIndex = enableLightbox
+    ? galleryImages.findIndex((img) => img.src === selectedImage?.src)
+    : -1;
+  const mainImageOpensLightbox = mainImageIndex !== -1;
   return (
     <section className="py-12 md:py-16 bg-white">
       <div className="container mx-auto px-4">
@@ -200,7 +215,21 @@ const EventDetailContent = ({
         {/* Main Large Image */}
         {showMainImage && selectedImage && selectedImage.src && (
           <div className="mb-5">
-            <div className="relative w-full h-[300px] md:h-[400px] lg:h-[500px] rounded-xl overflow-hidden">
+            <div
+              className={`relative w-full h-[300px] md:h-[400px] lg:h-[500px] rounded-xl overflow-hidden ${mainImageOpensLightbox ? 'cursor-zoom-in' : ''}`}
+              {...(mainImageOpensLightbox && {
+                onClick: () => lightbox.open(mainImageIndex),
+                role: 'button',
+                tabIndex: 0,
+                'aria-label': 'View image full screen',
+                onKeyDown: (e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    lightbox.open(mainImageIndex);
+                  }
+                },
+              })}
+            >
               <Image
                 key={selectedImage.src}
                 src={selectedImage.src}
@@ -305,6 +334,16 @@ const EventDetailContent = ({
           )
         )}
       </div>
+
+      {enableLightbox && (
+        <ImageLightbox
+          images={galleryImages}
+          index={lightbox.index}
+          onClose={lightbox.close}
+          onPrev={lightbox.showPrev}
+          onNext={lightbox.showNext}
+        />
+      )}
     </section>
   );
 };

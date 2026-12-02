@@ -1,6 +1,7 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import EventDetailContent from '@/app/components/news_and_events/event_detail_content';
+import { CMS_EVENT_PATCHES } from '@/app/lib/localNewsEvents';
 import CareerApplicationForm from '@/app/components/careers/CareerApplicationForm';
 import AdmissionCareer from '@/app/components/general/admission_cta';
 import UpcomingEvents from '@/app/components/admissions/upcoming_events';
@@ -132,6 +133,8 @@ export default async function NewsEventDetailsPage({ params }) {
                 link={getEventLink(decodedSlug, newsEvent.link)}
                 linkCard={getEventLinkCard(decodedSlug)}
                 showMainImage={!shouldHideInlineImage(decodedSlug)}
+                // Sheet-sourced events (local records and patched CMS entries) open their photos full screen
+                enableLightbox={Boolean(newsEvent.isLocal) || decodedSlug in CMS_EVENT_PATCHES}
             />
             {glimpses && (
                 <Gallery
