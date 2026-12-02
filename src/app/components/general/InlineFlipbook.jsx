@@ -3,10 +3,9 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import HTMLFlipBook from 'react-pageflip';
 import { Document, Page as ReactPdfPage, pdfjs } from 'react-pdf';
-import { getProxiedPdfUrl } from '../../lib/pdf-utils';
 
 // Set up PDF.js worker
-pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
 
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
@@ -35,9 +34,8 @@ const InlineFlipbook = ({ pdfUrl, title }) => {
     const audioRef = useRef(null);
 
     useEffect(() => {
-        // Preload audio
         audioRef.current = new Audio(PAGE_FLIP_SOUND_URL);
-        audioRef.current.load();
+        audioRef.current.preload = "none";
     }, []);
 
     useEffect(() => {
@@ -152,7 +150,7 @@ const InlineFlipbook = ({ pdfUrl, title }) => {
                 style={{ minHeight: `${pageHeight + 50}px` }}
             >
                 <Document
-                    file={getProxiedPdfUrl(pdfUrl)}
+                    file={pdfUrl}
                     onLoadSuccess={onDocumentLoadSuccess}
                     loading={
                         <div className="flex items-center justify-center" style={{ height: `${pageHeight}px` }}>

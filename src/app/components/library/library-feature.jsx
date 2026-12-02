@@ -1,6 +1,6 @@
 "use client";
 
-import PublicationGrid from "../research/publication-grid"; 
+import PublicationGrid from "../research/publication-grid";
 
 
 export default function LibraryGrid() {
@@ -9,15 +9,15 @@ export default function LibraryGrid() {
       stats={[
         {
           title: "Books",
-          value: "94K+",
+          value: "95,000+",
           description: "Extensive collection of printed books across all disciplines.",
         },
         {
           title: "Research Publications",
-          value: "3360+",
+          value: "5000+",
           description: "Scholarly research publications by faculty and researchers.",
         },
-        
+
         {
           title: "E-Books",
           value: "86L+",

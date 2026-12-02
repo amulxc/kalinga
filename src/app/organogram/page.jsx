@@ -1,43 +1,25 @@
-import React from "react";
-import OrganogramClient from "./OrganogramClient";
+"use client";
 
-export const metadata = {
-    title: "University Organogram | Governance & Hierarchy | Kalinga University",
-    description:
-        "Explore the organizational structure of Kalinga University. Understand our governance model, leadership hierarchy, and administrative flow from the Chancellor to academic departments.",
-    keywords: [
-        "Kalinga University Organogram",
-        "University Hierarchy",
-        "Governance Structure",
-        "Administrative Flow",
-        "University Leadership",
-        "Organizational Chart",
-    ],
-    alternates: {
-        canonical: "https://kalingauniversity.ac.in/organogram/",
-    },
-};
+import { useEffect } from "react";
+import ImageContent from "@/app/components/ccrc/imagecontent";
+import OrganogramTree from "../components/general/organogram";
 
-export default function Page() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "name": "University Organogram - Kalinga University",
-        "description": "Organizational structure and governance hierarchy of Kalinga University.",
-        "publisher": {
-            "@type": "University",
-            "name": "Kalinga University",
-            "url": "https://kalingauniversity.ac.in/"
-        }
-    };
+
+
+export default function Organogram() {
 
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            <ImageContent
+                imageSrc="https://cdn.kalingauniversity.ac.in/organogram/univ.webp"
+                hasImage={true}
+                readmore={false}
+                className="items-center justify-center"
+                title="Organogram of Kalinga University"
+                subtitleclassName="hidden"
+                description="Kalinga University follows a well-structured governance model to ensure smooth administration and institutional integrity. It begins with the Chancellor, followed by the Vice-Chancellor and Director General. Their roles and responsibilities are well-defined, enabling proper decision-making across all the departments of the university. "
             />
-            <OrganogramClient />
+            <OrganogramTree />
         </>
-    );
+    )
 }

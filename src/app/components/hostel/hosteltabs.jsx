@@ -103,10 +103,10 @@ export default function HostelFeeTabs() {
 function HostelFeeTable({ rows }) {
     const columns = useMemo(
         () => [
-            { key: "hostelName", label: "Hostel Name", widthPx: 220 },
+            { key: "hostelName", label: "Hostel Name", widthPx: 120 },
             { key: "food", label: "Food", widthPx: 140 },
             { key: "occupancy", label: "Occupancy", widthPx: 120 },
-            { key: "waterCooled", label: "Water Cooled Room (₹)", widthPx: 210 },
+            { key: "waterCooled", label: "Air Cooled Room (₹)", widthPx: 210 },
             { key: "acRoom", label: "AC Room (₹)", widthPx: 160 },
         ],
         []
@@ -160,14 +160,24 @@ function BoysHostel() {
                 rows={[
                     ["Brahmaputra", "Veg", "5", "1,02,000", "1,26,000"],
                     ["Brahmaputra", "Non-Veg", "5", "1,38,000", "1,62,000"],
-                    ["Pacific", "Veg", "7", "82,000", "1,00,000"],
-                    ["Pacific", "Non-Veg", "7", "1,18,000", "1,36,000"],
-                    ["Pacific", "Veg", "5", "1,02,000", "1,26,000"],
-                    ["Pacific", "Non-Veg", "5", "1,38,000", "1,62,000"],
+                    ["Brahmaputra", "Veg", "6*", "84,000", "108,000"],
+                    ["Brahmaputra", "Non-Veg", "6*", "1,20,000", "1,44,000"],
+                    ["Brahmaputra", "Veg", "8*", "72,000", "90,000"],
+                    ["Brahmaputra", "Non-Veg", "8*", "1,08,000", "1,26,000"],
+                    ["Pacific", "Veg", "2", "1,20,000", "1,80,000"],
+                    ["Pacific", "Non-Veg", "2", "1,56,000", "1,97,000"],
+                    ["Pacific", "Veg", "3(LX)", "1,50,000", "1,95,000"],
+                    ["Pacific", "Non-Veg", "3(LX)", "1,86,000", "2,31,000"],
                     ["Pacific", "Veg", "3", "1,16,000", "1,61,000"],
                     ["Pacific", "Non-Veg", "3", "1,52,000", "1,97,000"],
-                    ["Pacific", "Veg", "2", "1,20,000", "1,80,000"],
-                    ["Pacific", "Non-Veg", "2", "1,56,000", "2,16,000"],
+                    ["Pacific", "Veg", "5", "1,02,000", "1,26,000"],
+                    ["Pacific", "Non-Veg", "5", "1,38,000", "1,62,000"],
+                    ["Pacific", "Veg", "6*", "84,000", "1,08,000"],
+                    ["Pacific", "Non-Veg", "6*", "1,20,000", "1,44,000"],
+                    ["Pacific", "Veg", "7", "82,000", "1,00,000"],
+                    ["Pacific", "Non-Veg", "7", "1,18,000", "1,36,000"],
+                    ["Pacific", "Veg", "8 *", "72,000", "90,000"],
+                    ["Pacific", "Non-Veg", "8*", "1,08,000", "1,26,000"],                  
                     ["Everest", "Veg", "4", "94,000", "NA"],
                     ["Everest", "Non-Veg", "4", "1,30,000", "NA"],
                 ]}
@@ -187,18 +197,24 @@ function GirlsHostel() {
 
             <HostelFeeTable
                 rows={[
-                    ["Indus", "Veg", "7", "78,000", "96,000"],
-                    ["Indus", "Non-Veg", "7", "1,14,000", "1,32,000"],
-                    ["Indus", "Veg", "6", "85,000", "1,09,000"],
-                    ["Indus", "Non-Veg", "6", "1,21,000", "1,45,000"],
-                    ["Indus", "Veg", "5", "98,000", "1,22,000"],
-                    ["Indus", "Non-Veg", "5", "1,34,000", "1,58,000"],
-                    ["Indus", "Veg", "3", "1,12,000", "1,57,000"],
-                    ["Indus", "Non-Veg", "3", "1,48,000", "1,93,000"],
-                    ["Indus", "Veg", "2", "1,16,000", "1,76,000"],
-                    ["Indus", "Non-Veg", "2", "1,52,000", "2,12,000"],
-                    ["Indus", "Veg", "1", "1,30,000", "2,50,000"],
-                    ["Indus", "Non-Veg", "1", "1,66,000", "2,86,000"],
+                    ["Indus", "Veg", "1", "1,34,000", "2,54,000"],
+                    ["Indus", "Non-Veg", "1", "1,70,000", "2,90,000"],
+                    ["Indus", "Veg", "2", "1,20,000", "1,80,000"],
+                    ["Indus", "Non-Veg", "2", "1,56,000", "2,16,000"],
+                     ["Indus", "Veg", "3(LX)", "1,50,000", "1,95,000"],
+                    ["Indus", "Non-Veg", "3(LX)", "1,86,000", "2,31,000"],
+                    ["Indus", "Veg", "3", "1,16,000", "1,61,000"],
+                    ["Indus", "Non-Veg", "3", "1,52,000", "1,97,000"],
+                    ["Indus", "Veg", "5", "1,02,000", "1,26,000"],
+                    ["Indus", "Non-Veg", "5", "1,38,000", "1,62,000"],
+                    ["Indus", "Veg", "6", "89,000", "1,13,000"],
+                    ["Indus", "Non-Veg", "6", "1,25,000", "1,49,000"],
+                    ["Indus", "Veg", "6*", "84,000", "1,08,000"],
+                    ["Indus", "Non-Veg", "6*", "1,20,000", "1,44,000"],
+                    ["Indus", "Veg", "7", "82,000", "1,00,000"],
+                    ["Indus", "Non-Veg", "7", "1,18,000", "1,36,000"],
+                    ["Indus", "Veg", "8*", "72,000", "90,000"],
+                    ["Indus", "Non-Veg", "8*", "1,08,000", "1,26,000"],  
                 ]}
             />
         </>
@@ -209,11 +225,12 @@ function GirlsHostel() {
 
 function ImportantNotes() {
     const notes = [
-        "AC maintenance cost borne by students.",
-        "Room type once selected cannot be downgraded.",
-        "Caution Money: ₹5,000 (Refundable).",
-        "AC rooms only if all occupants agree.",
-        "Hostel cancellation fee: ₹2,000.",
+        "Air Conditioner Maintenance Cost will be borne by respective students availing the facilities.",
+        "Once opted, rooms & type cannot be downgraded.",
+        "Caution Money (One Time - Refundable) - INR 5000/- for students enrolling in the 2026-2027 session.",
+        "AC rooms will be available in the hostel only if all the students staying in the room agree to have AC.",
+        "The hostel fees can be increased every year 5% or more depending upon escalation.",
+        "*Cost Effective Bunk Bed Rooms are available in limited rooms."
     ];
 
     return (
@@ -241,14 +258,18 @@ function HostelDeliverables() {
         "Bed",
         "Table",
         "Chair",
-        "Pillow",
-        "Mattress",
+        "Pillow (One-Time issuance)",
+        "Mattress (One-Time issuance)",
         "Almirah",
-        "Medical Facility",
+        "Medical Assistance",
         "Cooler",
         "Shoe Rack",
         "Wi-Fi",
-        "2 Outings per Month",
+        "City visits for students will be organised on alternate Sundays",
+    ];
+
+
+    const fooditems = [
         "Breakfast",
         "Lunch",
         "Tea",
@@ -263,6 +284,19 @@ function HostelDeliverables() {
 
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[var(--light-text-gray)]">
                 {items.map((item) => (
+                    <li key={item} className="flex items-start gap-3">
+                        <Icons name="arrowBox" />
+                        <span className="leading-snug">{item}</span>
+                    </li>
+                ))}
+            </ul>
+
+            <h2 className="font-stix !text-lg md:!text-2xl text-[var(--foreground)]  mt-16 mb-4">
+                Food Deliverables
+            </h2>
+
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[var(--light-text-gray)]">
+                {fooditems.map((item) => (
                     <li key={item} className="flex items-start gap-3">
                         <Icons name="arrowBox" />
                         <span className="leading-snug">{item}</span>

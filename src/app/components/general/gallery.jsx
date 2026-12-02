@@ -6,6 +6,7 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 import { Autoplay } from 'swiper/modules'
 import 'swiper/css'
 import SectionHeading from './SectionHeading'
+import ImageLightbox, { useImageLightbox } from './ImageLightbox'
 
 const defaultGalleryImages = [
   {
@@ -81,15 +82,24 @@ const defaultGalleryImages = [
 ]
 
 const Gallery = ({
-  images = defaultGalleryImages,
-  title = "Gallery",
+  images,
+  gallery,
+  title = "Glimpses",
+  subtitle = "",
   backgroundColor = "bg-white",
   paddingClassName = "py-16",
   titleClassName = "",
   forceSliderOnMobile = false,
-  forceSlider = false
+  forceSlider = false,
+  showTitles = false,
+  enableLightbox = false
 }) => {
-  const useSlider = forceSlider || images.length > 4 || forceSliderOnMobile
+  const displayImages = images || gallery || defaultGalleryImages;
+  const useSlider = forceSlider || displayImages.length > 4 || forceSliderOnMobile
+
+  // Full-screen viewer (opt-in via enableLightbox)
+  const lightbox = useImageLightbox(displayImages.length);
+  const openLightbox = lightbox.open;
 
   // Determine title alignment based on titleClassName
   const titleAlignment = titleClassName.includes('text-left') ? 'text-left' :
@@ -101,7 +111,7 @@ const Gallery = ({
       <div className="px-2">
         {/* Title */}
         <div className={`mb-6 sm:mb-8 md:mb-10 ${titleAlignment}`}>
-          <SectionHeading title={title} titleClassName={titleClassName} />
+          <SectionHeading title={title} subtitle={subtitle} titleClassName={titleClassName} />
         </div>
 
         {useSlider ? (
@@ -132,17 +142,42 @@ const Gallery = ({
               }}
               className="gallery-swiper"
             >
-              {images.map((item) => {
+              {displayImages.map((item, index) => {
                 const imageContent = (
-                  <div className="relative overflow-hidden shadow-lg hover:shadow-2xl transition duration-200 rounded-[10px] aspect-square group cursor-pointer">
+                  <div
+                    className="relative overflow-hidden shadow-lg hover:shadow-2xl transition duration-200 rounded-[10px] aspect-square group cursor-pointer"
+                    onClick={enableLightbox && !item.href ? () => openLightbox(index) : undefined}
+                    role={enableLightbox && !item.href ? 'button' : undefined}
+                    tabIndex={enableLightbox && !item.href ? 0 : undefined}
+                    onKeyDown={
+                      enableLightbox && !item.href
+                        ? (e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              openLightbox(index);
+                            }
+                          }
+                        : undefined
+                    }
+                  >
                     <Image
                       src={item.image}
                       alt={item.alt}
                       fill
+                      unoptimized={item.image?.toLowerCase().endsWith('.gif')}
                       className="object-cover group-hover:scale-110 transition-transform duration-300"
                     />
                     {/* Overlay on hover */}
                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
+                    
+                    {/* Title Overlay */}
+                    {showTitles && item.title && (
+                      <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/80 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                        <p className="text-white text-sm font-semibold truncate text-center">
+                          {item.title}
+                        </p>
+                      </div>
+                    )}
                   </div>
                 );
 
@@ -183,9 +218,24 @@ const Gallery = ({
                   slidesPerView={1.2}
                   className="gallery-swiper"
                 >
-                  {images.map((item) => {
+                  {displayImages.map((item, index) => {
                     const imageContent = (
-                      <div className="relative overflow-hidden shadow-lg hover:shadow-2xl transition duration-200 rounded-[10px] aspect-square group cursor-pointer">
+                      <div
+                    className="relative overflow-hidden shadow-lg hover:shadow-2xl transition duration-200 rounded-[10px] aspect-square group cursor-pointer"
+                    onClick={enableLightbox && !item.href ? () => openLightbox(index) : undefined}
+                    role={enableLightbox && !item.href ? 'button' : undefined}
+                    tabIndex={enableLightbox && !item.href ? 0 : undefined}
+                    onKeyDown={
+                      enableLightbox && !item.href
+                        ? (e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              openLightbox(index);
+                            }
+                          }
+                        : undefined
+                    }
+                  >
                         <Image
                           src={item.image}
                           alt={item.alt}
@@ -194,6 +244,15 @@ const Gallery = ({
                         />
                         {/* Overlay on hover */}
                         <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
+                        
+                        {/* Title Overlay */}
+                        {showTitles && item.title && (
+                          <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/80 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <p className="text-white text-sm font-semibold truncate text-center">
+                              {item.title}
+                            </p>
+                          </div>
+                        )}
                       </div>
                     );
 
@@ -220,17 +279,42 @@ const Gallery = ({
             )}
             {/* Desktop Grid - always show for grid layout */}
             <div className={`flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6 ${forceSliderOnMobile ? 'hidden md:flex' : ''}`}>
-              {images.map((item) => {
+              {displayImages.map((item, index) => {
                 const imageContent = (
-                  <div className="relative overflow-hidden shadow-lg hover:shadow-2xl transition duration-200 rounded-[10px] aspect-square group cursor-pointer">
+                  <div
+                    className="relative overflow-hidden shadow-lg hover:shadow-2xl transition duration-200 rounded-[10px] aspect-square group cursor-pointer"
+                    onClick={enableLightbox && !item.href ? () => openLightbox(index) : undefined}
+                    role={enableLightbox && !item.href ? 'button' : undefined}
+                    tabIndex={enableLightbox && !item.href ? 0 : undefined}
+                    onKeyDown={
+                      enableLightbox && !item.href
+                        ? (e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              openLightbox(index);
+                            }
+                          }
+                        : undefined
+                    }
+                  >
                     <Image
                       src={item.image}
                       alt={item.alt}
                       fill
+                      unoptimized={item.image?.toLowerCase().endsWith('.gif')}
                       className="object-cover group-hover:scale-110 transition-transform duration-300"
                     />
                     {/* Overlay on hover */}
                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
+                    
+                    {/* Title Overlay */}
+                    {showTitles && item.title && (
+                      <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/80 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                        <p className="text-white text-sm font-semibold truncate text-center">
+                          {item.title}
+                        </p>
+                      </div>
+                    )}
                   </div>
                 );
 
@@ -258,6 +342,17 @@ const Gallery = ({
           </>
         )}
       </div>
+
+      {/* Full-screen image viewer - portalled to <body> so no ancestor
+          transform/overflow can trap the fixed overlay */}
+      <ImageLightbox
+        images={displayImages}
+        index={lightbox.index}
+        onClose={lightbox.close}
+        onPrev={lightbox.showPrev}
+        onNext={lightbox.showNext}
+        showTitles={showTitles}
+      />
     </section>
   )
 }

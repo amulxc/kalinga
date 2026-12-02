@@ -29,7 +29,7 @@ function Academiccards() {
         {
             title: "Modern Laboratories",
             description:
-                "We have over 90 + labs, including a language lab, a central instrumentation facility, computer labs (with more than 1600 high-tech computers), and other research labs that offer sophisticated instruments, technologies, and advanced computer systems.",
+                "We have over 100 + labs, including a language lab, a central instrumentation facility, computer labs (with more than 1600 high-tech computers), and other research labs that offer sophisticated instruments, technologies, and advanced computer systems.",
             imageSrc:
                 "https://cdn.kalingauniversity.ac.in/academic-facilities/modernlabrotary.webp",
             logoSrc: "",
@@ -57,7 +57,7 @@ function Academiccards() {
         {
             title: "Centres of Excellence",
             description:
-                "We collaborate with leading industry partners to offer skill-based training across EVs (Eblu), IIoT (Technoviz Automation), Robotics, Coding & Drones (BDS Education), MSME (IamSMEofIndia), BRIDGE & Automation (BOSCH), AI & ML (IBM Innovation Centre), and Automobile Engineering (JustAuto Solutions).",
+                "Our advanced research and training centres include the Electric Vehicles Training Centre - in collaboration with Godawari Electric Motors Pvt. Ltd. (Eblu); IIoT Training Centre - in collaboration with Technoviz Automation; Robotics, Coding, & Drones Training Centre - in collaboration with BDS Education; MSME Training Centre - in collaboration with IamSMEofIndia; BRIDGE Courses Training Centre - in collaboration with BOSCH; AI-ML Courses Training Centre - in collaboration with IBM Innovation Centre for Education; Automobile Training Centre - in collaboration with JustAuto Solutions; and Training and Research Centre - in collaboration with UltraTech Cement.",
             imageSrc:
                 "https://cdn.kalingauniversity.ac.in/bosch/bosch-glimpse2.webp",
             logoSrc: "",
@@ -96,7 +96,7 @@ function Academiccards() {
             description:
                 "We give every student access to the ERP portal, where they log in and get all sorts of information like the academic curriculum, exam timetable, notices, results, transportation details, and other information.",
             imageSrc:
-                "https://cdn.kalingauniversity.ac.in/academic-facilities/student-erp.webp",
+                "https://cdn.kalingauniversity.ac.in/campus-life/erp-images.webp",
             logoSrc: "",
             subtitle: "DIGITAL SERVICES",
         },
@@ -192,6 +192,27 @@ function Academiccards() {
             logoSrc: "",
             subtitle: "DIGITAL EDUCATION",
         },
+        {
+            title: "Hostel",
+            description:
+                "We have fully-furnished hostels for girls and boys on our campus, where all necessary facilities are available along with tight security. We always strive to fulfil all the basic requirements of our hostelers, ensuring they never face any difficulty while living here.",
+            imageSrc:
+                "https://cdn.kalingauniversity.ac.in/campus-facilities/hostel.webp",
+            logoSrc: "",
+            subtitle: "STUDENT ACCOMMODATION",
+            link: "/hostel",
+            href: "/hostel",
+        },
+        {
+            title: "Transportation Options",
+            description:
+                "We have 30+ buses and four-wheel vehicles that provide pick-up and drop facilities with a comfortable travelling experience. Transport is offered at minimal rates, with faculty assigned proctorial duties in the morning and evening. Our buses and cars cover distances up to 70 km (one way).",
+            imageSrc:
+                "https://cdn.kalingauniversity.ac.in/campus-life/transport-1.jpg",
+            logoSrc: "",
+            subtitle: "CAMPUS CONNECTIVITY",
+            href: "/transport-facility",
+        }
     ];
 
 
@@ -200,9 +221,18 @@ function Academiccards() {
         const root = wrapperRef.current;
         if (!root) return;
 
-        // Hide all Know More buttons
-        root.querySelectorAll(".absolute.left-5.bottom-4").forEach((btn) => {
-            btn.style.display = "none";
+        // Hide all Know More buttons except for Hostel and Transportation Options
+        root.querySelectorAll(".bg-\\[var\\(--card-sandal\\)\\]").forEach((cardNode) => {
+            const h3 = cardNode.querySelector("h3");
+            const btn = cardNode.querySelector(".absolute.left-5.bottom-4");
+            if (h3 && btn) {
+                const title = h3.textContent.trim();
+                if (title === "Hostel" || title === "Transportation Options") {
+                    btn.style.display = "block"; // Ensure it's visible
+                } else {
+                    btn.style.display = "none";
+                }
+            }
         });
 
         // Reveal wrapper only after buttons are hidden

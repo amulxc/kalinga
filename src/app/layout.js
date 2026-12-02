@@ -55,6 +55,13 @@ import ClickSparkWrapper from "./components/layout/ClickSparkWrapper";
 import { FlipbookProvider } from "./components/general/FlipbookContext";
 import ChatbotPopup from "./components/layout/ChatbotPopup";
 import { ChatbotProvider } from "./components/layout/ChatbotContext";
+import { headers } from "next/headers";
+import siteMeta from "./config/site-meta.json";
+import { getPageMetadata } from "@/lib/getPageMetadata";
+import Script from "next/script";
+import NPFWidget from "./components/layout/NPFWidget";
+import CountdownBanner from "./components/general/CountdownBanner";
+import NPFChatbot from "./components/layout/NPFChatbot";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -66,25 +73,54 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata = {
-  metadataBase: new URL("https://kalingauniversity.ac.in"),
-  title: "Kalinga University - Transforming Futures with Knowledge & Innovation",
-  description: "Kalinga University is a leading institution offering world-class education in engineering, management, science, arts, and more.",
-  icons: {
-    icon: "https://cdn.kalingauniversity.ac.in/favicon.png",
-    shortcut: "https://cdn.kalingauniversity.ac.in/favicon.png",
-    apple: "https://cdn.kalingauniversity.ac.in/favicon.png",
-  },
-  other: {
-    "google-fonts-inter": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap",
-    "google-fonts-stix": "https://fonts.googleapis.com/css2?family=STIX+Two+Math&display=swap",
-  },
+const defaultMetadata = {
+  ...siteMeta,
+  metadataBase: siteMeta.metadataBase ? new URL(siteMeta.metadataBase) : undefined,
 };
+
+// Dynamic meta from metadata_export.json by path; edit that file to update any page's title/description.
+export async function generateMetadata() {
+  const h = await headers();
+  const pathname = h.get("x-pathname");
+  if (!pathname) return defaultMetadata;
+  let metadataExport;
+  try {
+    const fs = require("fs");
+    const path = require("path");
+    const jsonPath = path.join(process.cwd(), "metadata_export.json");
+    if (fs.existsSync(jsonPath)) {
+      metadataExport = JSON.parse(fs.readFileSync(jsonPath, "utf8"));
+    }
+  } catch (_) {
+    return defaultMetadata;
+  }
+  const meta = getPageMetadata(pathname, metadataExport);
+  if (!meta) return defaultMetadata;
+  return {
+    ...meta,
+    metadataBase: meta.metadataBase ? new URL(meta.metadataBase) : defaultMetadata.metadataBase,
+  };
+}
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Google Tag Manager - Next.js Script component */}
+        <Script id="google-tag-manager" strategy="lazyOnload">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WV53V78');`}
+        </Script>
+        {/* Google Analytics */}
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-R5RML7PL3W" strategy="lazyOnload" />
+        <Script id="google-analytics" strategy="lazyOnload">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'G-R5RML7PL3W');
+          `}
+        </Script>
         <link
           href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
           rel="stylesheet"
@@ -97,15 +133,43 @@ export default function RootLayout({ children }) {
           href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white`}
         suppressHydrationWarning
       >
+        <NPFWidget />
+        {/* Google Tag Manager (noscript) - immediately after opening body */}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-WV53V78"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+            title="Google Tag Manager"
+          />
+        </noscript>
+        {/* NoPaperForms Tracking Script */}
+        <Script id="npf-tracker" strategy="lazyOnload">{`
+              var npf_d='https://admissions.kalingauniversity.ac.in';
+              var npf_c='642';
+              var npf_m='1';
+              var s=document.createElement("script");
+              s.type="text/javascript";
+              s.async=true;
+              s.src="https://track.nopaperforms.com/js/track.js";
+              document.body.appendChild(s);
+        `}</Script>
         <ChatbotProvider>
+          <NPFChatbot />
           <FlipbookProvider>
             <ClickSparkWrapper>
               <Header />
+              {/* Intentional SSR-only inline script: runs once in the HTML, not on client re-renders — correct for scroll and console patching */}
               <script
                 dangerouslySetInnerHTML={{
                   __html: `
@@ -127,15 +191,38 @@ export default function RootLayout({ children }) {
               `
                 }}
               />
-              <main className="min-h-screen">
+              <main className="min-h-screen pb-20">
                 <Breadcrumb />
                 {children}
               </main>
               <Footer />
-              <ChatbotPopup />
+              {/* <ChatbotPopup /> */}
+              {/* <CountdownBanner targetDate="2026-07-31T23:59:59" /> */}
             </ClickSparkWrapper>
           </FlipbookProvider>
+          {/* Outside ClickSparkWrapper so stacking isn’t tied to spark canvas; above sticky countdown (z-[10060]) */}
+          {/* <ChatbotPopup /> */}
         </ChatbotProvider>
+        <div
+          className="fixed inset-x-0 bottom-0 text-white"
+          style={{
+            zIndex: 40,
+            backgroundColor: "#972B28",
+            boxShadow: "0 -6px 18px rgba(0,0,0,0.25)",
+          }}
+        >
+          <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center justify-center gap-2 px-4 py-3 text-center md:flex-row md:gap-4 md:px-6">
+            <p className="text-sm font-semibold md:text-base">Admissions Closing Soon for 2026-27</p>
+            <a
+              href="https://admissions.kalingauniversity.ac.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center rounded-md bg-white px-4 py-2 text-xs font-semibold text-[#972B28] transition-colors hover:bg-[#f8f8f8] md:text-sm"
+            >
+              Apply Now
+            </a>
+          </div>
+        </div>
       </body>
     </html>
   );

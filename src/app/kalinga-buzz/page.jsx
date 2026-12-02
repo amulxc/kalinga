@@ -1,89 +1,224 @@
+"use client";
+
 import React from "react";
-import KalingaBuzzClient from "./KalingaBuzzClient";
+import MainIntro from "@/app/components/about/main_intro";
+import ResearchSixGridButtons from "@/app/components/research/research_six_grid-buttons";
+import KalingaBuzzTabs from "@/app/components/kalinga-buzz/KalingaBuzzTabs";
 
-export const metadata = {
-  title: "Kalinga Buzz - Monthly Newsletters | Kalinga University",
-  description:
-    "Stay updated with Kalinga Buzz, the monthly newsletter of Kalinga University. Discover campus news, academic achievements, research breakthroughs, and events.",
-  keywords: [
-    "Kalinga Buzz",
-    "University Newsletter",
-    "Kalinga University News",
-    "Campus Updates",
-    "Academic Achievements",
-    "Monthly Newsletter",
-    "Kalinga University",
-  ],
-  alternates: {
-    canonical: "https://kalingauniversity.ac.in/kalinga-buzz/",
-  },
-};
+// Disable static generation to prevent SSR issues
+export const dynamic = 'force-dynamic';
 
-export default function Page() {
-  const buttons = [
-    { id: 1, text: "Kalinga Buzz July 2019", href: "https://cdn.kalingauniversity.ac.in/buzz/July+2019.pdf" },
-    { id: 2, text: "Kalinga Buzz August 2019", href: "https://cdn.kalingauniversity.ac.in/buzz/Aug+2019.pdf" },
-    { id: 3, text: "Kalinga Buzz September 2019", href: "https://cdn.kalingauniversity.ac.in/buzz/Sep+2019.pdf" },
-    { id: 4, text: "Kalinga Buzz October 2019", href: "https://cdn.kalingauniversity.ac.in/buzz/Oct+2019.pdf" },
-    { id: 5, text: "Kalinga Buzz November 2019", href: "https://cdn.kalingauniversity.ac.in/buzz/Nov+2019.pdf" },
-    { id: 6, text: "Kalinga Buzz December 2019", href: "https://cdn.kalingauniversity.ac.in/buzz/Dec+2019.pdf" },
-  ];
 
-  const buttons2 = [
-    { id: 1, text: "Kalinga Buzz January 2020", href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+Jan+2020.pdf" },
-    { id: 2, text: "Kalinga Buzz February 2020", href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+Feb+2020.pdf" },
-    { id: 3, text: "Kalinga Buzz March 2020", href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+March+2020.pdf" },
-    { id: 4, text: "Kalinga Buzz April 2020", href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+April+2020.pdf" },
-    { id: 5, text: "Kalinga Buzz May 2020", href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+May+2020.pdf" },
-    { id: 6, text: "Kalinga Buzz June 2020", href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+June+2020.pdf" },
-    { id: 7, text: "Kalinga Buzz July 2020", href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+July+2020.pdf" },
-    { id: 8, text: "Kalinga Buzz September 2020", href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+September+2020.pdf" },
-    { id: 10, text: "Kalinga Buzz November 2020", href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+November+2020.pdf" },
-    { id: 11, text: "Kalinga Buzz December 2020", href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+Dec+2020.pdf" },
-  ];
 
-  const buttons3 = [
-    { id: 1, text: "Kalinga Buzz January 2021", href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+jan+2021.pdf" },
-    { id: 2, text: "Kalinga Buzz February 2021", href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+Feb+2021.pdf" },
-    { id: 3, text: "Kalinga Buzz April 2021", href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+april+2021.pdf" },
-  ];
+export default function KalingaBuzz() {
+
+  // const buttons = [
+  //   {
+  //     id: 1,
+  //     text: "Kalinga Buzz July 2019",
+  //     href: "https://cdn.kalingauniversity.ac.in/buzz/July+2019.pdf",
+  //   },
+  //   {
+  //     id: 2,
+  //     text: "Kalinga Buzz August 2019",
+  //     href: "https://cdn.kalingauniversity.ac.in/buzz/Aug+2019.pdf",
+  //   },
+  //   {
+  //     id: 3,
+  //     text: "Kalinga Buzz September 2019",
+  //     href: "https://cdn.kalingauniversity.ac.in/buzz/Sep+2019.pdf",
+  //   },
+  //   {
+  //     id: 4,
+  //     text: "Kalinga Buzz October 2019",
+  //     href: "https://cdn.kalingauniversity.ac.in/buzz/Oct+2019.pdf",
+  //   },
+  //   {
+  //     id: 5,
+  //     text: "Kalinga Buzz November 2019",
+  //     href: "https://cdn.kalingauniversity.ac.in/buzz/Nov+2019.pdf",
+  //   },
+  //   {
+  //     id: 6,
+  //     text: "Kalinga Buzz December 2019",
+  //     href: "https://cdn.kalingauniversity.ac.in/buzz/Dec+2019.pdf",
+  //   },
+  // ];
+
+  // const buttons2 = [
+  //   {
+  //     id: 1,
+  //     text: "Kalinga Buzz January 2020",
+  //     href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+Jan+2020.pdf",
+  //   },
+  //   {
+  //     id: 2,
+  //     text: "Kalinga Buzz February 2020",
+  //     href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+Feb+2020.pdf",
+  //   },
+  //   {
+  //     id: 3,
+  //     text: "Kalinga Buzz March 2020",
+  //     href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+March+2020.pdf",
+  //   },
+  //   {
+  //     id: 4,
+  //     text: "Kalinga Buzz April 2020",
+  //     href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+April+2020.pdf",
+  //   },
+  //   {
+  //     id: 5,
+  //     text: "Kalinga Buzz May 2020",
+  //     href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+May+2020.pdf",
+  //   },
+  //   {
+  //     id: 6,
+  //     text: "Kalinga Buzz June 2020",
+  //     href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+June+2020.pdf",
+  //   },
+  //   {
+  //     id: 7,
+  //     text: "Kalinga Buzz July 2020",
+  //     href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+July+2020.pdf",
+  //   },
+  //   {
+  //     id: 8,
+  //     text: "Kalinga Buzz September 2020",
+  //     href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+September+2020.pdf",
+  //   },
+  //   {
+  //     id: 10,
+  //     text: "Kalinga Buzz November 2020",
+  //     href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+November+2020.pdf",
+  //   },
+  //   {
+  //     id: 11,
+  //     text: "Kalinga Buzz December 2020",
+  //     href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+Dec+2020.pdf",
+  //   },
+  // ];
+
+  // const buttons3 = [
+  //   {
+  //     id: 1,
+  //     text: "Kalinga Buzz January 2021",
+  //     href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+jan+2021.pdf",
+  //   },
+  //   {
+  //     id: 2,
+  //     text: "Kalinga Buzz February 2021",
+  //     href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+Feb+2021.pdf",
+  //   },
+  //   {
+  //     id: 3,
+  //     text: "Kalinga Buzz April 2021",
+  //     href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+april+2021.pdf",
+  //   },
+
+  // ];
 
   const buttons4 = [
-    { id: 1, text: "Kalinga Buzz January 2025", href: "https://cdn.kalingauniversity.ac.in/buzz/Buzz+January+2025.pdf" },
-    { id: 2, text: "Kalinga Buzz February 2025", href: "https://cdn.kalingauniversity.ac.in/buzz/Buzz+February+2025.pdf" },
-    { id: 3, text: "Kalinga Buzz March 2025", href: "https://cdn.kalingauniversity.ac.in/buzz/Buzz+March+2025.pdf" },
-    { id: 4, text: "Kalinga Buzz April 2025", href: "https://cdn.kalingauniversity.ac.in/buzz/Buzz+April+2025.pdf" },
-    { id: 5, text: "Kalinga Buzz May 2025", href: "https://cdn.kalingauniversity.ac.in/buzz/Buzz+May+2025.pdf" },
-    { id: 6, text: "Kalinga Buzz June 2025", href: "https://cdn.kalingauniversity.ac.in/buzz/Buzz+June+2025.pdf" },
-    { id: 8, text: "Kalinga Buzz August 2025", href: "https://cdn.kalingauniversity.ac.in/buzz/Buzz+August+2025.pdf" },
-    { id: 10, text: "Kalinga Buzz October 2025", href: "https://cdn.kalingauniversity.ac.in/buzz/Buzz+October+2025.pdf" },
-    { id: 11, text: "Kalinga Buzz November 2025", href: "https://cdn.kalingauniversity.ac.in/buzz/Buzz+November+2025.pdf" },
+    {
+      id: 1,
+      text: "Kalinga Buzz January 2025",
+      href: "https://cdn.kalingauniversity.ac.in/buzz/Buzz+January+2025.pdf",
+    },
+    {
+      id: 2,
+      text: "Kalinga Buzz February 2025",
+      href: "https://cdn.kalingauniversity.ac.in/buzz/Buzz+February+2025.pdf",
+    },
+    {
+      id: 3,
+      text: "Kalinga Buzz March 2025",
+      href: "https://cdn.kalingauniversity.ac.in/buzz/Buzz+March+2025.pdf",
+    },
+    {
+      id: 4,
+      text: "Kalinga Buzz April 2025",
+      href: "https://cdn.kalingauniversity.ac.in/buzz/Buzz+April+2025.pdf",
+    },
+    {
+      id: 5,
+      text: "Kalinga Buzz May 2025",
+      href: "https://cdn.kalingauniversity.ac.in/buzz/Buzz+May+2025.pdf",
+    },
+    {
+      id: 6,
+      text: "Kalinga Buzz June 2025",
+      href: "https://cdn.kalingauniversity.ac.in/buzz/Buzz+June+2025.pdf",
+    },
+    {
+      id: 8,
+      text: "Kalinga Buzz August 2025",
+      href: "https://cdn.kalingauniversity.ac.in/buzz/Buzz+August+2025.pdf",
+    },
+    {
+      id: 10,
+      text: "Kalinga Buzz October 2025",
+      href: "https://cdn.kalingauniversity.ac.in/buzz/Buzz+October+2025.pdf",
+    },
+    {
+      id: 11,
+      text: "Kalinga Buzz November 2025",
+      href: "https://cdn.kalingauniversity.ac.in/buzz/Buzz+November+2025.pdf",
+    }
   ];
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Kalinga Buzz - Monthly Newsletters",
-    "description": "Monthly newsletters highlighting cultural events, research breakthroughs, and academic achievements at Kalinga University.",
-    "publisher": {
-      "@type": "University",
-      "name": "Kalinga University",
-      "url": "https://kalingauniversity.ac.in/"
-    }
-  };
+  const buttons5 = [
+    {
+      id: 1,
+      text: "Kalinga Buzz January 2026",
+      href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+January_2026.pdf",
+    },
+    {
+      id: 2,
+      text: "Kalinga Buzz February 2026",
+      href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+February_2026.pdf",
+    },
+    {
+      id: 3,
+      text: "Kalinga Buzz March 2026",
+      href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+March_2026.pdf",
+    },
+    {
+      id: 4,
+      text: "Kalinga Buzz April 2026",
+      href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+April_2026.pdf",
+    },
+    {
+      id: 5,
+      text: "Kalinga Buzz May 2026",
+      href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+May_2026.pdf",
+    },
+    {
+      id: 6,
+      text: "Kalinga Buzz June 2026",
+      href: "https://cdn.kalingauniversity.ac.in/buzz/Kalinga+Buzz+June_2026.pdf",
+    },
+  ];
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      <MainIntro
+        title="A One-Stop Update on Campus Life"
+        subtitle="An Initiative By Kalinga University"
+        description={["Stay connected and updated with our monthly newsletters! It highlights cultural events, ceremonies, research breakthroughs, sports achievements, academic achievements, students' and faculty achievements, and much more.",
+
+        ]}
+        imageUrl="https://cdn.kalingauniversity.ac.in/common/kalinga-buzz.webp"
+        imageAlt="Kalinga University Buzz"
       />
-      <KalingaBuzzClient
-        buttons={buttons}
-        buttons2={buttons2}
-        buttons3={buttons3}
-        buttons4={buttons4}
+      <KalingaBuzzTabs
+        year2026={buttons5}
+        year2025={buttons4}
+      // year2021={buttons3}
+      // year2020={buttons2}
+      // year2019={buttons}
       />
+
+
+
     </>
   );
 }

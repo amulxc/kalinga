@@ -49,7 +49,7 @@ const CSRClient = ({
             <ImageContent
                 hasImage={true}
                 readmore={false}
-                className="items-center justify-center"
+                className="items-center justify-center mt-16"
                 title="Corporate Social Responsibility (CSR)"
                 subtitleclassName="hidden"
                 imageSrc="https://cdn.kalingauniversity.ac.in/csr/bhagawan-sri.webp"

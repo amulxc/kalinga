@@ -21,29 +21,25 @@ import { ScrollScene } from "./components/gsap/Scrollscene";
 import QuickLinks from "./components/home/QuickLinks";
 import ValueAdditionVideoInterview from "./components/value-additions/valueadditionvideointerview";
 import MediaCardSlider from "./components/general/media-card-slider";
+// Promotional popup — disabled on request. Restore this import and the
+// <HomePopup /> below to bring it back.
+// import HomePopup from "./components/home/HomePopup";
 
-export const metadata = {
-  title: "Kalinga University Raipur | UGC Approved Private University",
-  description: "Kalinga University Raipur is a NAAC accredited, UGC approved private university in Chhattisgarh. Admission open 2026 for B.Tech, MBA, Law, and 100+ UG/PG courses.",
-  keywords: "Kalinga University Raipur, Private university in Chhattisgarh, UGC approved private university, NAAC accredited private university, University admissions 2026",
-  alternates: {
-    canonical: "https://kalingauniversity.ac.in/",
-  },
-};
+
 
 export default function Home() {
   const videoItems = [
     {
       id: 1,
       title: "Mansi Majumdar",
-      description: "Department of Zoology",
+      description: "M.Sc. Zoology",
       videoUrl: "https://www.youtube.com/watch?v=JLlMztuYLao",
       thumbnail: "https://i.ytimg.com/vi/JLlMztuYLao/hqdefault.jpg",
     },
     {
       id: 2,
       title: "Shreyanka Raha",
-      description: "Department of Journalism & Mass Communication",
+      description: "BJMC",
       videoUrl: "https://www.youtube.com/watch?v=U-ofFXqFKfU",
       thumbnail: "https://i.ytimg.com/vi/U-ofFXqFKfU/hqdefault.jpg",
     },
@@ -71,6 +67,8 @@ export default function Home() {
   ];
   return (
     <>
+      {/* Home page promotional popup (desktop + mobile) — disabled on request */}
+      {/* <HomePopup /> */}
       {/* Hero Section */}
       <HeroSection />
 
@@ -86,7 +84,7 @@ export default function Home() {
         description="Spread across 50+ Acres of Land, the University offers fully equipped infrastructure with the most advanced curriculum that prepares students to compete in global opportunities. Every space on our campus generates curiosity and encourages motivation among young minds. We just don't focus on classroom-based learning, but our primary focus is to provide a holistic learning experience to our students so that they can become all-rounders in their personal and professional lives. With a supportive and inclusive learning environment, our students have achieved remarkable success and transformed their DREAMS into REALITY."
       />
       {/* <ImageAnimation /> */}
-      <ScrollScene />
+    {/* <ScrollScene /> */}
 
       <Facilities />
       <Placements hideMilestones={false} />
@@ -94,7 +92,10 @@ export default function Home() {
         title="We Promised. We Delivered."
         description=""
       />
-      <Testimonials />
+      <Testimonials
+        title="Stories that Define Kalinga's Spirit"
+        subtitle="Journeys that Inspire"
+      />
       <MediaCardSlider
         categoryTitle="Transformative Learning Experience"
         title="Hear From Our Students"

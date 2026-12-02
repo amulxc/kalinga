@@ -36,104 +36,126 @@ const IQAC_TABS = [
 ];
 
 const FEES_COMMERCE = {
-    title: "Faculty of Commerce & Management",
-    columns: [
-        "S.No.",
-        "Course",
-        "Tenure (Years)",
-        "Sem",
-        "Proposed Tuition Fee Per Sem (INR)",
-        "Prospectus/ KLSEE Fees (One Time) (INR)",
-        "Personal Interview Fee (INR)",
-        "Caution Money (One Time) Refundable (INR)",
-        "Uniform Fee (One Time) (INR)",
-        "Exam Fees (Per Sem) (INR)",
-        "Total Fees (INR)",
+    tables: [
+        {
+            title: "Department of Commerce",
+            columns: [
+                "S.No.",
+                "Course",
+                "Tenure (Years)",
+                "Sem",
+                "Proposed Tuition Fee Per Sem (INR)",
+                "Prospectus KALSEE/KAL-MAT Fees (One Time) (INR)",
+                "Personal Interview Fee (INR)",
+                "Caution Money (One Time) Refundable (INR)",
+                "Uniform Fee (One Time) (INR)",
+                "Exam Fees (Per Sem) (INR)",
+                "Total Fees (INR)",
+            ],
+            rows: [
+                {
+                    "S.No.": 1,
+                    Course: "BBA* (Single Specialisation)",
+                    "Tenure (Years)": 3,
+                    Sem: 6,
+                    "Proposed Tuition Fee Per Sem (INR)": "55,000/-",
+                    "Prospectus KALSEE/KAL-MAT Fees (One Time) (INR)": "1,400/- (KAL-MAT)",
+                    "Personal Interview Fee (INR)": "1,000/-",
+                    "Caution Money (One Time) Refundable (INR)": "3,000/-",
+                    "Uniform Fee (One Time) (INR)": "4,950/-",
+                    "Exam Fees (Per Sem) (INR)": "1,500/-",
+                    "Total Fees (INR)": "3,48,350/-",
+                },
+                {
+                    "S.No.": 2,
+                    Course: "Master of Commerce (M. Com. Pass)",
+                    "Tenure (Years)": 2,
+                    Sem: 4,
+                    "Proposed Tuition Fee Per Sem (INR)": "30,000/-",
+                    "Prospectus KALSEE/KAL-MAT Fees (One Time) (INR)": "1,400/- (KALSEE)",
+                    "Personal Interview Fee (INR)": "-",
+                    "Caution Money (One Time) Refundable (INR)": "3,000/-",
+                    "Uniform Fee (One Time) (INR)": "-",
+                    "Exam Fees (Per Sem) (INR)": "1,500/-",
+                    "Total Fees (INR)": "1,30,400/-",
+                },
+                {
+                    "S.No.": 3,
+                    Course: "BBA film making",
+                    "Tenure (Years)": 3,
+                    Sem: 6,
+                    "Proposed Tuition Fee Per Sem (INR)": "60,000/-",
+                    "Prospectus KALSEE/KAL-MAT Fees (One Time) (INR)": "1,400/- (KAL-MAT)",
+                    "Personal Interview Fee (INR)": "-",
+                    "Caution Money (One Time) Refundable (INR)": "3,000/-",
+                    "Uniform Fee (One Time) (INR)": "4,950/-",
+                    "Exam Fees (Per Sem) (INR)": "1,500/-",
+                    "Total Fees (INR)": "3,78,350/-",
+                },
+                {
+                    "S.No.": 4,
+                    Course: "Bachelor of Commerce (B. Com. Pass)",
+                    "Tenure (Years)": 3,
+                    Sem: 6,
+                    "Proposed Tuition Fee Per Sem (INR)": "25,000/-",
+                    "Prospectus KALSEE/KAL-MAT Fees (One Time) (INR)": "1,400/- (KALSEE)",
+                    "Personal Interview Fee (INR)": "-",
+                    "Caution Money (One Time) Refundable (INR)": "3,000/-",
+                    "Uniform Fee (One Time) (INR)": "4,950/-",
+                    "Exam Fees (Per Sem) (INR)": "1,500/-",
+                    "Total Fees (INR)": "1,68,350/-",
+                },
+                // {
+                //     "S.No.": 5,
+                //     Course: "B. Com. (Banking & Finance) {Includes Taxation & GST}",
+                //     "Tenure (Years)": 3,
+                //     Sem: 6,
+                //     "Proposed Tuition Fee Per Sem (INR)": "35,000/-",
+                //     "Prospectus/ KLSEE Fees (One Time) (INR)": "1,400/-",
+                //     "Personal Interview Fee (INR)": "-",
+                //     "Caution Money (One Time) Refundable (INR)": "3,000/-",
+                //     "Uniform Fee (One Time) (INR)": "4,950/-",
+                //     "Exam Fees (Per Sem) (INR)": "1,500/-",
+                //     "Total Fees (INR)": "2,28,350/-",
+                // },
+            ],
+        },
+        {
+            title: "Department of Management",
+            columns: [
+                "S.No.",
+                "Course",
+                "Tenure (Years)",
+                "Sem",
+                "Proposed Tuition Fee Per Sem (INR)",
+                "Prospectus KAL-MAT Fees (One Time) (INR)",
+                "Personal Interview Fee (INR)",
+                "Caution Money (One Time) Refundable (INR)",
+                "Uniform Fee (One Time) (INR)",
+                "Exam Fees (Per Sem) (INR)",
+                "Total Fees (INR)",
+            ],
+            rows: [
+                {
+                    "S.No.": 1,
+                    Course: "MBA**",
+                    "Tenure (Years)": 2,
+                    Sem: 4,
+                    "Proposed Tuition Fee Per Sem (INR)": "1,25,000/-",
+                    "Prospectus KAL-MAT Fees (One Time) (INR)": "2,000/-",
+                    "Personal Interview Fee (INR)": "1,500/-",
+                    "Caution Money (One Time) Refundable (INR)": "3,000/-",
+                    "Uniform Fee (One Time) (INR)": "4,950/-",
+                    "Exam Fees (Per Sem) (INR)": "1,500/-",
+                    "Total Fees (INR)": "5,15,950/-",
+                },
+            ],
+        },
     ],
-    rows: [
-        {
-            "S.No.": 1,
-            Course: "MBA**",
-            "Tenure (Years)": 2,
-            Sem: 4,
-            "Proposed Tuition Fee Per Sem (INR)": "1,25,000/-",
-            "Prospectus/ KLSEE Fees (One Time) (INR)": "2,000/-",
-            "Personal Interview Fee (INR)": "1,500/-",
-            "Caution Money (One Time) Refundable (INR)": "3,000/-",
-            "Uniform Fee (One Time) (INR)": "4,950/-",
-            "Exam Fees (Per Sem) (INR)": "1,500/-",
-            "Total Fees (INR)": "5,15,950/-",
-        },
-        {
-            "S.No.": 2,
-            Course: "BBA* (Single Specialisation)",
-            "Tenure (Years)": 3,
-            Sem: 6,
-            "Proposed Tuition Fee Per Sem (INR)": "55,000/-",
-            "Prospectus/ KLSEE Fees (One Time) (INR)": "1,000/-",
-            "Personal Interview Fee (INR)": "1,400/-",
-            "Caution Money (One Time) Refundable (INR)": "3,000/-",
-            "Uniform Fee (One Time) (INR)": "4,950/-",
-            "Exam Fees (Per Sem) (INR)": "1,500/-",
-            "Total Fees (INR)": "3,48,350/-",
-        },
-        {
-            "S.No.": 3,
-            Course: "Master of Commerce (M. Com. Pass)",
-            "Tenure (Years)": 2,
-            Sem: 4,
-            "Proposed Tuition Fee Per Sem (INR)": "30,000/-",
-            "Prospectus/ KLSEE Fees (One Time) (INR)": "1,400/-",
-            "Personal Interview Fee (INR)": "-",
-            "Caution Money (One Time) Refundable (INR)": "3,000/-",
-            "Uniform Fee (One Time) (INR)": "-",
-            "Exam Fees (Per Sem) (INR)": "1,500/-",
-            "Total Fees (INR)": "1,30,400/-",
-        },
-        {
-            "S.No.": 4,
-            Course: "Master of Commerce (M. Com.) (Banking & Finance)",
-            "Tenure (Years)": 2,
-            Sem: 4,
-            "Proposed Tuition Fee Per Sem (INR)": "35,000/-",
-            "Prospectus/ KLSEE Fees (One Time) (INR)": "1,400/-",
-            "Personal Interview Fee (INR)": "-",
-            "Caution Money (One Time) Refundable (INR)": "3,000/-",
-            "Uniform Fee (One Time) (INR)": "-",
-            "Exam Fees (Per Sem) (INR)": "1,500/-",
-            "Total Fees (INR)": "1,50,400/-",
-        },
-        {
-            "S.No.": 5,
-            Course: "Bachelor of Commerce (B. Com. Pass)",
-            "Tenure (Years)": 3,
-            Sem: 6,
-            "Proposed Tuition Fee Per Sem (INR)": "25,000/-",
-            "Prospectus/ KLSEE Fees (One Time) (INR)": "1,400/-",
-            "Personal Interview Fee (INR)": "-",
-            "Caution Money (One Time) Refundable (INR)": "3,000/-",
-            "Uniform Fee (One Time) (INR)": "4,950/-",
-            "Exam Fees (Per Sem) (INR)": "1,500/-",
-            "Total Fees (INR)": "1,68,350/-",
-        },
-        {
-            "S.No.": 6,
-            Course: "B. Com. (Banking & Finance) {Includes Taxation & GST}",
-            "Tenure (Years)": 3,
-            Sem: 6,
-            "Proposed Tuition Fee Per Sem (INR)": "35,000/-",
-            "Prospectus/ KLSEE Fees (One Time) (INR)": "1,400/-",
-            "Personal Interview Fee (INR)": "-",
-            "Caution Money (One Time) Refundable (INR)": "3,000/-",
-            "Uniform Fee (One Time) (INR)": "4,950/-",
-            "Exam Fees (Per Sem) (INR)": "1,500/-",
-            "Total Fees (INR)": "2,28,350/-",
-        },
-    ],
-    notes: [
-        "MBA Specialisations (Select any Two): Banking & Insurance, Business Analytics, Digital Marketing & E-Commerce, Finance, Healthcare & Hospital Management, Hotel & Hospitality Management, Human Resource Management, Information Technology, International Business, Logistics & Supply Chain Management, Marketing Management, NGO Management.",
-        "BBA Specialisations (Select any One): Airline & Airport Operations Management, Digital Marketing & E-Commerce, Event Management & Public Relations, Family Business & Startups, Finance, Fintech, Hospital Administration, Human Resource Management, Marketing Management, Aviation.",
-    ],
+    // notes: [
+    //     "* MBA Specialisations (select any from mba): Business Analytics, Digital Marketing & E-Commerce, Finance Management, Healthcare and Hospital Management, Human Resource Management, International Business Management, Logistics and Supply Chain Management, Marketing Management, Pharmaceutical Business Management, Startup and Entrepreneurship",
+    //     "BBA Specialisations (select any from bba): Airline & Airport Operations Management, Digital Marketing & E-Commerce, Event Management & Public Relations, Family Business & Startups, Finance, Fintech, Hospital Administration, Human Resource Management, Marketing Management, Aviation.",
+    // ],
 };
 
 const FEES_ENGINEERING = {
@@ -156,12 +178,12 @@ const FEES_ENGINEERING = {
             Course: "M.Tech",
             "Tenure (Years)": 2,
             Sem: 4,
-            "Proposed Tuition Fee Per Sem (INR)": "45,000/-",
+            "Proposed Tuition Fee Per Sem (INR)": "30,000/-",
             "Prospectus/ KALSEE Fees (One Time) (INR)": "1,400/-",
             "Caution Money (One Time) Refundable (INR)": "3,000/-",
             "Uniform Fee (One Time) (INR)": "-",
             "Exam Fees (Per Sem) (INR)": "1,500/-",
-            "Total Fees (INR)": "1,90,400/-",
+            "Total Fees (INR)": "1,30,400/-",
         },
         {
             "S.No.": 2,
@@ -391,20 +413,20 @@ const FEES_IT = {
             "Exam Fees (Per Sem) (INR)": "1,500/-",
             "Total Fees (INR)": "2,43,350/-",
         },
-        // {
-        //     "S.No.": 9,
-        //     Course: "Bachelor in Computer Application (BCA)",
-        //     "Tenure (Years)": 3,
-        //     Sem: 6,
-        //     "Proposed Tuition Fee Per Sem (INR)": "55,000/-",
-        //     "Prospectus/ KALSEE Fees (One Time) (INR)": "1,400/-",
-        //     "Caution Money (One Time) (INR)": "3,000/-",
-        //     "Uniform Fee (One Time) (INR)": "4,950/-",
-        //     "Exam Fees (Per Sem) (INR)": "1,500/-",
-        //     "Total Fees (INR)": "3,48,350/-",
-        // },
         {
             "S.No.": 9,
+            Course: "BCA in Game Development with AI",
+            "Tenure (Years)": 3,
+            Sem: 6,
+            "Proposed Tuition Fee Per Sem (INR)": "70,000/-",
+            "Prospectus/ KALSEE Fees (One Time) (INR)": "1,400/-",
+            "Caution Money (One Time) (INR)": "3,000/-",
+            "Uniform Fee (One Time) (INR)": "4,950/-",
+            "Exam Fees (Per Sem) (INR)": "1,500/-",
+            "Total Fees (INR)": "4,38,350/-",
+        },
+        {
+            "S.No.": 10,
             Course: "BCA in AI & ML",
             "Tenure (Years)": 3,
             Sem: 6,
@@ -454,12 +476,12 @@ const FEES_SCIENCE = {
             Course: "Master of Science",
             "Tenure (Years)": 2,
             Sem: 4,
-            "Proposed Tuition Fee Per Sem (INR)": "30,000/-",
+            "Proposed Tuition Fee Per Sem (INR)": "22,500/-",
             "Prospectus/ KALSEE Fees (One Time) (INR)": "1,400/-",
             "Caution Money (One Time) Refundable (INR)": "3,000/-",
             "Uniform Fee (One Time) (INR)": "-",
             "Exam Fees (Per Sem) (INR)": "1,500/-",
-            "Total Fees (INR)": "1,30,400/-",
+            "Total Fees (INR)": "1,00,400/-",
         },
         {
             "S.No.": 2,
@@ -475,7 +497,7 @@ const FEES_SCIENCE = {
         },
         {
             "S.No.": 3,
-            Course: "B.Sc. (Biotechnology / Biochemistry / Bioinformatics / Microbiology)",
+            Course: "B.Sc. (Biotechnology / Microbiology)",
             "Tenure (Years)": 3,
             Sem: 6,
             "Proposed Tuition Fee Per Sem (INR)": "35,000/-",
@@ -487,15 +509,27 @@ const FEES_SCIENCE = {
         },
         {
             "S.No.": 4,
-            Course: "Master of Science (Forensic Science)",
-            "Tenure (Years)": 2,
-            Sem: 4,
-            "Proposed Tuition Fee Per Sem (INR)": "60,000/-",
+            Course: "B.Sc. (Biochemistry / Bioinformatics)",
+            "Tenure (Years)": 3,
+            Sem: 6,
+            "Proposed Tuition Fee Per Sem (INR)": "35,000/-",
             "Prospectus/ KALSEE Fees (One Time) (INR)": "1,400/-",
             "Caution Money (One Time) Refundable (INR)": "3,000/-",
             "Uniform Fee (One Time) (INR)": "-",
             "Exam Fees (Per Sem) (INR)": "1,500/-",
-            "Total Fees (INR)": "2,50,400/-",
+            "Total Fees (INR)": "2,23,400/-",
+        },
+        {
+            "S.No.": 4,
+            Course: "Master of Science (Forensic Science)",
+            "Tenure (Years)": 2,
+            Sem: 4,
+            "Proposed Tuition Fee Per Sem (INR)": "50,000/-",
+            "Prospectus/ KALSEE Fees (One Time) (INR)": "1,400/-",
+            "Caution Money (One Time) Refundable (INR)": "3,000/-",
+            "Uniform Fee (One Time) (INR)": "-",
+            "Exam Fees (Per Sem) (INR)": "1,500/-",
+            "Total Fees (INR)": "2,10,400/-",
         },
         {
             "S.No.": 5,
@@ -565,9 +599,9 @@ const FEES_SCIENCE = {
             "Proposed Tuition Fee Per Sem (INR)": "30,000/-",
             "Prospectus/ KALSEE Fees (One Time) (INR)": "1,400/-",
             "Caution Money (One Time) Refundable (INR)": "3,000/-",
-            "Uniform Fee (One Time) (INR)": "4,950/-",
+            "Uniform Fee (One Time) (INR)": "-",
             "Exam Fees (Per Sem) (INR)": "1,500/-",
-            "Total Fees (INR)": "1,98,350/-",
+            "Total Fees (INR)": "1,93,400/-",
         },
         {
             "S.No.": 11,
@@ -577,9 +611,9 @@ const FEES_SCIENCE = {
             "Proposed Tuition Fee Per Sem (INR)": "30,000/-",
             "Prospectus/ KALSEE Fees (One Time) (INR)": "1,400/-",
             "Caution Money (One Time) Refundable (INR)": "3,000/-",
-            "Uniform Fee (One Time) (INR)": "4,750/-",
+            "Uniform Fee (One Time) (INR)": "-",
             "Exam Fees (Per Sem) (INR)": "1,500/-",
-            "Total Fees (INR)": "1,98,350/-",
+            "Total Fees (INR)": "1,93,400/-",
         },
         {
             "S.No.": 12,
@@ -589,9 +623,9 @@ const FEES_SCIENCE = {
             "Proposed Tuition Fee Per Sem (INR)": "30,000/-",
             "Prospectus/ KALSEE Fees (One Time) (INR)": "1,400/-",
             "Caution Money (One Time) Refundable (INR)": "3,000/-",
-            "Uniform Fee (One Time) (INR)": "4,950/-",
+            "Uniform Fee (One Time) (INR)": "-",
             "Exam Fees (Per Sem) (INR)": "1,500/-",
-            "Total Fees (INR)": "1,35,350/-",
+            "Total Fees (INR)": "1,30,400/-",
         },
         {
             "S.No.": 13,
@@ -601,9 +635,9 @@ const FEES_SCIENCE = {
             "Proposed Tuition Fee Per Sem (INR)": "30,000/-",
             "Prospectus/ KALSEE Fees (One Time) (INR)": "1,400/-",
             "Caution Money (One Time) Refundable (INR)": "3,000/-",
-            "Uniform Fee (One Time) (INR)": "4,950/-",
+            "Uniform Fee (One Time) (INR)": "-",
             "Exam Fees (Per Sem) (INR)": "1,500/-",
-            "Total Fees (INR)": "1,35,350/-",
+            "Total Fees (INR)": "1,30,400/-",
         },
         {
             "S.No.": 14,
@@ -649,9 +683,9 @@ const FEES_SCIENCE = {
             "Proposed Tuition Fee Per Sem (INR)": "20,000/-",
             "Prospectus/ KALSEE Fees (One Time) (INR)": "1,400/-",
             "Caution Money (One Time) Refundable (INR)": "3,000/-",
-            "Uniform Fee (One Time) (INR)": "4,950/-",
+            "Uniform Fee (One Time) (INR)": "-",
             "Exam Fees (Per Sem) (INR)": "1,500/-",
-            "Total Fees (INR)": "1,38,350/-",
+            "Total Fees (INR)": "1,33,400/-",
         },
     ],
     notes: [
@@ -677,7 +711,7 @@ const FEES_ARTS = {
     rows: [
         {
             "S.No.": 1,
-            Course: "BA in Liberal Arts",
+            Course: "BA in Liberal Arts with PSC Coaching",
             "Tenure (Years)": 3,
             Sem: 6,
             "Proposed Tuition Fee Per Sem (INR)": "50,000/-",
@@ -689,15 +723,15 @@ const FEES_ARTS = {
         },
         {
             "S.No.": 2,
-            Course: "MA (PSC Coaching)",
+            Course: "MA",
             "Tenure (Years)": 2,
             Sem: 4,
-            "Proposed Tuition Fee Per Sem (INR)": "20,000/-",
+            "Proposed Tuition Fee Per Sem (INR)": "17,500/-",
             "Prospectus/ KALSEE Fees (One Time) (INR)": "1,400/-",
             "Caution Money (One Time) Refundable (INR)": "3,000/-",
             "Uniform Fee (One Time) (INR)": "-",
             "Exam Fees (Per Sem) (INR)": "1,500/-",
-            "Total Fees (INR)": "90,400/-",
+            "Total Fees (INR)": "80,400/-",
         },
         {
             "S.No.": 3,
@@ -713,15 +747,15 @@ const FEES_ARTS = {
         },
         {
             "S.No.": 4,
-            Course: "MSW with PSC Coaching",
+            Course: "MSW",
             "Tenure (Years)": 2,
             Sem: 4,
-            "Proposed Tuition Fee Per Sem (INR)": "25,000/-",
+            "Proposed Tuition Fee Per Sem (INR)": "17,500/-",
             "Prospectus/ KALSEE Fees (One Time) (INR)": "1,400/-",
             "Caution Money (One Time) Refundable (INR)": "3,000/-",
             "Uniform Fee (One Time) (INR)": "-",
             "Exam Fees (Per Sem) (INR)": "1,500/-",
-            "Total Fees (INR)": "1,10,400/-",
+            "Total Fees (INR)": "80,400/-",
         },
         {
             "S.No.": 5,
@@ -731,9 +765,9 @@ const FEES_ARTS = {
             "Proposed Tuition Fee Per Sem (INR)": "20,000/-",
             "Prospectus/ KALSEE Fees (One Time) (INR)": "1,400/-",
             "Caution Money (One Time) Refundable (INR)": "3,000/-",
-            "Uniform Fee (One Time) (INR)": "4,950/-",
+            "Uniform Fee (One Time) (INR)": "-",
             "Exam Fees (Per Sem) (INR)": "1,500/-",
-            "Total Fees (INR)": "1,38,350/-",
+            "Total Fees (INR)": "1,33,400/-",
         },
         {
             "S.No.": 6,
@@ -755,9 +789,9 @@ const FEES_ARTS = {
             "Proposed Tuition Fee Per Sem (INR)": "27,500/-",
             "Prospectus/ KALSEE Fees (One Time) (INR)": "1,400/-",
             "Caution Money (One Time) Refundable (INR)": "3,000/-",
-            "Uniform Fee (One Time) (INR)": "4,950/-",
+            "Uniform Fee (One Time) (INR)": "-",
             "Exam Fees (Per Sem) (INR)": "1,500/-",
-            "Total Fees (INR)": "1,20,400/-",
+            "Total Fees (INR)": "1,78,400/-",
         },
         {
             "S.No.": 8,
@@ -771,21 +805,21 @@ const FEES_ARTS = {
             "Exam Fees (Per Sem) (INR)": "1,500/-",
             "Total Fees (INR)": "1,70,400/-",
         },
-        {
-            "S.No.": 9,
-            Course: "BA Film Making",
-            "Tenure (Years)": 3,
-            Sem: 6,
-            "Proposed Tuition Fee Per Sem (INR)": "40,000/-",
-            "Prospectus/ KALSEE Fees (One Time) (INR)": "1,400/-",
-            "Caution Money (One Time) Refundable (INR)": "3,000/-",
-            "Uniform Fee (One Time) (INR)": "4,950/-",
-            "Exam Fees (Per Sem) (INR)": "1,500/-",
-            "Total Fees (INR)": "2,58,350/-",
-        },
+        // {
+        //     "S.No.": 7,
+        //     Course: "BA Film Making",
+        //     "Tenure (Years)": 3,
+        //     Sem: 6,
+        //     "Proposed Tuition Fee Per Sem (INR)": "40,000/-",
+        //     "Prospectus/ KALSEE Fees (One Time) (INR)": "1,400/-",
+        //     "Caution Money (One Time) Refundable (INR)": "3,000/-",
+        //     "Uniform Fee (One Time) (INR)": "4,950/-",
+        //     "Exam Fees (Per Sem) (INR)": "1,500/-",
+        //     "Total Fees (INR)": "2,58,350/-",
+        // },
     ],
     notes: [
-        "Subjects for MA: Economics, English, Geography, Hindi, History, Mathematics, Political Science, Sociology, Psychology, Public Administration & Economics",
+        "Subjects for MA: Economics, English, Geography, Hindi, History, Mathematics, Political Science, Psychology, Public Administration & Sociology",
         "Subjects for BA: Choose any 3 from Political Science, Public Administration, Sociology, History, Geography, Psychology, Economics (English & Hindi / Advanced English compulsory)",
     ],
 };
@@ -997,11 +1031,11 @@ const FEES_EDUCATION = {
             "Tenure (Years)": 2,
             Sem: 4,
             "Tuition Fee Per Sem / Year (INR)": "18,000/-",
-            "Prospectus/ KALSEE Fees (One Time) (INR)": "1,200/-",
-            "Caution Money (One Time) Refundable (INR)": "2,500/-",
+            "Prospectus/ KALSEE Fees (One Time) (INR)": "1,400/-",
+            "Caution Money (One Time) Refundable (INR)": "3,000/-",
             "Uniform Fee (One Time) (INR)": "-",
             "Exam Fees (Per Sem) (INR)": "1,500/-",
-            "Total Fees (INR)": "81,700/-",
+            "Total Fees (INR)": "82,400/-",
         },
         {
             "S.No.": 4,
@@ -1009,11 +1043,11 @@ const FEES_EDUCATION = {
             "Tenure (Years)": 2,
             Sem: 4,
             "Tuition Fee Per Sem / Year (INR)": "18,000/-",
-            "Prospectus/ KALSEE Fees (One Time) (INR)": "1,200/-",
-            "Caution Money (One Time) Refundable (INR)": "2,500/-",
+            "Prospectus/ KALSEE Fees (One Time) (INR)": "1,400/-",
+            "Caution Money (One Time) Refundable (INR)": "3,000/-",
             "Uniform Fee (One Time) (INR)": "-",
             "Exam Fees (Per Sem) (INR)": "1,500/-",
-            "Total Fees (INR)": "81,700/-",
+            "Total Fees (INR)": "82,400/-",
         },
     ],
     notes: [],
@@ -1021,55 +1055,18 @@ const FEES_EDUCATION = {
 
 const FEES_RESEARCH = {
     title: "PhD Programs",
-    columns: [
-        "S.No.",
-        "Course",
-        "Year",
-        "Sem",
-        "Fee Sem-1 (INR)",
-        "Fee Sem-2 (INR)",
-        "Fee Sem-3 (INR)",
-        "Fee Sem-4 (INR)",
-        "Fee Sem-5 (INR)",
-        "Fee Sem-6 (INR)",
-        "Fee Sem-7 (INR)",
-        "Fee Sem-8 (INR)",
-        "KALSEE Fees (One Time) (INR)",
-        "Total Fees (INR)",
-    ],
+    columns: ["Particulars", "Ph. D. (Part Time)", "Ph. D. (Full Time)"],
     rows: [
-        {
-            "S.No.": 1,
-            Course: "Ph. D. (Part Time)",
-            Year: 4,
-            Sem: 8,
-            "Fee Sem-1 (INR)": "50,000",
-            "Fee Sem-2 (INR)": "50,000",
-            "Fee Sem-3 (INR)": "50,000",
-            "Fee Sem-4 (INR)": "50,000",
-            "Fee Sem-5 (INR)": "50,000",
-            "Fee Sem-6 (INR)": "50,000",
-            "Fee Sem-7 (INR)": "50,000",
-            "Fee Sem-8 (INR)": "50,000",
-            "KALSEE Fees (One Time) (INR)": "3,000",
-            "Total Fees (INR)": "4,03,000/-",
-        },
-        {
-            "S.No.": 2,
-            Course: "Ph. D. (Full Time)",
-            Year: 3,
-            Sem: 6,
-            "Fee Sem-1 (INR)": "80,000",
-            "Fee Sem-2 (INR)": "80,000",
-            "Fee Sem-3 (INR)": "80,000",
-            "Fee Sem-4 (INR)": "60,000",
-            "Fee Sem-5 (INR)": "50,000",
-            "Fee Sem-6 (INR)": "50,000",
-            "Fee Sem-7 (INR)": "NA",
-            "Fee Sem-8 (INR)": "NA",
-            "KALSEE Fees (One Time) (INR)": "3,000",
-            "Total Fees (INR)": "4,03,000/-",
-        },
+        { Particulars: "Fee Semester-1", "Ph. D. (Part Time)": "55,000", "Ph. D. (Full Time)": "80,000" },
+        { Particulars: "Fee Semester-2", "Ph. D. (Part Time)": "55,000", "Ph. D. (Full Time)": "80,000" },
+        { Particulars: "Fee Semester-3", "Ph. D. (Part Time)": "55,000", "Ph. D. (Full Time)": "80,000" },
+        { Particulars: "Fee Semester-4", "Ph. D. (Part Time)": "55,000", "Ph. D. (Full Time)": "80,000" },
+        { Particulars: "Fee Semester-5", "Ph. D. (Part Time)": "55,000", "Ph. D. (Full Time)": "60,000" },
+        { Particulars: "Fee Semester-6", "Ph. D. (Part Time)": "55,000", "Ph. D. (Full Time)": "60,000" },
+        { Particulars: "Fee Semester-7", "Ph. D. (Part Time)": "55,000", "Ph. D. (Full Time)": "NA" },
+        { Particulars: "Fee Semester-8", "Ph. D. (Part Time)": "55,000", "Ph. D. (Full Time)": "NA" },
+        { Particulars: "Kalsee", "Ph. D. (Part Time)": "4000", "Ph. D. (Full Time)": "4000" },
+        { Particulars: "Total Fees (INR)", "Ph. D. (Part Time)": "4,44,000/-", "Ph. D. (Full Time)": "4,44,000/-" },
     ],
     knowMoreHref: "https://cdn.kalingauniversity.ac.in/phd/Ph.+D.+2026+Notification.pdf",
     notes: [],
@@ -1097,25 +1094,28 @@ const OTHER_CHARGES = {
     lateralEntryFee: "One Time - Rs. 3,000/-",
     creditTransfer: "(One time) - Rs. 5,000/-",
     transport: [
-        { route: "From Dhamtari", fee: "INR 38,000/- Per Year" },
-        { route: "From Kurud", fee: "INR 32,000/- Per Year" },
-        { route: "From Bhilai", fee: "INR 33,000/- Per Year" },
-        { route: "From Patan, Siltara, Urla & Mandhar", fee: "INR 31,000/- Per Year" },
-        { route: "From Durg, Tilda & Simga", fee: "INR 34,000/- Per Year" },
-        { route: "From Mahasamund", fee: "INR 33,000/- Per Year" },
-        { route: "From Bhansoj", fee: "INR 25,000/- Per Year" },
-        { route: "From Rajim & Beergaon", fee: "INR 30,000/- Per Year" },
-        { route: "From Raipur City", fee: "INR 25,000/- Per Year" },
-        { route: "From Arang & Abhanpur", fee: "INR 24,000/- Per Year" },
+        { route: "From Dhamtari", fee: "INR 40,000/- Per Year" },
+        { route: "From Kurud", fee: "INR 34,000/- Per Year" },
+        { route: "From Bhilai", fee: "INR 35,000/- Per Year" },
+        { route: "From Patan, Siltara, Urla & Mandhar", fee: "INR 33,000/- Per Year" },
+        { route: "From Durg, Tilda & Simga", fee: "INR 36,000/- Per Year" },
+        { route: "From Mahasamund", fee: "INR 35,000/- Per Year" },
+        { route: "From Bhansoj", fee: "INR 26,000/- Per Year" },
+        { route: "From Rajim & Beergaon", fee: "INR 31,000/- Per Year" },
+        { route: "From Raipur City", fee: "INR 26,000/- Per Year" },
+        { route: "From Arang & Abhanpur", fee: "INR 25,000/- Per Year" },
         {
             route:
-                "From New Raipur (Sector – 27, 29, 17, Chicha, CO Hospital, Stadium, Palaud, Kotni)",
-            fee: "INR 18,000/- Per Year",
+                "From New Raipur (Sector – 27, 29, 17, Chicha,Balco Hospital, Stadium, Palaud, Kotni)",
+            fee: "INR 19,000/- Per Year",
         },
-        { route: "From Mandir Hasaud", fee: "INR 18,000/- Per Year" },
+        { route: "From Mandir Hasaud", fee: "INR 19,000/- Per Year" },
+    ],
+    notes: [
+        "The above mentioned transport fee is for the academic session 2026-27.",
     ],
     scholarship:
-        "Scholarships (General, Merit & Girl Student) are available on Tuition Fees. The above scholarships are not applicable to Pharmacy, Education, and Research Programs.",
+        "Scholarships (General, Merit & Girl Student) are available on Tuition Fees. The scholarships are not applicable to Pharmacy, Education, and Research Programs.",
     // uniformDetails: "Uniform Includes - 2 Trousers, 2 Shirts, 1 Blazer, 1 T-Shirt, 1 Lower, 1 Tie, 1 Bag",
 };
 
@@ -1124,19 +1124,27 @@ const OTHER_CHARGES = {
  *  ----------------------------*/
 function ScrollTable({ columns, rows }) {
     return (
-        <div className="mt-2 border border-gray-200 rounded-lg overflow-hidden">
-            <div className="w-full max-w-full overflow-x-auto overflow-y-auto max-h-[520px] custom-scrollbar">
-                <table className="w-max min-w-full border-collapse">
+        <div className="mt-2 border border-gray-200 rounded-lg overflow-hidden h-full flex flex-col">
+            <div className="w-full max-w-full overflow-x-auto overflow-y-auto custom-scrollbar flex-1">
+                <table className="w-full border-collapse table-fixed min-w-[800px]">
                     <thead className="sticky top-0 z-10">
                         <tr className="bg-[var(--dark-blue)] text-white">
-                            {columns.map((c) => (
-                                <th
-                                    key={c}
-                                    className="px-4 py-3 text-left font-plus-jakarta-sans text-sm md:text-base font-semibold whitespace-nowrap"
-                                >
-                                    {c}
-                                </th>
-                            ))}
+                            {columns.map((c) => {
+                                // Specific widths for different columns
+                                let widthClass = "w-[150px]";
+                                if (c === "S.No.") widthClass = "w-[60px]";
+                                else if (c === "Sem" || c === "Tenure (Years)") widthClass = "w-[80px]";
+                                else if (c === "Programme" || c === "Course") widthClass = "w-[200px]";
+
+                                return (
+                                    <th
+                                        key={c}
+                                        className={`px-3 py-3 text-left font-plus-jakarta-sans text-xs md:text-sm font-semibold leading-tight ${widthClass}`}
+                                    >
+                                        {c}
+                                    </th>
+                                );
+                            })}
                         </tr>
                     </thead>
 
@@ -1146,14 +1154,21 @@ function ScrollTable({ columns, rows }) {
                                 key={r["S.No."] ?? idx}
                                 className="border-b border-gray-200 hover:bg-gray-50 transition-colors bg-white"
                             >
-                                {columns.map((col) => (
-                                    <td
-                                        key={col}
-                                        className="px-4 py-3 text-[var(--foreground)] whitespace-normal break-words align-top min-w-[140px]"
-                                    >
-                                        {r[col] ?? "-"}
-                                    </td>
-                                ))}
+                                {columns.map((col) => {
+                                    let widthClass = "w-[150px]";
+                                    if (col === "S.No.") widthClass = "w-[60px]";
+                                    else if (col === "Sem" || col === "Tenure (Years)") widthClass = "w-[80px]";
+                                    else if (col === "Programme" || col === "Course") widthClass = "w-[200px]";
+
+                                    return (
+                                        <td
+                                            key={col}
+                                            className={`px-3 py-3 text-[var(--foreground)] text-xs md:text-sm whitespace-normal break-words align-top ${widthClass}`}
+                                        >
+                                            {r[col] ?? "-"}
+                                        </td>
+                                    );
+                                })}
                             </tr>
                         ))}
                     </tbody>
@@ -1200,6 +1215,10 @@ function OtherChargesSection() {
                 <div>
                     <div className="font-semibold">Course Change Fees (if eligible with other terms and conditions apply)</div>
                     <div>(One time) – Rs. 750/-</div>
+                </div>
+                <div>
+                    <div className="font-semibold">Notes</div>
+                    <div>* Specialisations of MBA: Banking & Insurance, Business Analytics, Digital Marketing & E-Commerce, Finance Management, Healthcare & Hospital Management, Human Resource Management, International Business Management, Logistics and Supply Chain Management, Marketing Management, Pharmaceutical Business Management, Startup and Entrepreneurship, Hotel & Hospitality Management, Information Technology, NGO Management </div>
                 </div>
             </div>
         </div>
@@ -1299,13 +1318,36 @@ export default function FeesTabSection() {
                                 activeTab !== "hostel" &&
                                 !["scholarship", "transport", "other", "value"].includes(activeTab) && (
                                     <div>
-                                        <h2 className="font-plus-jakarta-sans text-xl md:text-3xl text-[var(--foreground)] mb-4 text-center mt-1">
-                                            {faculty.title}
-                                        </h2>
-
-                                        <ScrollTable columns={faculty.columns} rows={faculty.rows} />
+                                        {faculty.tables ? (
+                                            faculty.tables.map((table, idx) => (
+                                                <div key={idx} className={idx > 0 ? "mt-12" : ""}>
+                                                    <h2 className="font-plus-jakarta-sans text-xl md:text-3xl text-[var(--foreground)] mb-4 text-center mt-1">
+                                                        {table.title}
+                                                    </h2>
+                                                    <ScrollTable columns={table.columns} rows={table.rows} />
+                                                    {table.title === "Department of Commerce" && (
+                                                        <div className="mt-6 text-left font-plus-jakarta-sans">
+                                                            <div className="font-semibold text-[var(--foreground)] text-sm md:text-base">Notes</div>
+                                                            <div className="text-[var(--foreground)] text-sm md:text-base mt-1">
+                                                                * Specialisations of BBA: Airlines & Airport Operations Management, Digital Marketing & E-Commerce, Event Management & Public Relations, Family Business & Startups, Finance, Fintech, Hospital Administration, Human Resource Management, Marketing Management
+                                                            </div>
+                                                        </div>
+                                                    )}
+                                                    {table.title === "Department of Management" && (
+                                                        <OtherChargesSection />
+                                                    )}
+                                                </div>
+                                            ))
+                                        ) : (
+                                            <>
+                                                <h2 className="font-plus-jakarta-sans text-xl md:text-3xl text-[var(--foreground)] mb-4 text-center mt-1">
+                                                    {faculty.title}
+                                                </h2>
+                                                <ScrollTable columns={faculty.columns} rows={faculty.rows} />
+                                            </>
+                                        )}
                                         <Notes items={faculty.notes} />
-                                        {activeTab !== "research" && <OtherChargesSection />}
+
 
                                         {faculty.knowMoreHref && (
                                             <div className="mt-8 flex justify-center">
@@ -1363,7 +1405,7 @@ export default function FeesTabSection() {
                             {activeTab === "transport" && (
                                 <div>
                                     <h2 className="font-plus-jakarta-sans text-xl md:text-3xl text-[var(--foreground)] mb-4 mt-1 text-center">
-                                        Transport Charges (To &amp; From)
+                                        Transport Charges(To-and-From)
                                     </h2>
 
                                     <div className="border border-gray-200 rounded-lg overflow-hidden bg-white">
@@ -1392,6 +1434,7 @@ export default function FeesTabSection() {
                                             </table>
                                         </div>
                                     </div>
+                                    <Notes items={OTHER_CHARGES.notes} />
                                 </div>
                             )}
 

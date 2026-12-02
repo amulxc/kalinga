@@ -4,19 +4,19 @@ import { useState } from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../general/tab";
 import { Document, Page as ReactPdfPage, pdfjs } from 'react-pdf';
 import { useFlipbook } from "../general/FlipbookContext";
-import { getProxiedPdfUrl } from "../../lib/pdf-utils";
+import { getProxyPdfUrl } from "@/app/lib/pdfProxy";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 
 // Configure PDF worker
-pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
 
 // Component to render PDF Thumbnail
 function PdfThumbnail({ url, alt }) {
     return (
         <div className="w-full h-full bg-gray-100 relative overflow-hidden">
             <Document
-                file={getProxiedPdfUrl(url)}
+                file={url}
                 loading={
                     <div className="absolute inset-0 flex items-center justify-center bg-gray-100 text-gray-400">
                         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[var(--button-red)]"></div>
@@ -43,6 +43,7 @@ function PdfThumbnail({ url, alt }) {
 
 function NewsletterCard({ title, href }) {
     const { openFlipbook } = useFlipbook();
+    const proxyUrl = href ? getProxyPdfUrl(href) : null;
 
     const handleClick = (e) => {
         e.preventDefault();
@@ -56,9 +57,9 @@ function NewsletterCard({ title, href }) {
             onClick={handleClick}
             className="group relative w-full aspect-[3/3] overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-all hover:shadow-lg focus:outline-none"
         >
-            {/* Image Area (PDF Thumbnail) */}
+            {/* Image Area (PDF Thumbnail) - proxy URL avoids CORS on localhost/live */}
             <div className="absolute inset-0 w-full h-full">
-                <PdfThumbnail url={href} alt={title} />
+                <PdfThumbnail url={proxyUrl || href} alt={title} />
             </div>
 
             {/* Gradient Overlay */}
@@ -84,7 +85,7 @@ function NewsletterCard({ title, href }) {
     );
 }
 
-export default function KalingaBuzzTabs({ year2025, year2021, year2020, year2019 }) {
+export default function KalingaBuzzTabs({ year2026, year2025, year2024, year2023, year2022, year2021, year2020, year2019 }) {
     return (
         <section className="w-full">
             <style jsx>{`
@@ -109,15 +110,39 @@ export default function KalingaBuzzTabs({ year2025, year2021, year2020, year2019
             {/* Outer dark-blue container */}
             <div className="rounded-xl bg-[var(--dark-blue)] py-16 mx-2 sm:mx-4">
                 <div className="container mx-auto px-4">
-                    <Tabs defaultValue="2025" className="w-full">
+                    <Tabs defaultValue="2026" className="w-full">
                         {/* CTCD-style Tabs List */}
                         <div className="flex justify-center mb-8">
-                            <TabsList className="!bg-transparent w-full max-w-4xl !flex !overflow-x-auto md:!overflow-visible justify-start md:justify-center scrollbar-hide !px-4 md:!px-0">
+                            <TabsList className="!bg-transparent w-full max-w-5xl !flex !overflow-x-auto md:!overflow-visible justify-start md:justify-center scrollbar-hide !px-4 md:!px-0 gap-2">
+                                <TabsTrigger
+                                    value="2026"
+                                    className="flex-shrink-0 min-w-[140px] md:flex-1 break-words whitespace-nowrap shadow-sm"
+                                >
+                                    Kalinga Buzz 2026
+                                </TabsTrigger>
                                 <TabsTrigger
                                     value="2025"
                                     className="flex-shrink-0 min-w-[140px] md:flex-1 break-words whitespace-nowrap shadow-sm"
                                 >
                                     Kalinga Buzz 2025
+                                </TabsTrigger>
+                                <TabsTrigger
+                                    value="2024"
+                                    className="flex-shrink-0 min-w-[140px] md:flex-1 break-words whitespace-nowrap shadow-sm"
+                                >
+                                    Kalinga Buzz 2024
+                                </TabsTrigger>
+                                <TabsTrigger
+                                    value="2023"
+                                    className="flex-shrink-0 min-w-[140px] md:flex-1 break-words whitespace-nowrap shadow-sm"
+                                >
+                                    Kalinga Buzz 2023
+                                </TabsTrigger>
+                                <TabsTrigger
+                                    value="2022"
+                                    className="flex-shrink-0 min-w-[140px] md:flex-1 break-words whitespace-nowrap shadow-sm"
+                                >
+                                    Kalinga Buzz 2022
                                 </TabsTrigger>
                                 <TabsTrigger
                                     value="2021"
@@ -131,7 +156,7 @@ export default function KalingaBuzzTabs({ year2025, year2021, year2020, year2019
                                 >
                                     Kalinga Buzz 2020
                                 </TabsTrigger>
-                                <TabsTrigger
+                               <TabsTrigger
                                     value="2019"
                                     className="flex-shrink-0 min-w-[140px] md:flex-1 break-words whitespace-nowrap shadow-sm"
                                 >
@@ -142,9 +167,41 @@ export default function KalingaBuzzTabs({ year2025, year2021, year2020, year2019
 
                         {/* Content Container - White Card */}
                         <div className="rounded-xl bg-white p-8">
+                            <TabsContent value="2026" className="mt-0">
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                                    {year2026?.map((item) => (
+                                        <NewsletterCard key={item.id} title={item.text} href={item.href} />
+                                    ))}
+                                </div>
+                            </TabsContent>
+
                             <TabsContent value="2025" className="mt-0">
                                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
                                     {year2025?.map((item) => (
+                                        <NewsletterCard key={item.id} title={item.text} href={item.href} />
+                                    ))}
+                                </div>
+                            </TabsContent>
+
+                            <TabsContent value="2024" className="mt-0">
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                                    {year2024?.map((item) => (
+                                        <NewsletterCard key={item.id} title={item.text} href={item.href} />
+                                    ))}
+                                </div>
+                            </TabsContent>
+
+                            <TabsContent value="2023" className="mt-0">
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                                    {year2023?.map((item) => (
+                                        <NewsletterCard key={item.id} title={item.text} href={item.href} />
+                                    ))}
+                                </div>
+                            </TabsContent>
+
+                            <TabsContent value="2022" className="mt-0">
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                                    {year2022?.map((item) => (
                                         <NewsletterCard key={item.id} title={item.text} href={item.href} />
                                     ))}
                                 </div>
@@ -156,7 +213,7 @@ export default function KalingaBuzzTabs({ year2025, year2021, year2020, year2019
                                         <NewsletterCard key={item.id} title={item.text} href={item.href} />
                                     ))}
                                 </div>
-                            </TabsContent>
+                            </TabsContent> 
 
                             <TabsContent value="2020" className="mt-0">
                                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
@@ -164,9 +221,9 @@ export default function KalingaBuzzTabs({ year2025, year2021, year2020, year2019
                                         <NewsletterCard key={item.id} title={item.text} href={item.href} />
                                     ))}
                                 </div>
-                            </TabsContent>
+                            </TabsContent> 
 
-                            <TabsContent value="2019" className="mt-0">
+                       <TabsContent value="2019" className="mt-0">
                                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
                                     {year2019?.map((item) => (
                                         <NewsletterCard key={item.id} title={item.text} href={item.href} />
@@ -180,3 +237,4 @@ export default function KalingaBuzzTabs({ year2025, year2021, year2020, year2019
         </section>
     );
 }
+

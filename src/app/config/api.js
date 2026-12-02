@@ -1,12 +1,13 @@
 // Global API Configuration
 export const API_CONFIG = {
-  baseURL: 'https://kalinga.dupebox.com/api',
+  baseURL: process.env.NEXT_PUBLIC_API_URL || 'https://api.kalingauniversity.ac.in/api',
 
   // Course endpoints
   courses: {
     list: () => `/courses/`,
     completeDetail: (courseId) => `/courses/${courseId}/complete-detail/`,
     about: () => `/course-about/`,
+    specializationHeading: (courseId) => `/courses/specialization-heading/${courseId}/`,
   },
 
   // Department endpoints
@@ -29,13 +30,15 @@ export const API_CONFIG = {
   // Optimized endpoints
   departmentCourses: {
     list: () => `/department-courses/`,
+    departmentsCourses: () => `/departments-courses/`,
   },
 
   // News & Events endpoints
   newsEvents: {
     list: (params = '') => `/news-events/${params}`,
     detail: (slug) => `/news-events/${slug}/`,
-    seo: (slug) => `/news-events/${slug}/seo/`,
+    seo: (slug) => `/news-events/${slug}/`,
+    latest: () => '/latest-news-events/data/?status=true',
   },
 
   // Tables endpoints
@@ -83,12 +86,25 @@ export const getApiUrl = (endpoint) => {
  * @returns {Promise<Object>} API response
  */
 export const submitForm = async (endpoint, data, isMultipart = false) => {
+  // Honeypot — bots fill every field; real users never see or touch _trap
+  const trap = isMultipart ? data.get?.('_trap') : data._trap;
+  if (trap) return { ok: false, honeypot: true };
+
+  let cleanData;
+  if (isMultipart) {
+    data.delete?.('_trap');
+    cleanData = data;
+  } else {
+    const { _trap, ...rest } = data; // eslint-disable-line no-unused-vars
+    cleanData = rest;
+  }
+
   const baseUrl = API_CONFIG.baseURL;
   const url = `${baseUrl}${endpoint}`;
 
   const options = {
     method: 'POST',
-    body: isMultipart ? data : JSON.stringify(data),
+    body: isMultipart ? cleanData : JSON.stringify(cleanData),
   };
 
   if (!isMultipart) {

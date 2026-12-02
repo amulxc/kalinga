@@ -1,15 +1,20 @@
+"use client";
+
 import React from "react";
-import EDPClient from "./EDPClient";
+import MainIntro from "@/app/components/about/main_intro";
 
-export const metadata = {
-  title: "Executive Development Program | Kalinga University",
-  description: "Prepare for new business challenges with Kalinga University's 1-year Executive Development Program. Enhance leadership skills and identifies innovative solutions.",
-  keywords: ["Executive Development Program", "Business Leadership", "Kalinga University", "Management Skills"],
-  alternates: {
-    canonical: "https://kalingauniversity.ac.in/executive-development-program/",
-  },
-};
 
-export default function Page() {
-  return <EDPClient />;
+
+export default function Radio() {
+  return (
+    <div>
+      <MainIntro
+        title="Executive Development Program"
+        subtitle=""
+        description="In today’s growing economy, business leaders are being tested in unimaginable ways. Thus, it becomes imperative to prepare for new challenges ahead by developing new business skills, leadership capabilities, and identifying new ideas and innovative business solutions during uncertainty or rapid change. Kalinga University prepares rising executives towards high-potential and successful leaders who are ready to face the challenges by using the latest knowledge, skills, and best practices. The 1-year program focuses on the practical application of their knowledge and how to effectively utilise decision-making and leadership skills in a real business environment to improve organisational performance and growth. "
+        imageUrl="https://cdn.kalingauniversity.ac.in/common/students-5.webp"
+        imageAlt="Executive Development Program"
+      />
+    </div>
+  );
 }

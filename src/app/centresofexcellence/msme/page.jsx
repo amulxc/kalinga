@@ -103,12 +103,12 @@ export default function MSMETrainingCentrePage() {
 
       <CareerPath careers={learnCards} title="What You’ll Learn" description="" />
 
-      <Gallery images={galleryImages} title="Glimpses of MSME Centre Activities" />
+      <Gallery images={galleryImages} title="Glimpses" enableLightbox />
 
       <RaipurVideoSection
         videoId="lqO-cvAVMvc"
         thumbnail="https://cdn.kalingauniversity.ac.in/coe/msme-thumbnail.jpg"
-        title="I am SME of India Chairman Rajiv Chawla on Kalinga University's MSME Session & Centre of Excellence"
+        title=""
         description="" // optional
         alt="Video thumbnail"
         heightClass="h-[380px] sm:h-[420px] md:h-[520px]" // optional, keep default

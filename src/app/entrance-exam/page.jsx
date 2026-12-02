@@ -1,52 +1,76 @@
-import EntranceExamClient from "./EntranceExamClient";
+'use client';
 
-export const metadata = {
-  title: "University Entrance Exams 2026 | KALSEE & KAL-MAT",
-  description: "Apply for KALSEE and KAL-MAT entrance exams at Kalinga University. Earn up to 100% scholarship. No negative marking, flexible scheduling, and online mode.",
-  keywords: "University entrance exam 2026, KALSEE exam registration, KAL-MAT admission test, University scholarship exam India",
-  alternates: {
-    canonical: "https://kalingauniversity.ac.in/entrance-exam",
-  },
-};
+import React from 'react'
+import ImageListItem from "@/app/components/ccrc/imagelistitem";
+import ImageContent from "@/app/components/ccrc/imagecontent";
+import EntranceExamFormCards from "@/app/components/entrance-exam/entrance-exam-cards";
+import CareerApplicationForm from "@/app/components/careers/CareerApplicationForm";
+import FaqSection from "@/app/components/general/faq";
+import AdmissionCareer from "@/app/components/general/admission_cta";
+import EntranceExamUpdated from "@/app/components/entrance-exam/entrance-exam-updated";
 
-export default function EntranceExamPage() {
-  const Items = [
-    { id: 1, text: "Earn Scholarships: Up to 100%." },
-    { id: 2, text: "Flexible Scheduling: Schedule the exam at your preferred time." },
-    { id: 3, text: "No Negative Marking: Attempt all questions with no worries." },
-    { id: 4, text: "Fast-Track Your College Application Process: First-Come, First-Served Basis." },
-    { id: 5, text: "Recognised Entrance Exam: A trusted online exam." },
-    { id: 6, text: "Access to Premium Programs: Enroll in our world-class programs." },
-  ];
-
+const EntranceExamPage = () => {
+  // Register breadcrumb data
   const careerFAQs = [
-    { id: 1, question: "What is the fee structure and payment options?", answer: "The fee structure varies by program and includes tuition fees, examination fees, and other charges. We offer flexible payment options including installments and various payment methods. Detailed fee structure is available in the admission brochure." },
-  ];
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Entrance Exam - Kalinga University",
-    "description": "Details about KALSEE and KAL-MAT entrance examinations for Kalinga University admissions.",
-    "breadcrumb": {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kalingauniversity.ac.in/" },
-        { "@type": "ListItem", "position": 2, "name": "Entrance Exam", "item": "https://kalingauniversity.ac.in/entrance-exam" }
-      ]
-    }
-  };
-
+    {
+      id: 1,
+      question: "What is the fee structure and payment options?",
+      answer: "The fee structure varies by program and includes tuition fees, examination fees, and other charges. We offer flexible payment options including installments and various payment methods. Detailed fee structure is available in the admission brochure.",
+    },
+  ]
+  const Items = [
+    {
+      id: 1,
+      text: "Earn Scholarships: Up to 100%."
+    },
+    {
+      id: 2,
+      text: "Flexible Scheduling: Schedule the exam at your preferred time."
+    },
+    {
+      id: 3,
+      text: "No Negative Marking: Attempt all questions with no worries."
+    },
+    {
+      id: 4,
+      text: "Fast-Track Your College Application Process: First-Come, First-Served Basis."
+    },
+    {
+      id: 5,
+      text: "Recognised Entrance Exam: A trusted online exam."
+    },
+    {
+      id: 6,
+      text: "Access to Premium Programs: Enroll in our world-class programs."
+    },
+  ]
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      <ImageContent
+        hasImage={false}
+        readmore={false}
+        className="items-center justify-center"
+        title="Your Dream Career is One Click Away"
+        subtitleclassName="hidden"
+        description="Crack the KALSEE/KAL-MAT Exam and Join KU’s Prestigious Programs."
       />
-      <EntranceExamClient
-        Items={Items}
-        careerFAQs={careerFAQs}
-      />
+      <ImageListItem items={Items} imageSrc="https://cdn.kalingauniversity.ac.in/ccrc/ccrc.webp" title="Apply For KU Entrance Exams" subtitle="" description="Take the first step towards your dream career. Our entrance examinations are designed to be student-friendly with flexible scheduling, no negative marking, and scholarships up to 100% based on performance." />
+      {/* <EntranceExamFormCards /> */}
+      <EntranceExamUpdated />
+      {/* <CareerApplicationForm
+        heading="Entrance Exam Application Form"
+        description=""
+        backgroundClass="bg-[var(--dark-blue)]"
+        hideTabs={true}
+        submitLabel="Submit"
+        useArrowSubmitButton={true}
+        arrowSubmitVariant="white"
+      /> */}
+
+      {/* <FaqSection items={careerFAQs} showHeading={false} /> */}
+      <AdmissionCareer />
     </>
-  );
+  )
 }
+
+export default EntranceExamPage

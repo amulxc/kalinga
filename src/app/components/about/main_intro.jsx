@@ -25,13 +25,17 @@ export default function MainIntro({
   imageUrl = defaultContent.imageUrl,
   imageAlt = defaultContent.imageAlt,
   initialVisibleParagraphs = 2,
+  initialCharacterLimit = null,
   subtitleClassName = "text-left",
   subtitleTextColor = "text-[var(--button-red)]",
   titleClassName = "leading-tight !text-left",
   showImage = true,
+  // When the image is hidden, let the text span the full width instead of half the grid.
+  fullWidthWithoutImage = false,
   showKnowMore = true,
   knowMoreLabel = "Read More",
   knowMoreHref = null,
+  openPdfDirectly = false,
   onKnowMore = null,
   extraLink = null,
   extraLinkLabel = "Explore Now",
@@ -42,7 +46,10 @@ export default function MainIntro({
   hidePointsUntilExpanded = false,
   sectionClassName = null,
   imageObjectFit = "cover",
-  extraContent = null
+  extraContent = null,
+  description1 = null,
+  logoUrl = null,
+  logoAlt = "Accreditation Logo"
 }) {
   const [showAll, setShowAll] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
@@ -75,6 +82,24 @@ export default function MainIntro({
   }, [description, initialVisibleParagraphs]);
 
   const descriptionArray = Array.isArray(description) ? description : [description];
+  const useCharacterTruncation =
+    Array.isArray(description) &&
+    typeof initialCharacterLimit === "number" &&
+    initialCharacterLimit > 0;
+  const fullDescriptionText = useMemo(
+    () =>
+      descriptionArray
+        .map((paragraph) => (typeof paragraph === "string" ? paragraph.replace(/<[^>]*>/g, "") : ""))
+        .join(" ")
+        .replace(/\s+/g, " ")
+        .trim(),
+    [descriptionArray]
+  );
+  const truncatedDescriptionText = useMemo(() => {
+    if (!useCharacterTruncation) return fullDescriptionText;
+    if (fullDescriptionText.length <= initialCharacterLimit) return fullDescriptionText;
+    return `${fullDescriptionText.slice(0, initialCharacterLimit).trimEnd()}...`;
+  }, [useCharacterTruncation, fullDescriptionText, initialCharacterLimit]);
   const visibleParagraphs = showAll
     ? descriptionArray
     : descriptionArray.slice(0, initialVisibleParagraphs);
@@ -110,9 +135,18 @@ export default function MainIntro({
         </defs>
       </svg>
       <div className="container mx-auto px-2">
-        <div className={`grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 ${showAll ? 'items-start' : 'items-center'}`}>
+        <div className={`grid grid-cols-1 ${showImage || !fullWidthWithoutImage ? 'lg:grid-cols-2' : ''} gap-8 lg:gap-12 ${showAll ? 'items-start' : 'items-center'}`}>
           {/* Left Section - Text Content */}
           <div className={`flex flex-col order-2 ${reverseLayout ? 'lg:order-2' : 'lg:order-1'} lg:pl-0 lg:pr-4`}>
+            {logoUrl && (
+              <div className="mb-4 self-start">
+                <img
+                  src={logoUrl}
+                  alt={logoAlt}
+                  className="h-24 w-auto object-contain"
+                />
+              </div>
+            )}
             <SectionHeading
               title={title}
               subtitle={subtitle}
@@ -122,7 +156,11 @@ export default function MainIntro({
             />
 
             <div className="space-y-4">
-              {Array.isArray(description) ? (
+              {useCharacterTruncation && !showAll ? (
+                <p className={`${descriptionClassName} leading-relaxed break-words overflow-visible text-justify`}>
+                  {truncatedDescriptionText}
+                </p>
+              ) : Array.isArray(description) ? (
                 // Array format - render as paragraphs
                 visibleParagraphs.map((paragraph, idx) => (
                   <p
@@ -191,23 +229,28 @@ export default function MainIntro({
 
               {/* Points List */}
               {points && Array.isArray(points) && points.length > 0 && (!hidePointsUntilExpanded || showAll) && (
-                <ul className="space-y-3 mt-4">
-                  {points.map((point, idx) => (
-                    <li key={idx} className="flex items-start gap-3 text-[var(--light-text-gray)] leading-relaxed">
-                      <svg
-                        fill="none"
-                        height="24"
-                        className="md:h-6 md:w-6 h-6 w-9 bg-[var(--card-skin)] fill-black rounded-md p-1 flex-shrink-0 mt-0.5"
-                        viewBox="0 0 24 24"
-                        width="24"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path d="m19 5.50049v10.99951c0 .2761-.2239.5-.5.5s-.5-.2239-.5-.5v-9.79289l-12.14645 12.14649c-.19526.1952-.51184.1952-.7071 0-.19527-.1953-.19527-.5119 0-.7072l12.14645-12.1464h-9.7929c-.27614 0-.5-.22386-.5-.5s.22386-.5.5-.5h11c.1316 0 .2578.05186.3514.14426l.0022.00219c.0879.0879.1397.20518.1458.32876.0004.00824.0006.01699.0006.02528z"></path>
-                      </svg>
-                      <p>{point}</p>
-                    </li>
-                  ))}
-                </ul>
+                <>
+                  {description1 && (
+                    <p className={`${descriptionClassName} mt-4 leading-relaxed`}>{description1}</p>
+                  )}
+                  <ul className="space-y-3 mt-4">
+                    {points.map((point, idx) => (
+                      <li key={idx} className="flex items-start gap-3 text-[var(--light-text-gray)] leading-relaxed">
+                        <svg
+                          fill="none"
+                          height="24"
+                          className="md:h-6 md:w-6 h-6 w-9 bg-[var(--card-skin)] fill-black rounded-md p-1 flex-shrink-0 mt-0.5"
+                          viewBox="0 0 24 24"
+                          width="24"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path d="m19 5.50049v10.99951c0 .2761-.2239.5-.5.5s-.5-.2239-.5-.5v-9.79289l-12.14645 12.14649c-.19526.1952-.51184.1952-.7071 0-.19527-.1953-.19527-.5119 0-.7072l12.14645-12.1464h-9.7929c-.27614 0-.5-.22386-.5-.5s.22386-.5.5-.5h11c.1316 0 .2578.05186.3514.14426l.0022.00219c.0879.0879.1397.20518.1458.32876.0004.00824.0006.01699.0006.02528z"></path>
+                        </svg>
+                        <p>{point}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </>
               )}
 
               {showKnowMore && (
@@ -222,7 +265,7 @@ export default function MainIntro({
                         </GlobalArrowButton>
                       );
 
-                      return isPdf ? (
+                      return isPdf && !openPdfDirectly ? (
                         <FlipbookTrigger pdfUrl={knowMoreHref} title={knowMoreLabel}>
                           <a
                             href={knowMoreHref}
@@ -248,7 +291,7 @@ export default function MainIntro({
                     })()
                   ) : (
                     /* Expansion Toggle (Read More / Show Less) - ONLY if no external link */
-                    (needsTruncation || (hidePointsUntilExpanded && points && points.length > 0)) && (
+                    (needsTruncation || (useCharacterTruncation && fullDescriptionText.length > initialCharacterLimit) || (hidePointsUntilExpanded && points && points.length > 0)) && (
                       <GlobalArrowButton
                         className="w-fit !bg-white !text-white gap-2 !px-0 !py-0"
                         textClassName="!text-[var(--button-red)] !font-semibold !px-0"

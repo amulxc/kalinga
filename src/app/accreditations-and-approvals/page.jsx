@@ -7,29 +7,8 @@ import AwardsScrollbar from '../components/home/awards-scrollbar';
 import AccreditationsApprovalsSection from '../components/ana/AccreditationsApprovalsSection';
 import NIRFRankings from '../components/approvals/nirf_rankings';
 
-export const metadata = {
-    title: "Accreditations & Approvals | Kalinga University Raipur",
-    description: "Kalinga University is UGC recognized, NAAC B+ accredited, and approved by AICTE, PCI, BCI, and NCTE. Explore our official rankings and approvals.",
-    keywords: "UGC approved university Chhattisgarh, NAAC accredited university Raipur, AICTE approved engineering college, PCI BCI approved courses",
-    alternates: {
-        canonical: "https://kalingauniversity.ac.in/accreditations-and-approvals",
-    },
-};
 
 function Accreditations() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "name": "Accreditations & Approvals - Kalinga University",
-        "description": "Official accreditations, approvals, and rankings of Kalinga University.",
-        "breadcrumb": {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kalingauniversity.ac.in/" },
-                { "@type": "ListItem", "position": 2, "name": "Accreditations & Approvals", "item": "https://kalingauniversity.ac.in/accreditations-and-approvals" }
-            ]
-        }
-    };
 
     const aboutApproval = [
         { id: 1, name: "CG Government", logo: "https://cdn.kalingauniversity.ac.in/about/accerdation/cg-government.webp" },
@@ -38,9 +17,10 @@ function Accreditations() {
         { id: 4, name: "BCI", logo: "https://cdn.kalingauniversity.ac.in/about/accerdation/bci.webp" },
         { id: 5, name: "PCI", logo: "https://cdn.kalingauniversity.ac.in/about/accerdation/Group+1000002980.png" },
         { id: 6, name: "NCTE", logo: "https://cdn.kalingauniversity.ac.in/about/accerdation/Group+1000002978.png" },
-        // { id: 6, name: "NAAC Accreditation B+", logo: "https://cdn.kalingauniversity.ac.in/about/Accreditation+and+Ranking+Logo/Naac+niirf+2025.png" },
-        { id: 6, name: "NAAC Accreditation B+", logo: "https://cdn.kalingauniversity.ac.in/Home/naac.webp" },
-        { id: 6, name: "NIRF", logo: "https://cdn.kalingauniversity.ac.in/accreditation/nirf-logo-new.jpeg" },
+        { id: 7, name: "NBA", logo: "https://cdn.kalingauniversity.ac.in/about/accerdation/nba-logo-mba.webp" },
+        { id: 8, name: "NAAC Accreditation B+", logo: "https://cdn.kalingauniversity.ac.in/about/accerdation/naac-kalinga.webp" },
+        { id: 9, name: "NIRF", logo: "https://cdn.kalingauniversity.ac.in/accreditation/nirf-logo-new.jpeg" },
+        { id: 10, name: "Niira Educom", logo: "/partners/niira-educom.webp" },
 
     ]
     const defaultButtons = [
@@ -128,7 +108,7 @@ function Accreditations() {
             { id: "aicte", label: "AICTE Approval", logo: "https://cdn.kalingauniversity.ac.in/about/accerdation/acite.webp", description: "All India Council for Technical Education approval for engineering and technical courses." },
             { id: "bci", label: "BCI Approval", logo: "https://cdn.kalingauniversity.ac.in/about/accerdation/bci.webp", description: "Bar Council of India recognition for legal education and professional law standards." },
             { id: "ncte", label: "NCTE Approval", logo: "https://cdn.kalingauniversity.ac.in/about/accerdation/Group+1000002978.png", description: "National Council for Teacher Education approval for B.Ed. and B.P.Ed. programs." },
-            { id: "naac", label: "National Assessment and Accreditation Council", logo: "https://cdn.kalingauniversity.ac.in/Home/naac.webp", description: "NAAC B+ accreditation reflecting institutional quality and excellence." },
+            { id: "naac", label: "National Assessment and Accreditation Council", logo: "https://cdn.kalingauniversity.ac.in/about/accerdation/naac-kalinga.webp", description: "NAAC B+ accreditation reflecting institutional quality and excellence." },
             { id: "eoa_pharmacy", label: "EOA PHARMACY", logo: "https://cdn.kalingauniversity.ac.in/about/accerdation/acite.webp", description: "Extension of Approval (EOA) for Pharmacy programs by AICTE." },
             { id: "eoa_diploma", label: "EOA Diploma Engg", logo: "https://cdn.kalingauniversity.ac.in/about/accerdation/acite.webp", description: "Extension of Approval (EOA) for Diploma in Engineering programs by AICTE." },
         ],
@@ -140,7 +120,7 @@ function Accreditations() {
             },
             ugc: {
                 docs: [
-                    { title: "UGC Approval (under section 12B)", url: "/accreditation/UGC-Approval-under-section-12B.pdf" },
+                    { title: "UGC Approval (under section 12B)", url: "https://s3.ap-south-1.amazonaws.com/cdn.kalingauniversity.ac.in/accreditation/12B+Document_UGC.pdf" },
                     { title: "UGC 2(f) Approval", url: "https://cdn.kalingauniversity.ac.in/accreditation/Approval+PDF/UGC+2(f)+Approval.pdf" },
                 ]
             },
@@ -158,6 +138,11 @@ function Accreditations() {
 
             aicte: {
                 years: {
+                    "2026 - 27": [
+                        { title: "AICTE-DIPLOMA-ENGINEERING-2026-27-EOA-With-Working-Professional", url: "https://cdn.kalingauniversity.ac.in/accreditation/Approval+PDF/AICTE/AICTE-DIPLOMA-ENGINEERING-2026-27-EOA-With-Working-Professional.PDF" },
+                        { title: "AICTE-B.TECH-2026-27-EOA-with Working Professional", url: "https://cdn.kalingauniversity.ac.in/accreditation/Approval+PDF/AICTE/AICTE-B.TECH-2026-27-EOA-with Working Professional.PDF" },
+                    ],
+
                     "2025 - 26": [
                         { title: "AICTE-DIPLOMA ENGINEERING 2025-26 EOA (With Working Professional)", url: "https://cdn.kalingauniversity.ac.in/accreditation/Approval+PDF/AICTE/AICTE-DIPLOMA+ENGINEERING+2025-26+EOA+(With+Working+Professional).pdf" },
                         { title: "AICTE B.TECH. 2025-26 EOA (with Working Professional)", url: "https://cdn.kalingauniversity.ac.in/accreditation/Approval+PDF/AICTE/AICTE+B.TECH.+2025-26+EOA+(with+Working+Professional).pdf" },
@@ -177,6 +162,8 @@ function Accreditations() {
             },
             bci: {
                 years: {
+                    "2026 - 27": [{ title: "BCI Approval - Session 2026-27", url: "https://cdn.kalingauniversity.ac.in/accreditation/Approval PDF/BCI Approval/BCI-Approval-Session-2026-27.pdf" },],
+                    "2025 - 26": [{ title: "BCI Approval - Session 2025-26", url: "https://cdn.kalingauniversity.ac.in/accreditation/Approval+PDF/BCI+Approval/BCI-Approval-Session2025-26.pdf" },],
                     "2024 - 25": [{ title: "BCI Approval - Session 2024-25", url: "https://cdn.kalingauniversity.ac.in/accreditation/Approval+PDF/BCI+Approval/BCI+Approval+-+Session+2024-25.pdf" },],
                     "2023 - 24": [{ title: "BCI Approval - Session 2023-24", url: "https://cdn.kalingauniversity.ac.in/accreditation/Approval+PDF/BCI+Approval/BCI+Approval+-+Session+2023-24.pdf" },],
                     "2022 - 23": [{ title: "BCI Approval - Session 2022-23", url: "https://cdn.kalingauniversity.ac.in/accreditation/Approval+PDF/BCI+Approval/BCI+Approval+-+Session+2022-23.pdf" },],
@@ -224,10 +211,6 @@ function Accreditations() {
 
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
             <AccreditationRanking
                 heading="Accreditations & Approvals"
                 secondHeading=""
@@ -236,12 +219,13 @@ function Accreditations() {
 
             <NIRFRankings
                 description="NIRF is a methodology adopted by the Ministry of Education, Government of India, to rank higher education institutions in India. It considers several parameters such as Teaching, Learning and Resources, Research and Professional Practice, Graduation Outcomes, etc."
-                rankings={[
-                    { year: "2021", range: "151-200" },
-                    { year: "2022", range: "101-150" },
-                    { year: "2023", range: "101-150" },
-                    { year: "2024", range: "101-150" },
+                rankings={[  
                     { year: "2025", range: "101-150" },
+                    { year: "2024", range: "101-150" },
+                    { year: "2023", range: "101-150" },
+                    { year: "2022", range: "101-150" },
+                    { year: "2021", range: "151-200" },
+                    
                 ]}
             />
             <AccreditationsApprovalsSection data={accreditationsData} />

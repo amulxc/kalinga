@@ -1,5 +1,6 @@
 // API utility functions
 import { getApiUrl, API_CONFIG } from '../config/api';
+import { mergeLocalNewsEvents, getLocalNewsEvent, patchNewsEventDetail } from './localNewsEvents';
 
 /**
  * Fetches complete course details from the API
@@ -208,7 +209,7 @@ export async function fetchDepartmentCourses(slugOrId) {
  * @param {string} text - Text with HTML entities
  * @returns {string} Decoded text
  */
-function decodeHtmlEntities(text) {
+export function decodeHtmlEntities(text) {
   if (!text) return '';
 
   // Comprehensive entity map for common HTML entities
@@ -336,19 +337,17 @@ export function parseHtmlToText(htmlContent) {
 export function parseHtmlListItems(htmlContent) {
   if (!htmlContent) return [];
 
-  // Match all <li>...</li> tags and extract their inner content
   const liMatches = htmlContent.match(/<li[^>]*>([\s\S]*?)<\/li>/gi);
-
   if (!liMatches) return [];
 
   return liMatches.map(li => {
-    // Extract the inner content of the <li> tag
     const innerMatch = li.match(/<li[^>]*>([\s\S]*?)<\/li>/i);
-    if (innerMatch && innerMatch[1]) {
-      // Clean up whitespace but preserve HTML structure
-      return innerMatch[1].trim();
-    }
-    return '';
+    if (!innerMatch?.[1]) return '';
+    // Strip scripts and inline event handlers before any dangerouslySetInnerHTML use
+    return innerMatch[1].trim()
+      .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+      .replace(/\bon\w+\s*=\s*["'][^"']*["']/gi, '')
+      .replace(/javascript:/gi, '');
   }).filter(item => item.length > 0);
 }
 
@@ -403,6 +402,30 @@ export async function fetchAllDepartmentsCourses(programType = null, department 
 }
 
 /**
+ * Fetches departments and courses from the combined endpoint
+ * @returns {Promise<Object>} Object with departments, courses, and metadata
+ */
+export async function fetchDepartmentsCourses() {
+  try {
+    const url = getApiUrl(API_CONFIG.departmentCourses.departmentsCourses());
+    const response = await fetch(url, {
+      method: 'GET',
+      next: { revalidate: 3600 },
+    });
+
+    if (!response.ok) {
+      throw new Error(`API error: ${response.status} ${response.statusText}`);
+    }
+
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error('Error fetching departments and courses:', error);
+    throw error;
+  }
+}
+
+/**
  * Updates the course count for a department
  * @param {number} departmentId - The department ID
  * @param {number} courseCount - The course count to update
@@ -447,9 +470,22 @@ export async function fetchAllCourseAbout() {
     const maxPages = 100; // Safety limit to prevent infinite loops
 
     while (nextUrl && pageCount < maxPages) {
+      let timeoutId;
       try {
-        // Handle both absolute and relative URLs
-        const fetchUrl = nextUrl.startsWith('http') ? nextUrl : getApiUrl(nextUrl);
+        const controller = new AbortController();
+        timeoutId = setTimeout(() => controller.abort(), 5000);
+        // Only follow same-origin next URLs to prevent SSRF
+        const fetchUrl = (() => {
+          if (!nextUrl.startsWith('http')) return getApiUrl(nextUrl);
+          try {
+            const base = new URL(API_CONFIG.baseURL);
+            const next = new URL(nextUrl);
+            if (next.origin !== base.origin) throw new Error('Cross-origin next URL blocked');
+            return nextUrl;
+          } catch {
+            throw new Error(`Unsafe pagination URL rejected: ${nextUrl}`);
+          }
+        })();
 
         const response = await fetch(fetchUrl, {
           method: 'GET',
@@ -457,7 +493,9 @@ export async function fetchAllCourseAbout() {
             'Content-Type': 'application/json',
           },
           cache: 'no-store',
+          signal: controller.signal,
         });
+        clearTimeout(timeoutId);
 
         if (!response.ok) {
           // If it's a 404 or 500 on subsequent pages, return what we have
@@ -479,6 +517,7 @@ export async function fetchAllCourseAbout() {
         nextUrl = data.next ? data.next : null;
         pageCount++;
       } catch (fetchError) {
+        if (timeoutId) clearTimeout(timeoutId);
         // If it's the first page, throw the error
         if (pageCount === 0) {
           // Provide more helpful error message
@@ -528,7 +567,8 @@ export async function fetchNewsEvents(params = {}) {
     }
 
     const data = await response.json();
-    return data;
+    // Events not yet in the CMS live in localNewsEvents.js
+    return mergeLocalNewsEvents(data, params);
   } catch (error) {
     console.error('Error fetching news and events:', error);
     throw error;
@@ -549,13 +589,15 @@ export async function fetchNewsEventDetails(slug) {
     });
 
     if (!response.ok) {
-      if (response.status === 404) return null;
+      if (response.status === 404) return getLocalNewsEvent(slug);
       throw new Error(`API error: ${response.status} ${response.statusText}`);
     }
 
     const data = await response.json();
-    return data;
+    return patchNewsEventDetail(data);
   } catch (error) {
+    const local = getLocalNewsEvent(slug);
+    if (local) return local;
     console.error(`Error fetching news event details for ${slug}:`, error);
     throw error;
   }
@@ -747,5 +789,56 @@ export async function fetchDesignations() {
   } catch (error) {
     console.error('Error fetching designations:', error);
     throw error;
+  }
+}
+
+/**
+ * Fetches latest news and events for the sidebar
+ * @returns {Promise<Array>} Array of news/event objects
+ */
+export async function fetchLatestNewsEvents() {
+  try {
+    const url = getApiUrl(API_CONFIG.newsEvents.latest());
+    const response = await fetch(url, {
+      method: 'GET',
+      next: { revalidate: 3600 },
+    });
+
+    if (!response.ok) {
+      throw new Error(`API error: ${response.status} ${response.statusText}`);
+    }
+
+    const data = await response.json();
+    return extractResults(data);
+  } catch (error) {
+    console.error('Error fetching latest news events:', error);
+    throw error;
+  }
+}
+
+/**
+ * Fetches specialization heading for a given course/department ID
+ * @param {string|number} id - ID of the course or department
+ * @returns {Promise<Object>} Object containing the heading and other info
+ */
+export async function fetchSpecializationHeading(id) {
+  if (!id) return null;
+  try {
+    const url = getApiUrl(API_CONFIG.courses.specializationHeading(id));
+    const response = await fetch(url, {
+      method: 'GET',
+      next: { revalidate: 3600 },
+    });
+
+    if (!response.ok) {
+      if (response.status === 404) return null;
+      throw new Error(`API error: ${response.status} ${response.statusText}`);
+    }
+
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.warn(`Error fetching specialization heading for ${id}:`, error);
+    return null; // Fail gracefully
   }
 }

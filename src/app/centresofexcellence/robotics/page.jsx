@@ -107,13 +107,14 @@ export default function RoboticsCodingDronesTrainingCentrePage() {
 
       <Gallery
         images={galleryImages}
-        title="Glimpses of Robotics, Coding & Drones Centre Activities"
+        title="Glimpses"
+        enableLightbox
       />
 
       <RaipurVideoSection
         videoId="XZ8gVVzu8Ts"
         thumbnail="https://cdn.kalingauniversity.ac.in/coe/bds-thumbnail.jpg"
-        title="Empowering Students with AI and Robotics: A Tour of Kalinga University's Centre of Excellence Lab"
+        title=""
         description="" // optional
         alt="Video thumbnail"
         heightClass="h-[380px] sm:h-[420px] md:h-[520px]" // optional, keep default

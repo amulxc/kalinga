@@ -55,13 +55,35 @@ const defaultPrograms = [
   },
 ];
 
+/**
+ * A slug is normally a course slug and resolves under /courses/. An absolute
+ * URL or a site-root path (a PDF in /public, say) is already a full
+ * destination and is used as given.
+ */
+const resolveProgramHref = slug => {
+  if (!slug) return "/admissions";
+  if (slug.startsWith("http") || slug.startsWith("/")) return slug;
+  return `/courses/${slug}`;
+};
+
+/** Links that leave the course catalogue open in a new tab. */
+const isExternalProgramLink = slug =>
+  Boolean(slug) && (slug.startsWith("http") || /\.pdf$/i.test(slug));
+
 export default function ProgramsOffered({
   programs = defaultPrograms,
   title = "Programs Offered",
   description = "Explore our diverse academic programs designed to empower your future.",
   backgroundImage = "https://cdn.kalingauniversity.ac.in/aiml/aiml-banner.webp",
   imageAlt = "Students",
-  hideSearch = false
+  hideSearch = false,
+  exploreLabel = "Explore Program",
+  searchPlaceholder = "Search Programs....",
+  backgroundColor = "bg-[var(--dark-blue)]",
+  textColor = "text-white",
+  titleColor = "text-white",
+  listHeading = null,
+  topRightContent = null
 }) {
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -70,15 +92,15 @@ export default function ProgramsOffered({
   }, [programs, searchQuery]);
 
   return (
-    <section className="bg-[var(--dark-blue)] relative mx-2 rounded-xl pt-16">
+    <section className={`${backgroundColor} relative mx-2 rounded-xl pt-16`}>
       <div className="container mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 md:gap-15">
           {/* Left Column */}
           <div className="flex flex-col gap-6 order-1 lg:order-1">
             <div >
-              <h2 className="text-white mb-4">{title}</h2>
+              <h2 className={`${titleColor} mb-4`}>{title}</h2>
               <div
-                className="text-white leading-relaxed pr-10 [&_a]:text-white [&_a]:underline [&_a]:font-bold transition-colors"
+                className={`${textColor} leading-relaxed pr-10 [&_a]:text-white [&_a]:underline [&_a]:font-bold transition-colors`}
                 dangerouslySetInnerHTML={{ __html: description }}
               />
             </div>
@@ -95,12 +117,19 @@ export default function ProgramsOffered({
 
           {/* Right Column */}
           <div className="flex flex-col justify-center order-2 lg:order-2">
+            {/* Top Right Content (e.g. Tabs) */}
+            {topRightContent && (
+              <div className="px-3 lg:px-0 mb-4">
+                {topRightContent}
+              </div>
+            )}
+
             {/* Search Bar */}
             {!hideSearch && (
               <div className="relative pb-4 px-3 lg:px-0">
                 <input
                   type="text"
-                  placeholder="Search Programs...."
+                  placeholder={searchPlaceholder}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full bg-[var(--button-red)] text-white placeholder-white px-4 py-5 pr-12 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/50"
@@ -121,11 +150,20 @@ export default function ProgramsOffered({
               </div>
             )}
 
+            {/* List Heading */}
+            {listHeading && (
+              <div className="px-3 lg:px-0 mb-4">
+                <h3 className="text-xl md:text-2xl font-bold font-plus-jakarta-sans text-[var(--button-red)] tracking-wide">
+                  {listHeading}
+                </h3>
+              </div>
+            )}
+
             {/* Program List */}
             <div className="max-h-[620px] overflow-y-auto custom-scrollbar p-3">
               {filteredPrograms.length === 0 && (
-                <div className="text-white/70 text-center py-10 bg-white/5 rounded-lg border border-white/10">
-                  No programs found matching your search.
+                <div className={`${textColor} opacity-70 text-center py-10 bg-gray-50/50 rounded-lg border border-gray-100`}>
+                  No items found.
                 </div>
               )}
               {filteredPrograms.map((program) => (
@@ -156,14 +194,17 @@ export default function ProgramsOffered({
                       )}
 
                       <div className="flex items-center gap-2 flex-wrap">
-                        <p className="text-[var(--light-text-gray)] !font-[500]">
-                          Duration: {program.duration}
-                        </p>
+                        {program.duration && (
+                          <p className="text-[var(--light-text-gray)] !font-[500]">
+                            Duration: {program.duration}
+                          </p>
+                        )}
                         <Link
-                          href={program.slug ? `/courses/${program.slug}` : "/admissions"}
+                          href={resolveProgramHref(program.slug)}
+                          target={isExternalProgramLink(program.slug) ? "_blank" : "_self"}
                           className="font-[500] flex items-center gap-1 hover:gap-2 transition-all md:ml-4 text-[var(--foreground)] hover:text-[var(--button-red)]/80"
                         >
-                          Explore Program
+                          {program.exploreLabel || exploreLabel}
                           <svg
                             width="16"
                             height="16"

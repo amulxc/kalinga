@@ -1,24 +1,12 @@
-import React from "react";
-import StudentClubsClient from "./StudentClubsClient";
+"use client";
+import { useState } from "react";
+import { usePathname } from "next/navigation";
+import MainIntro from "../components/about/main_intro";
+import AdmissionCareer from "../components/general/admission_cta";
+import FAQ from "../components/general/faq";
+import VerticalTabs from "../components/general/VerticalTabs";
 
-export const metadata = {
-  title: "Student Clubs | Academic & Creative Societies | Kalinga University",
-  description:
-    "Join the vibrant student clubs at Kalinga University. From technology and law to arts and humanities, our clubs foster leadership, creativity, and professional skills in a collaborative environment.",
-  keywords: [
-    "Student Clubs",
-    "University Societies",
-    "Academic Clubs",
-    "Vibrant Campus Life",
-    "Student Leadership",
-    "Extra-curricular Activities",
-    "Student Organizations Raipur",
-  ],
-  alternates: {
-    canonical: "https://kalingauniversity.ac.in/student-clubs/",
-  },
-};
-
+/* ---------------- DATA (Easy to Update) ---------------- */
 const clubSections = [
   {
     id: 4,
@@ -62,6 +50,7 @@ const clubSections = [
       },
     ],
   },
+
   {
     id: 3,
     title: "Education",
@@ -69,7 +58,7 @@ const clubSections = [
       {
         name: "Educraft Club",
         image: "https://cdn.kalingauniversity.ac.in/student-clubs/images-1.webp",
-        description: "It is a platform that combines creativity, experiential learning, inclusive education, and holistic development of students. This club provides them with a real world insight into different teaching methods by organizing various activities and projects that supplement the course curriculum while improving their communication and leadership skills."
+        description: "It is a platform that combines creativity, experiential learning, inclusive education, and holistic development of students. This club provides them with a real-world insight into different teaching methods by organizing various activities and projects that supplement the course curriculum while improving their communication and leadership skills."
       },
     ],
   },
@@ -160,26 +149,86 @@ const clubSections = [
   },
 ];
 
+/* ---------------- PAGE ---------------- */
 export default function Page() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Student Clubs - Kalinga University",
-    "description": "Information about various academic and creative student clubs at Kalinga University.",
-    "publisher": {
-      "@type": "University",
-      "name": "Kalinga University",
-      "url": "https://kalingauniversity.ac.in/"
-    }
-  };
+  const pathname = usePathname();
+
+  // Transform clubSections into tabs format for VerticalTabs
+  const tabs = clubSections.map((section) => ({
+    id: `tab-${section.id}`,
+    label: section.title,
+    content: (
+      <div>
+        <h3 className="font-stix text-[var(--foreground)] text-2xl mb-6">
+          {section.title}
+        </h3>
+
+        <FAQ
+          items={section.clubs.map((club, index) => ({
+            id: index,
+            question: club.name,
+            component: (
+              <div className="flex flex-col md:flex-row gap-6 items-center">
+                <div className="w-full md:w-1/3 flex-shrink-0">
+                  <div className="rounded-xl overflow-hidden bg-gray-50 border border-gray-100 aspect-video md:aspect-[4/3]">
+                    <img
+                      src={club.image}
+                      alt={club.name}
+                      className="w-full h-full object-contain p-4 mix-blend-multiply"
+                    />
+                  </div>
+                </div>
+                <div className="w-full md:w-2/3">
+                  <p className="text-[var(--light-text-gray)] leading-relaxed text-base">
+                    {club.description}
+                  </p>
+                </div>
+              </div>
+            )
+          }))}
+          showHeading={false}
+          noSection={true}
+          pyClassName="py-0"
+        />
+      </div>
+    ),
+  }));
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      {/* Intro */}
+      <MainIntro
+        title="Student Clubs"
+        description={[
+          "The vibrant clubs of KU are filled with talented and passionate students who are always ready to showcase their creative skills and develop interests in engaging activities. Our academic clubs motivate students to learn and grow with confidence inside and outside their classrooms. With our clubs, students develop leadership qualities, learn new skills, work in teams, and make unforgettable memories.",
+        ]}
+        imageUrl="https://cdn.kalingauniversity.ac.in/campus-life/campus-life-intro-1.webp"
+        imageAlt="Student Clubs"
+        showButton={false}
+        showKnowMore={false}
+        sectionClassName="py-8"
+        disableClipPath={false}
       />
-      <StudentClubsClient clubSections={clubSections} />
+
+      {/* Universal Title + Subheading */}
+      <section className="py-12 bg-white">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="font-stix text-[var(--foreground)] mb-3">
+            Academic Clubs
+          </h2>
+          <p className="max-w-5xl mx-auto text-[var(--light-text-gray)]">
+            Our academic clubs provide students with the resources and practical exposure that supplement their studies. We believe that knowledge should go beyond classroom studies, and students must be professionally prepared to take up any challenge in their field of study. Our academic clubs will expand their network and connect them with our faculty members.
+          </p>
+        </div>
+      </section>
+
+      {/* Vertical Tabs Section */}
+      <div className="container mx-auto px-4">
+        <VerticalTabs tabs={tabs} />
+      </div>
+
+      {/* CTA */}
+      <AdmissionCareer />
     </>
   );
 }

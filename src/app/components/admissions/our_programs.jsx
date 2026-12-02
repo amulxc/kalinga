@@ -83,10 +83,13 @@ export default function OurPrograms({
   hideSearchFilter = false,
   customTitle = null,
   customSubtitle = null,
+  customDescription = null,
   maxPrograms = null,
   backgroundColor = "bg-white",
   mobileMaxWidth = null,
-  programCardTitleClassName = ""
+  programCardTitleClassName = "",
+  onCheckEligibility: customOnCheckEligibility = null,
+  onExploreProgramClick: customOnExploreProgramClick = null
 }) {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -321,6 +324,15 @@ export default function OurPrograms({
           filtered = [...staticPhdPrograms, ...filtered.filter(c => !c.id.toString().startsWith("static-phd"))];
         }
       }
+
+      // Filter by department if one is selected
+      if (selectedDepartment && selectedDepartment !== "All") {
+        filtered = filtered.filter(course =>
+          course.departmentSlug === selectedDepartment ||
+          course.departmentId?.toString() === selectedDepartment ||
+          course.departmentName === selectedDepartment
+        );
+      }
     } else {
       // Global search mode: Search across all programs Irrespective of filters
       filtered = rankAndSortPrograms(filtered, searchQuery, { includeDept: true });
@@ -379,6 +391,10 @@ export default function OurPrograms({
 
   // Handle program actions
   const handleCheckEligibility = (program) => {
+    if (customOnCheckEligibility) {
+      customOnCheckEligibility(program);
+      return;
+    }
     // Link to course page eligibility section
     if (program.coursePageUrl) {
       router.push(`${program.coursePageUrl}#eligibility`);
@@ -393,6 +409,10 @@ export default function OurPrograms({
   };
 
   const handleExploreProgram = (program) => {
+    if (customOnExploreProgramClick) {
+      customOnExploreProgramClick(program);
+      return;
+    }
     // Link to course page
     if (program.coursePageUrl) {
       router.push(program.coursePageUrl);
@@ -447,6 +467,11 @@ export default function OurPrograms({
             titleClassName={`text-center ${textColor}`}
             subtitleTextColor={customPrograms ? "text-white" : "text-center"}
           />
+          {customDescription && (
+            <p className={`mt-4 mx-auto max-w-4xl leading-relaxed ${customPrograms ? "text-white/90" : "text-gray-700"}`}>
+              {customDescription}
+            </p>
+          )}
         </div>
 
         {/* Programs Container */}
@@ -561,7 +586,7 @@ export default function OurPrograms({
                 onCheckEligibility={handleCheckEligibility}
                 onApplyNow={handleApplyNow}
                 onScholarshipsClick={handleScholarshipsClick}
-                onExploreProgramClick={handleExploreProgram}
+                onExploreProgramClick={customOnExploreProgramClick ? handleExploreProgram : undefined}
                 showSpecializationDropdown={program.showSpecializationDropdown}
                 specializationOptions={program.specializationOptions}
                 specializationPlaceholder={program.specializationPlaceholder}

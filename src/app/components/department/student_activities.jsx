@@ -11,6 +11,7 @@ import "swiper/css/navigation";
 import { useRef, useEffect, useMemo, useState } from "react";
 import { fetchNewsEvents, parseHtmlToText } from "@/app/lib/api";
 import Modal from "../general/Modal";
+import DataTable from "../general/data-table";
 
 const defaultActivities = [
   {
@@ -48,6 +49,17 @@ const defaultActivities = [
   },
 ];
 
+// "2026-11-23" -> "23 November, 2026"; free-text dates ("27th-28th October, 2026") pass through.
+function formatActivityDate(date) {
+  if (typeof date === "string" && /^\d{4}-\d{2}-\d{2}/.test(date)) {
+    const d = new Date(date);
+    if (!Number.isNaN(d.getTime())) {
+      return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    }
+  }
+  return date;
+}
+
 function getPreviewText(desc) {
   const text = Array.isArray(desc) ? desc.join(" ") : (desc || "").toString();
   const words = text.trim().split(/\s+/);
@@ -57,6 +69,7 @@ function getPreviewText(desc) {
 
 
 export default function StudentActivities({
+  id = "",
   title = " Events and Activities",
   subtitle = "Experience Campus Life Beyond Academics",
   activities: providedActivities,
@@ -68,6 +81,9 @@ export default function StudentActivities({
   showReadMore = true,
   fallbackToGlobal = false,
   useModal = false,
+  autoplay = true,
+  stackedLayout = false,
+  aboutLabel = "",
 }) {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
@@ -126,11 +142,11 @@ export default function StudentActivities({
         if (results.length > 0) {
           let mappedActivities = results.map(item => ({
             id: item.id,
-            title: item.heading,
+            title: parseHtmlToText(item.heading),
             description: item.short_para ? parseHtmlToText(item.short_para) : getPreviewText(parseHtmlToText(item.content)),
             fullDescription: parseHtmlToText(item.content),
             imageSrc: item.primary_image?.image || item.images?.[0]?.image || "https://cdn.kalingauniversity.ac.in/departments/image+15.png",
-            imageAlt: item.primary_image?.alt || item.images?.[0]?.alt || item.heading || "Events & Activities",
+            imageAlt: item.primary_image?.alt || item.images?.[0]?.alt || parseHtmlToText(item.heading) || "Events & Activities",
             date: item.date,
             buttonText: "Read More",
             slug: item.slug
@@ -163,8 +179,10 @@ export default function StudentActivities({
 
   const bindNavigation = (swiperInstance) => {
     if (!swiperInstance || !prevRef.current || !nextRef.current) return;
-    swiperInstance.params.navigation.prevEl = prevRef.current;
-    swiperInstance.params.navigation.nextEl = nextRef.current;
+    if (swiperInstance.params && swiperInstance.params.navigation) {
+      swiperInstance.params.navigation.prevEl = prevRef.current;
+      swiperInstance.params.navigation.nextEl = nextRef.current;
+    }
     if (swiperInstance.navigation) {
       swiperInstance.navigation.destroy();
       swiperInstance.navigation.init();
@@ -183,6 +201,12 @@ export default function StudentActivities({
 
     return (
       <div className={`bg-[var(--light-gray)] rounded-lg p-5 ${cardHeightClass} flex flex-col`}>
+        {stackedLayout && (
+          <h3 className="text-left text-xl font-semibold mt-0 mb-4 leading-normal">
+            {activity.title}
+          </h3>
+        )}
+
         {activity.imageSrc && (
           <div className="relative w-full h-[250px]">
             <Image
@@ -191,7 +215,7 @@ export default function StudentActivities({
               fill
               className="rounded-lg object-cover"
             />
-            {activity.date && (
+            {!stackedLayout && activity.date && (
               <div className="absolute bottom-3 right-3 bg-[var(--dark-orange-red-light)] px-3 py-1.5 rounded text-[#000] text-[11px] font-medium z-10">
                 {activity.date}
               </div>
@@ -199,25 +223,57 @@ export default function StudentActivities({
           </div>
         )}
 
-        {!activity.imageSrc && activity.date && (
+        {stackedLayout && (activity.date || activity.organisedBy) && (
+          <div className="mt-4 mb-3 flex flex-col gap-5 text-left text-sm text-neutral-800">
+            {activity.date && (
+              <p className="m-0 text-base font-semibold">
+                <span className="font-bold">Date - </span>
+                {formatActivityDate(activity.date)}
+              </p>
+            )}
+            {activity.organisedBy && (
+              <p className="m-0">
+                <span className="font-bold">Organized By - </span>
+                {activity.organisedBy}
+              </p>
+            )}
+          </div>
+        )}
+
+        {!stackedLayout && !activity.imageSrc && activity.date && (
           <div className="w-fit bg-[var(--dark-orange-red-light)] px-3 py-1 rounded text-[#000] text-[11px] font-medium mb-3">
             {activity.date}
           </div>
         )}
 
-        <h3 className="text-left text-lg mt-0 mb-2 leading-normal">
-          {activity.title}
-        </h3>
+        {!stackedLayout && (
+          <h3 className="text-left text-lg mt-0 mb-2 leading-normal">
+            {activity.title}
+          </h3>
+        )}
 
         <div className="text-left flex-grow text-neutral-800">
           <p className="m-0 text-sm whitespace-pre-wrap">
+            {stackedLayout && aboutLabel && <span className="font-bold">{aboutLabel} - </span>}
             {preview}
           </p>
         </div>
 
         {showReadMore && (activity.buttonText !== "" && activity.buttonText !== false) && (
           <div className="mt-4">
-            {useModal ? (
+            {(activity.buttonlink || activity.link) ? (
+              <a href={activity.buttonlink || activity.link} target="_blank" rel="noopener noreferrer" className="inline-block">
+                <GlobalArrowButton
+                  as="span"
+                  className="w-fit !bg-[var(--light-gray)] !shadow-none hover:!shadow-none gap-3 !px-0"
+                  textClassName="!text-[var(--button-red)] !px-0"
+                  arrowClassName="p-[3px] !px-1 mr-2 !py-1 !bg-[var(--button-red)]"
+                  arrowIconClassName="!text-white"
+                >
+                  {activity.buttonText || "Read More"}
+                </GlobalArrowButton>
+              </a>
+            ) : useModal ? (
               <GlobalArrowButton
                 as="button"
                 onClick={() => openActivityModal(activity)}
@@ -256,7 +312,7 @@ export default function StudentActivities({
   }
 
   return (
-    <section className={`bg-white ${paddingClassName}`}>
+    <section id={id} className={`bg-white ${paddingClassName}`}>
       {(title || subtitle) && (
         <SectionHeading
           title={title}
@@ -276,10 +332,7 @@ export default function StudentActivities({
               modules={[Navigation, Autoplay]}
               spaceBetween={24}
               slidesPerView={1.2}
-              autoplay={{
-                delay: 3000,
-                disableOnInteraction: false,
-              }}
+              autoplay={autoplay ? { delay: 3000, disableOnInteraction: false } : false}
               loop={true}
               breakpoints={{
                 768: {
@@ -319,10 +372,7 @@ export default function StudentActivities({
                   modules={[Navigation, Autoplay]}
                   spaceBetween={24}
                   slidesPerView={1}
-                  autoplay={{
-                    delay: 3000,
-                    disableOnInteraction: false,
-                  }}
+                  autoplay={autoplay ? { delay: 3000, disableOnInteraction: false } : false}
                   loop={activities.length > 1}
                   navigation={{
                     prevEl: mobilePrevRef.current,
@@ -557,6 +607,23 @@ export default function StudentActivities({
                   </li>
                 ))}
               </ul>
+            </div>
+          )}
+          
+          {(selectedActivity?.columns && selectedActivity?.data) && (
+            <div className="space-y-4 bg-white p-4 rounded-xl border border-gray-100 shadow-sm mt-4">
+               <h4 className="text-lg font-bold flex items-center gap-2 text-[var(--button-red)] uppercase tracking-wide">
+                <span className="w-8 h-[2px] bg-[var(--button-red)]"></span>
+                Details List
+              </h4>
+               <div className="overflow-x-auto w-full">
+                 <DataTable
+                   columns={selectedActivity.columns}
+                   data={selectedActivity.data}
+                   overflowX={true}
+                   className="text-center"
+                 />
+               </div>
             </div>
           )}
         </div>

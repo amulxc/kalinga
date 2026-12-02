@@ -13,7 +13,9 @@ const QuickLinkCard = ({
   href = null,
   iconWrapperClassName = "w-12 h-12 sm:w-14 sm:h-14", // Default size
   alt = "",
-  onToggleExpand // Add this prop
+  onToggleExpand, // Add this prop
+  descriptionContainerClassName = "mb-4 sm:mb-6",
+  fullCardLink = false
 }) => {
   const isImageUrl = typeof icon === 'string' && (icon.startsWith('http') || icon.startsWith('/'))
   const [isExpanded, setIsExpanded] = useState(false)
@@ -66,9 +68,9 @@ const QuickLinkCard = ({
     }
   }
 
-  return (
+  const CardContent = (
     <div
-      className={`${cardBackgroundColor} rounded-lg p-5 sm:p-6 shadow-lg flex flex-col h-full`}
+      className={`${cardBackgroundColor} rounded-lg p-5 sm:p-6 shadow-lg flex flex-col h-full transition-transform hover:scale-[1.02] duration-300`}
     >
       {/* Icon */}
       {/* Icon */}
@@ -93,12 +95,12 @@ const QuickLinkCard = ({
       }
 
       {/* Title */}
-      <h3 className="text-xl mb-2 pb-2 border-b border-gray-700 text-[var(--foreground)]">
+      <h3 className="text-xl mb-2 pb-2 border-gray-700 text-[var(--foreground)]">
         {title}
       </h3>
 
       {/* Description */}
-      <div className="flex-grow mb-4 sm:mb-6">
+      <div className={`flex-grow ${descriptionContainerClassName}`}>
         <p
           ref={descriptionRef}
           className={`text-sm font-plus-jakarta-sans ${!isExpanded && showReadMoreButton && showDescriptionReadMore ? 'line-clamp-4' : ''
@@ -160,6 +162,16 @@ const QuickLinkCard = ({
       }
     </div >
   )
+
+  if (fullCardLink && href) {
+    return (
+      <Link href={href} target={href.startsWith('http') ? "_blank" : undefined} rel={href.startsWith('http') ? "noopener noreferrer" : undefined} className="block h-full">
+        {CardContent}
+      </Link>
+    )
+  }
+
+  return CardContent
 }
 
 export default QuickLinkCard

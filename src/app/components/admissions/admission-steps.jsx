@@ -83,11 +83,7 @@ export default function AdmissionSteps({
   };
 
   const bindNavigation = (swiperInstance) => {
-    if (!swiperInstance || swiperInstance.destroyed || !swiperInstance.params) return;
-    if (!prevRef.current || !nextRef.current) return;
-    if (!swiperInstance.params.navigation) {
-      swiperInstance.params.navigation = {};
-    }
+    if (!swiperInstance || !prevRef.current || !nextRef.current) return;
     swiperInstance.params.navigation.prevEl = prevRef.current;
     swiperInstance.params.navigation.nextEl = nextRef.current;
     if (swiperInstance.navigation) {
@@ -196,12 +192,12 @@ export default function AdmissionSteps({
           {showHeaderButton && (
             <div className="flex-shrink-0">
               {onCtaClick ? (
-                <GlobalArrowButton onClick={onCtaClick} variant="white">
+                <GlobalArrowButton onClick={onCtaClick}>
                   {ctaLabel}
                 </GlobalArrowButton>
               ) : (
                 <Link href={ctaHref} className="inline-flex">
-                  <GlobalArrowButton variant="white">
+                  <GlobalArrowButton>
                     {ctaLabel}
                   </GlobalArrowButton>
                 </Link>
@@ -239,10 +235,6 @@ export default function AdmissionSteps({
             prevEl: prevRef.current,
           }}
           onBeforeInit={(swiper) => {
-            if (!swiper?.params) return;
-            if (!swiper.params.navigation) {
-              swiper.params.navigation = {};
-            }
             swiper.params.navigation.prevEl = prevRef.current;
             swiper.params.navigation.nextEl = nextRef.current;
           }}

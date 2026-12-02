@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import SectionHeading from '@/app/components/general/SectionHeading';
-import GlobalArrowButton from '@/app/components/general/global-arrow_button';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay } from 'swiper/modules';
 import 'swiper/css';
@@ -13,13 +12,16 @@ const EventDetailContent = ({
   tags = [],
   title = '',
   description = [],
+  htmlContent = '',
   mainImage = {
     src: 'https://cdn.kalingauniversity.ac.in/common/student.jpg',
     alt: 'Event Gallery'
   },
   galleryImages = [],
-  brochureUrl = '',
-  brochureLabel = 'Download Brochure'
+  link = '',
+  linkLabel = 'Know More',
+  linkCard = null,
+  showMainImage = true
 }) => {
   // State to track the currently selected image
   const [selectedImage, setSelectedImage] = useState(mainImage);
@@ -62,34 +64,141 @@ const EventDetailContent = ({
           />
         )}
 
-        {/* Description Paragraphs */}
-        {description.length > 0 && (
-          <div className="mb-8 md:mb-12 space-y-4">
-            {description.map((paragraph, index) => (
-              <p key={index} className="leading-relaxed">
-                {paragraph}
-              </p>
-            ))}
+        {/* HTML Content or Description Paragraphs */}
+        <div className="mb-8 md:mb-12 font-plus-jakarta-sans text-base text-[#333]">
+          {htmlContent ? (
+            <div
+              className="rich-text-content"
+              dangerouslySetInnerHTML={{ __html: htmlContent }}
+            />
+          ) : (
+            description.length > 0 && (
+              <div className="space-y-4">
+                {description.map((paragraph, index) => (
+                  <p key={index} className="leading-relaxed">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            )
+          )}
+        </div>
+
+        {/* Brochure / external link supplied by the CMS `link` field */}
+        {link && linkCard && (
+          <div className="mb-8 md:mb-12 rounded-2xl bg-[var(--lite-sand)] p-6 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div>
+              <h3 className="font-stix text-xl md:text-2xl text-[var(--foreground)]">
+                {linkCard.title}
+              </h3>
+              {linkCard.subtitle && (
+                <p className="mt-2 text-gray-700 font-plus-jakarta-sans">{linkCard.subtitle}</p>
+              )}
+            </div>
+            <a
+              href={link}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl bg-[var(--button-red)] px-5 py-3 text-white font-semibold font-plus-jakarta-sans hover:opacity-90 transition"
+            >
+              {linkCard.label || linkLabel}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M12 3v10m0 0l4-4m-4 4l-4-4"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M4 17v3h16v-3"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
+        )}
+        {link && !linkCard && (
+          <div className="mb-8 md:mb-12">
+            <a
+              href={link}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl bg-[var(--button-red)] px-5 py-3 text-white font-semibold font-plus-jakarta-sans hover:opacity-90 transition"
+            >
+              {linkLabel}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M12 3v10m0 0l4-4m-4 4l-4-4"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M4 17v3h16v-3"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
           </div>
         )}
 
-        {/* Brochure Download */}
-        {brochureUrl && (
-          <div className="mb-8 md:mb-12">
-            <GlobalArrowButton
-              as="a"
-              href={brochureUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              download
-            >
-              {brochureLabel}
-            </GlobalArrowButton>
-          </div>
-        )}
+        <style jsx>{`
+          .rich-text-content {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.5;
+            color: #333;
+          }
+          .rich-text-content :global(p) {
+            margin-bottom: 0.75rem;
+          }
+          .rich-text-content :global(p:last-child) {
+            margin-bottom: 0;
+          }
+          /* Hide truly empty paragraphs */
+          .rich-text-content :global(p:empty) {
+            display: none;
+          }
+          .rich-text-content :global(ul) {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+          }
+          .rich-text-content :global(ol) {
+            list-style-type: decimal;
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+          }
+          .rich-text-content :global(li) {
+            margin-bottom: 0.4rem;
+          }
+          .rich-text-content :global(h1), 
+          .rich-text-content :global(h2), 
+          .rich-text-content :global(h3), 
+          .rich-text-content :global(h4) {
+            font-weight: 700;
+            margin-top: 1.25rem;
+            margin-bottom: 0.6rem;
+            color: #1a1a1a;
+            font-family: 'STIX Two Math', serif;
+          }
+          .rich-text-content :global(h2) { font-size: 1.5rem; }
+          .rich-text-content :global(h3) { font-size: 1.25rem; }
+          .rich-text-content :global(strong) {
+            font-weight: 700;
+            color: #111;
+          }
+        `}</style>
 
         {/* Main Large Image */}
-        {selectedImage && selectedImage.src && (
+        {showMainImage && selectedImage && selectedImage.src && (
           <div className="mb-5">
             <div className="relative w-full h-[300px] md:h-[400px] lg:h-[500px] rounded-xl overflow-hidden">
               <Image

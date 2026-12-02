@@ -6,18 +6,17 @@ import useScrollSpy from "../components/sustainability/useScrollSpy";
 import { SUSTAINABILITY_SECTIONS } from "../components/sustainability/data/navigation";
 
 import IntroSection from "../components/sustainability/sections/IntroSection";
-import CommitmentSection from "../components/sustainability/sections/CommitmentSection";
-import SustainabilityPolicySection from "../components/sustainability/sections/SustainabilityPolicySection";
 import MissionVisionSection from "../components/sustainability/sections/MissionVisionSection";
-import PolicyStatementSection from "../components/sustainability/sections/PolicyStatementSection";
-import PoliciesTableSection from "../components/sustainability/sections/PoliciesTableSection";
 import CompositionSection from "../components/sustainability/sections/CompositionSection";
+import SustainabilityPoliciesSection from "../components/sustainability/sections/SustainabilityPoliciesSection";
 import CentresOfExcellenceSection from "../components/sustainability/sections/CentresOfExcellenceSection";
-import OfficeOrdersSection from "../components/sustainability/sections/OfficeOrdersSection";
+import MoUsSection from "../components/sustainability/sections/MoUsSection";
 import AnnualReportsSection from "../components/sustainability/sections/AnnualReportsSection";
+import CarbonEmissionReportSection from "../components/sustainability/sections/CarbonEmissionReportSection";
 import SdgGoalsSection from "../components/sustainability/sections/SdgGoalsSection";
 import InitiativesSection from "../components/sustainability/sections/InitiativesSection";
 import StudentEngagementSection from "../components/sustainability/sections/StudentEngagementSection";
+import VideosSection from "../components/sustainability/sections/VideosSection";
 
 /**
  * Sustainability page — side panel on the left, content sections on the right.
@@ -53,18 +52,17 @@ const SustainabilityClient = () => {
                     {/* Content */}
                     <main className="lg:col-span-9 space-y-12 md:space-y-16">
                         <IntroSection />
-                        <CommitmentSection />
-                        <SustainabilityPolicySection />
                         <MissionVisionSection />
-                        <PolicyStatementSection />
-                        <PoliciesTableSection />
                         <CompositionSection />
+                        <SustainabilityPoliciesSection />
                         <CentresOfExcellenceSection />
-                        <OfficeOrdersSection />
+                        <MoUsSection />
                         <AnnualReportsSection />
+                        <CarbonEmissionReportSection />
                         <SdgGoalsSection />
                         <InitiativesSection />
                         <StudentEngagementSection />
+                        <VideosSection />
                     </main>
                 </div>
             </div>

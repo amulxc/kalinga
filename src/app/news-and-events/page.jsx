@@ -4,14 +4,48 @@ import Link from 'next/link'
 import Image from 'next/image'
 import EventCalendar from "../components/news_and_events/event_calendar";
 import ThreeCardSider from "../components/general/three_card_sider";
-import UpcomingEvents from "../components/admissions/upcoming_events";
 import UpcomingConference from "../components/research/upcoming_conference";
 import Gallery from "../components/general/gallery";
 import AdmissionCareer from "../components/general/admission_cta";
 import { fetchNewsEvents, fetchAllDepartments, parseHtmlToText } from '../lib/api';
-
 import MediaCardSlider from "../components/general/media-card-slider";
 import StudentActivities from "../components/department/student_activities";
+import MomentsGallery from "../components/news_and_events/moments_gallery";
+import { getEventImage } from './[slug]/eventImageOverrides';
+import { EVENT_CALENDAR_SLUGS, REGISTRATION_CLOSED_SLUGS } from '../lib/localNewsEvents';
+
+const MONTH_INDEX = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+
+// An event is upcoming when its date ("23 Nov, 2026") is today or later, or,
+// when it has no date, when the CMS files it under "Upcoming Events".
+function isUpcomingEvent(item) {
+  const m = /(\d{1,2})\s+([A-Za-z]{3})[A-Za-z]*,?\s+(\d{4})/.exec(item.date || '');
+  if (m && MONTH_INDEX[m[2].toLowerCase()] !== undefined) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return new Date(+m[3], MONTH_INDEX[m[2].toLowerCase()], +m[1]) >= today;
+  }
+  return item.category_name === 'Upcoming Events';
+}
+
+// The Event Calendar's "All Categories" dropdown options
+const CALENDAR_CATEGORIES = [
+  {
+    id: 'registrations-open',
+    name: 'Upcoming Events (Registrations Open)',
+    match: (item) => isUpcomingEvent(item) && !REGISTRATION_CLOSED_SLUGS.has(item.slug),
+  },
+  {
+    id: 'registrations-close',
+    name: 'Upcoming Events (Registrations Close)',
+    match: (item) => isUpcomingEvent(item) && REGISTRATION_CLOSED_SLUGS.has(item.slug),
+  },
+  {
+    id: 'event-highlights',
+    name: 'Event Highlights',
+    match: (item) => !isUpcomingEvent(item),
+  },
+];
 
 const placementGalleryImages = [
   // // Training and Placement Cell
@@ -66,6 +100,24 @@ const customImages = [
 
 
 
+// Events surfaced in the "Upcoming Events" section instead of the Event Calendar list.
+const eventsHiddenFromCalendar = ["ideathon-6-0"];
+
+// Upcoming events that are not managed in the CMS.
+const staticUpcomingEvents = [
+  {
+    id: 'ku-hackathon-2027',
+    title: 'KU Hackathon 2027',
+    description: 'The Department of Computer Science and the Faculty of Information Technology are organizing Hackathon-2027, a 24-hour non-stop innovation challenge at Kalinga University. Students from schools across India work individually or in teams to solve real-world problems using technology and build software prototypes.',
+    date: '18th-19th February, 2027',
+    organisedBy: 'Department of Computer Science & Faculty of Information Technology',
+    imageSrc: '/news-and-events/ku-hackathon-2027.jpg',
+    imageAlt: 'KU Hackathon 2027',
+    buttonText: 'Read More',
+    link: '/ku-hackathon-2027',
+  }
+];
+
 function NewsAndEvents() {
   const [newsItems, setNewsItems] = useState([]);
   const [departments, setDepartments] = useState([]);
@@ -115,6 +167,35 @@ function NewsAndEvents() {
     setMounted(true);
   }, []);
 
+  // Handle hash-based scrolling
+  useEffect(() => {
+    const handleHashScroll = () => {
+      const hash = window.location.hash.substring(1);
+      if (hash) {
+        const element = document.getElementById(hash);
+        if (element) {
+          setTimeout(() => {
+            const headerOffset = 100;
+            const elementPosition = element.getBoundingClientRect().top;
+            const offsetPosition =
+              elementPosition + window.pageYOffset - headerOffset;
+
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: "smooth",
+            });
+          }, 100);
+        }
+      }
+    };
+
+    if (!loading && mounted) {
+      handleHashScroll();
+      window.addEventListener("hashchange", handleHashScroll);
+      return () => window.removeEventListener("hashchange", handleHashScroll);
+    }
+  }, [loading, mounted]);
+
   // --- Derived Data Processing ---
   const today = useMemo(() => {
     const d = new Date();
@@ -137,19 +218,35 @@ function NewsAndEvents() {
     return words.slice(0, 18).join(" ") + " ....";
   };
 
-  // 1. Future Events (Date > Today) - For Top Section
-  const futureEvents = useMemo(() => {
-    return newsItems.filter(item => {
+  // 1. Upcoming Events (Date > Today) - rendered below Upcoming Conferences
+  const upcomingEventItems = useMemo(() => {
+    const fromCms = newsItems.filter(item => {
       if (!item.date) return false;
       return isFutureEvent(item.date);
     }).map(item => ({
       id: item.id,
-      image: item.images?.[0]?.image || 'https://cdn.kalingauniversity.ac.in/common/student.jpg',
-      title: item.heading,
-      badgeText: item.date,
+      title: parseHtmlToText(item.heading),
+      description: item.short_para ? parseHtmlToText(item.short_para) : getTruncatedContent(item.content),
+      fullDescription: parseHtmlToText(item.content),
+      imageSrc: getEventImage(item.slug)?.image || item.primary_image?.image || item.images?.[0]?.image || 'https://cdn.kalingauniversity.ac.in/common/student.jpg',
+      imageAlt: getEventImage(item.slug)?.alt || item.primary_image?.alt || parseHtmlToText(item.heading),
+      date: item.date,
+      organisedBy: item.department_name || undefined,
+      buttonText: 'Read More',
       slug: item.slug
     }));
+
+    return [...fromCms, ...staticUpcomingEvents];
   }, [newsItems]);
+
+  // Event Calendar list: only the events from the events sheet, minus the
+  // events promoted to the Upcoming Events section
+  const calendarItems = useMemo(
+    () => newsItems.filter(item =>
+      EVENT_CALENDAR_SLUGS.has(item.slug) && !eventsHiddenFromCalendar.includes(item.slug)
+    ),
+    [newsItems]
+  );
 
   // 2. Newly Adds (This Week) - For Bottom Section
   const newlyAdds = useMemo(() => {
@@ -165,7 +262,7 @@ function NewsAndEvents() {
     }).slice(0, 3).map(item => {
       return {
         id: item.id,
-        title: item.heading,
+        title: parseHtmlToText(item.heading),
         date: item.date,
         category: item.category_name,
         description: item.short_para ? parseHtmlToText(item.short_para) : getTruncatedContent(item.content),
@@ -234,17 +331,106 @@ function NewsAndEvents() {
   }));
 
 
+
+  const upcomingevents = [
+    {
+      id: 'icdiacs-26',
+      title: 'ICDIACS 2026',
+      description: 'The conference provides a platform for researchers, academicians, industry experts, and innovators to discuss advancements in AI, Cybersecurity, Digital Intelligence, IoT, Data Science, and Sustainable Digital Technologies.',
+      date: '27th-28th October, 2026',
+      organisedBy: 'Department of Computer Science & Faculty of Information Technology',
+      imageSrc: '/news-and-events/conferences/icdiacs-2026.webp',
+      imageAlt: '3rd International Conference on Digital Intelligence: AI, Cybersecurity and Computing for a Sustainable Future (ICDIACS 2026)',
+      buttonText: 'Read More',
+      link: "/icdiacs-26",
+    },
+    {
+      id: 'global-conference-law',
+      title: 'Two-Day Global Conference on Emerging Trends in Artificial Intelligence',
+      description: 'The conference provides a global platform for legal professionals, academicians, researchers, policymakers, and industry experts to discuss comparative legal and regulatory approaches to AI governance.',
+      date: '20th-21st November, 2026',
+      organisedBy: 'Faculty of Law',
+      imageSrc: '/news-and-events/conferences/legal-governance.webp',
+      imageAlt: 'Global Conference on Emerging Trends in Artificial Intelligence: Comparative Approaches of Legal Governance',
+      buttonText: 'Read More',
+      link: "https://kalingauniversity.ac.in/law-organize-two-days-conference",
+    },
+    {
+      id: 'ai-for-humanity-27',
+      title: '3rd International Conference on AI For Humanity',
+      description: 'The conference aims to explore the role of Artificial Intelligence and Indian Knowledge Systems in addressing global sustainability challenges.',
+      date: '22nd-23rd January, 2027',
+      organisedBy: 'Faculty of Education',
+      imageSrc: '/news-and-events/conferences/ai-for-humanity-2027.webp',
+      imageAlt: '3rd International Conference on AI for Humanity: Leveraging Indian Knowledge Systems to Accelerate Sustainable Development Goals',
+      buttonText: 'Read More',
+      link: "/ai-for-humanity-27",
+    },
+    {
+      id: 'scisustain-27',
+      title: 'SciSustain 2027',
+      description: 'The conference promotes interdisciplinary collaboration by integrating Artificial Intelligence with Materials Science, Mathematical Sciences, Life Sciences, Forensic Science, Environmental Sciences, and more.',
+      date: '19th-20th January, 2027',
+      organisedBy: 'Faculty of Science',
+      imageSrc: '/news-and-events/conferences/scisustain-2027.webp',
+      imageAlt: 'SciSustain 2027 - International Conference on AI-Driven Scientific Innovations for Sustainable Development Goals',
+      buttonText: 'Read More',
+      link: "/scisustain-2027",
+    },
+    {
+      id: 'icbtaisg-27',
+      title: 'ICBTAISG 2027',
+      description: 'The conference aims to exchange ideas, present innovative research, and explore strategies to build resilient, sustainable, and inclusive businesses in an AI-driven economy.',
+      date: '23rd-24th February, 2027',
+      organisedBy: 'Faculty of Commerce and Management',
+      imageSrc: '/news-and-events/conferences/icbtaisg-2027.webp',
+      imageAlt: 'International Conference on Business Transformation in the Age of AI, Sustainability and Inclusive Growth (ICBTAISG - 2027)',
+      buttonText: 'Read More',
+      link: "/ICBTAISG-2027",
+    },
+    {
+      id: 'indian-knowledge-systems',
+      title: 'Indian Knowledge Systems',
+      description: 'The conference aims to promote the integration of Indian Knowledge Systems (IKS) into contemporary education, research, and innovation for holistic and sustainable development.',
+      date: '26th-27th February, 2027',
+      organisedBy: 'Faculty of Arts and Humanities',
+      imageSrc: '/news-and-events/conferences/indian-knowledge-systems.webp',
+      imageAlt: 'Integration of Indian Knowledge Systems for Sustainable Development and Technological Transformation',
+      buttonText: 'Read More',
+      link: "/Indian-knowledge-systems",
+    },
+    {
+      id: 'iceasre-2027',
+      title: 'ICEASRE 2027',
+      description: 'The conference will provide a platform to explore how advancements in engineering and Agritech can address pressing challenges in rural communities.',
+      date: '12th-13th March, 2027',
+      organisedBy: 'Faculty of Technology',
+      imageSrc: '/news-and-events/conferences/iceasre-2027.webp',
+      imageAlt: 'International Conference on Engineering, Agritech & Sustainable Rural Ecosystems (ICEASRE - 2027)',
+      buttonText: 'Read More',
+      link: "/iceasre-2027",
+    },
+    {
+      id: 'viksit-bharat-2047',
+      title: 'Viksit Bharat 2047',
+      description: 'The conference aims to discuss the transformative role of Artificial Intelligence and translational research in advancing healthcare in India.',
+      date: '30th-31st March, 2027',
+      organisedBy: 'Faculty of Pharmacy',
+      imageSrc: '/news-and-events/conferences/viksit-bharat-2047.webp',
+      imageAlt: 'International Conference on AI and Translational Innovations in Pharmaceutical Sciences and Healthcare for Viksit Bharat @2047',
+      buttonText: 'Read More',
+      link: "/viksit-bharat-2047",
+    }
+
+  ];
+
+
   return (
     <div>
 
 
-      {/* 1. Upcoming Events (Future items) */}
-      {futureEvents.length > 0 && (
-        <UpcomingEvents events={futureEvents} />
-      )}
-
-      {/* 2. Main Filters & List */}
-      <EventCalendar items={newsItems} departments={departments} categories={categories} />
+      {/* 1. Main Filters & List */}
+      <EventCalendar items={calendarItems} departments={departments} categories={CALENDAR_CATEGORIES} />
 
       {/* 3. Newly Adds (This Week) */}
       {newlyAdds.length > 0 && (
@@ -258,6 +444,27 @@ function NewsAndEvents() {
 
       {/* Static Sections */}
       <ThreeCardSider />
+      <StudentActivities
+        id="upcoming-conferences"
+        title="Upcoming Conferences"
+        subtitle=""
+        activities={upcomingevents}
+        useModal={true}
+        autoplay={false}
+        stackedLayout
+        aboutLabel="About the Conference"
+      />
+      {upcomingEventItems.length > 0 && (
+        <StudentActivities
+          id="upcoming-events"
+          title="Upcoming Events"
+          subtitle=""
+          activities={upcomingEventItems}
+          autoplay={false}
+          stackedLayout
+          aboutLabel="About the Event"
+        />
+      )}
       <MediaCardSlider
         title="Industrial Visits"
         imageItems={placementGalleryImages}
@@ -265,12 +472,14 @@ function NewsAndEvents() {
         id="industrial-visits"
       />
       <StudentActivities
-        id="events-activities"
+        id="excursion"
         title="Excursions"
         subtitle=""
         activities={mappedEventActivities}
         useModal={true}
       />
+      
+      <MomentsGallery />
       <Gallery images={customImages} />
       <AdmissionCareer />
 

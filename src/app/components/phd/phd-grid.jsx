@@ -7,34 +7,34 @@ export default function PhdGrid() {
   const phdStats = [
     {
       title: "Patents Published",
-      value: "510+",
+      value: "565+",
       description: "",
     },
     {
       title: "Centres Of Excellence",
-      value: "7",
+      value: "8",
       description: "",
     },
     {
       title: "Research Publications",
-      value: "3360+",
+      value: "5000+",
       description: "",
     },
-    {
-      title: "Consultancy Projects",
-      value: "130+",
-      description: "",
-    },
+    // {
+    //   title: "Consultancy Projects",
+    //   value: "130+",
+    //   description: "",
+    // },
     {
       title: "Laboratories",
-      value: "90+",
+      value: "100+",
       description: "",
     },
-    {
-      title: "Sponsored Research Projects",
-      value: "160+",
-      description: "",
-    },
+    // {
+    //   title: "Sponsored Research Projects",
+    //   value: "160+",
+    //   description: "",
+    // },
   ];
 
   return <PublicationGrid stats={phdStats} />;

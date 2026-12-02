@@ -68,7 +68,7 @@ export default function FeatureCards({
     {
       id: 8,
       title: 'Extensive Research Facilities',
-      body: 'With 90+ advanced labs, including IT and CIF, Kalinga University leads in innovation and research excellence.',
+      body: 'With 100+ advanced labs, including IT and CIF, Kalinga University leads in innovation and research excellence.',
       variant: 'amber',
       image: 'https://cdn.kalingauniversity.ac.in/icons/Extensive+Research+Facilities.svg'
     },
@@ -158,7 +158,7 @@ export default function FeatureCards({
     },
   ],
   fullText = "Spread across 50+ Acres of Land, the University offers fully equipped infrastructure with the most advanced curriculum that prepares students to compete in global opportunities. Every space on our campus generates curiosity and encourages motivation among young minds. We just don't focus on classroom-based learning, but our primary focus is to provide a holistic learning experience to our students so that they can become all-rounders in their personal and professional lives. With a supportive and inclusive learning environment, our students have achieved remarkable success and transformed their DREAMS into REALITY.",
-  imageUrl = "https://cdn.kalingauniversity.ac.in/common/student.jpg",
+  imageUrl = "https://cdn.kalingauniversity.ac.in/Home/why-kalinga+(1).webp",
   imageAlt = "Kalinga students celebrating",
   titleClassName = "",
   subtitleClassName = ""
@@ -197,6 +197,7 @@ export default function FeatureCards({
                   src={imageUrl}
                   alt={imageAlt}
                   fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover"
                   priority
                 />

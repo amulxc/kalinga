@@ -19,8 +19,8 @@ const achievements = [
   {
     id: 2,
     title: 'International Students',
-    number: '600+',
-    description: 'From 29+ countries',
+    number: '650+',
+    description: 'From 33+ countries',
   },
   {
     id: 3,
@@ -43,27 +43,27 @@ const achievements = [
   {
     id: 6,
     title: 'Research Publications',
-    number: '3360+',
+    number: '5000+',
     description: 'Peer-reviewed contributions',
   },
   {
     id: 7,
     title: 'Patents',
-    number: '510+',
+    number: '565+',
     description: 'Innovations protected',
   },
-  {
-    id: 8,
-    title: 'Sponsored Research Projects',
-    number: '160+',
-    description: 'Industry and government funded',
-  },
-  {
-    id: 9,
-    title: 'Consultancy Projects',
-    number: '130+',
-    description: 'Applied solutions for partners',
-  },
+  // {
+  //   id: 8,
+  //   title: 'Sponsored Research Projects',
+  //   number: '160+',
+  //   description: 'Industry and government funded',
+  // },
+  // {
+  //   id: 9,
+  //   title: 'Consultancy Projects',
+  //   number: '130+',
+  //   description: 'Applied solutions for partners',
+  // },
   {
     id: 10,
     title: 'MoUs Signed',
@@ -73,13 +73,13 @@ const achievements = [
   {
     id: 11,
     title: 'Centres of Excellence',
-    number: '7',
+    number: '8',
     description: 'Specialized research and innovation hubs',
   },
   {
     id: 12,
     title: 'Laboratories',
-    number: '90+',
+    number: '100+',
     description: 'State-of-the-art lab facilities',
   },
 ]
@@ -154,13 +154,13 @@ export default function Achievements() {
                 title="Our Growth Story in Numbers"
                 titleClassName="text-[var(--foreground)] mb-6 lg:mb-8"
               />
-              <div>
+              {/* <div>
                 <Link href="/about-us" className="inline-flex">
                   <GlobalArrowButton as="span" className="w-full sm:w-[160px] h-[44px] justify-between">
                     Learn More
                   </GlobalArrowButton>
                 </Link>
-              </div>
+              </div> */}
             </div>
 
             {/* Right Side - Swiper Slider */}

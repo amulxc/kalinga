@@ -7,77 +7,89 @@ import { Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import GlobalArrowButton from "../general/global-arrow_button";
-import { parseHtmlToText } from "../../lib/api";
+import { parseHtmlToText, fetchLatestNewsEvents } from "../../lib/api";
+import { MONTHS, DEPARTMENT_OPTIONS, matchesDepartment, parseEventDate, eventYear, sortNewestFirst, yearTabsFor } from "../../lib/eventFilters";
 
-export default function EventCalendar({ items = [], departments = [], showNews = true, categories = [], hideNewsCategory = false }) {
+
+export default function EventCalendar({ items = [], showNews = true, categories = [], hideNewsCategory = false }) {
   const [currentPage, setCurrentPage] = useState(1);
-  const [selectedDate, setSelectedDate] = useState(null); // Stores the full date string
+  const [selectedYear, setSelectedYear] = useState(null); // null = latest year with events
+  const [selectedDate, setSelectedDate] = useState(null); // event date timestamp, null = whole year
   const [selectedCategory, setSelectedCategory] = useState("");
   const [selectedDepartment, setSelectedDepartment] = useState("");
+  const [latestNewsEvents, setLatestNewsEvents] = useState([]);
+
+  useEffect(() => {
+    const getLatestEvents = async () => {
+      try {
+        const data = await fetchLatestNewsEvents();
+        setLatestNewsEvents(Array.isArray(data) ? data : []);
+      } catch (error) {
+        console.error("Error fetching latest news events:", error);
+      }
+    };
+    if (showNews) {
+      getLatestEvents();
+    }
+  }, [showNews]);
 
   const eventsPerPage = 3;
 
   // Filter categories based on hideNewsCategory prop
-  const filteredCategories = hideNewsCategory
+  const filteredCategories = useMemo(() => (hideNewsCategory
     ? [{ id: '', name: 'All Categories' }, ...categories.filter(cat => cat.name !== 'News' && cat.id !== '1')]
-    : [{ id: '', name: 'All Categories' }, ...categories];
+    : [{ id: '', name: 'All Categories' }, ...categories]), [categories, hideNewsCategory]);
 
-  // 1. Extract Unique Dates for the Strip
+  // 1. Year tabs (2026, 2025, Both) and the date strip for the active year:
+  // one entry per event date, latest first.
+  const yearTabs = useMemo(() => yearTabsFor(items), [items]);
+  const activeYear = selectedYear ?? yearTabs[0];
+  const showBoth = activeYear === "both";
+
   const dates = useMemo(() => {
-    const uniqueDates = [];
-    const seenDates = new Set();
-
-    // Sort items by date descending first?
-    const sortedItems = [...items].sort((a, b) => new Date(b.date) - new Date(a.date));
-
-    sortedItems.forEach((item) => {
-      if (!item.date) return;
-      // Assuming item.date is parseable (e.g. "YYYY-MM-DD" or "12 July 2023")
-      // We need to group by date string.
-      if (!seenDates.has(item.date)) {
-        seenDates.add(item.date);
-        const d = new Date(item.date);
-        if (!isNaN(d)) {
-          uniqueDates.push({
-            fullDate: item.date,
-            day: d.getDate(),
-            month: d.toLocaleString('default', { month: 'long' }), // Full month for sorting/logic
-            shortMonth: d.toLocaleString('default', { month: 'short' }) // For display? Original used full? Original used "November"
-          });
-        }
-      }
+    const times = new Set();
+    items.forEach((item) => {
+      const d = parseEventDate(item.date);
+      if (d && (showBoth || d.getFullYear() === activeYear)) times.add(d.getTime());
     });
-
-    // Prepend 'All' option
-    return [{ fullDate: 'ALL', day: 'All', shortMonth: '' }, ...uniqueDates];
-  }, [items]);
+    return [...times].sort((a, b) => b - a).map((time) => {
+      const d = new Date(time);
+      return {
+        time,
+        day: d.getDate(),
+        month: showBoth ? `${MONTHS[d.getMonth()]} '${String(d.getFullYear()).slice(2)}` : MONTHS[d.getMonth()],
+      };
+    });
+  }, [items, activeYear, showBoth]);
 
   // 2. Filter Items (The "Left Column" Content)
   const filteredEvents = useMemo(() => {
     let filtered = items;
 
+    // Filter by Year / Month
+    if (activeYear !== "both") {
+      filtered = filtered.filter(item => eventYear(item) === activeYear);
+    }
+    if (selectedDate !== null) {
+      filtered = filtered.filter(item => parseEventDate(item.date)?.getTime() === selectedDate);
+    }
+
     // Filter by Department
     if (selectedDepartment) {
-      filtered = filtered.filter(item => String(item.department) === String(selectedDepartment));
+      filtered = filtered.filter(item => matchesDepartment(item, selectedDepartment));
     }
 
-    // Filter by Category
+    // Filter by Category: a category with its own `match` rule (e.g. event status)
+    // uses it, otherwise the item's CMS category id must match.
     if (selectedCategory && selectedCategory !== "") {
-      // Map dropdown name/id to item category. 
-      // Dropdown above uses IDs '1', '2'. Item has `category` ID or `category_name`.
-      // Let's assume we match against what's in the item.
-      // If selectedCategory is a number-string ('1'), match item.category.
-      filtered = filtered.filter(item => String(item.category) === String(selectedCategory));
+      const cat = filteredCategories.find(c => String(c.id) === String(selectedCategory));
+      filtered = cat?.match
+        ? filtered.filter(cat.match)
+        : filtered.filter(item => String(item.category) === String(selectedCategory));
     }
 
-    // Filter by Date
-    if (selectedDate) {
-      filtered = filtered.filter(item => item.date === selectedDate);
-    }
-
-    // Original design was "Latest Events", implies sorting by date?
-    return filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
-  }, [items, selectedDepartment, selectedCategory, selectedDate]);
+    return sortNewestFirst(filtered);
+  }, [items, selectedDepartment, selectedCategory, activeYear, selectedDate, filteredCategories]);
 
 
   // 3. Side Bar "Latest News" (Fixed logic: Top 5 items with category 'News' or just top 5 recent?)
@@ -97,24 +109,20 @@ export default function EventCalendar({ items = [], departments = [], showNews =
   const startIndex = (currentPage - 1) * eventsPerPage;
   const currentEvents = filteredEvents.slice(startIndex, startIndex + eventsPerPage);
 
-  // Reset page when filters change
-  useEffect(() => {
+  const handleYearSelect = (year) => {
+    setSelectedYear(year);
+    setSelectedDate(null);
     setCurrentPage(1);
-  }, [selectedDate, selectedCategory, selectedDepartment]);
+  };
 
-
-  // Handler for Date Click
-  const handleDateSelect = (fullDate) => {
-    // Toggle
-    if (fullDate === 'ALL' || selectedDate === fullDate) {
-      setSelectedDate(null);
-    } else {
-      setSelectedDate(fullDate);
-    }
+  // Clicking the active date again goes back to the whole year
+  const handleDateSelect = (time) => {
+    setSelectedDate(selectedDate === time ? null : time);
+    setCurrentPage(1);
   };
 
   return (
-    <section className="py-16 pb-0 mx-auto container">
+    <section id="events-activities" className="py-16 pb-0 mx-auto container scroll-mt-28">
       {/* Header Section */}
       <div className="bg-[var(--dark-blue)] py-4 sm:py-5 md:py-6 rounded-xl px-3">
         <div className="container mx-auto px-2">
@@ -122,8 +130,30 @@ export default function EventCalendar({ items = [], departments = [], showNews =
             {/* Event Calendar Title */}
             <h2 className="text-white text-2xl sm:text-3xl md:text-[32px] lg:!text-[35px] w-full md:w-auto text-center md:text-left font-stix">Event Calendar</h2>
 
-            {/* Date Navigation */}
-            <div className="flex items-center gap-2 sm:gap-3 md:gap-4 flex-1 justify-center w-full md:w-auto max-w-full overflow-hidden">
+            {/* Year Tabs + Date Navigation */}
+            <div className="flex flex-col sm:flex-row items-center gap-3 flex-1 justify-center w-full md:w-auto max-w-full">
+              <div className="flex bg-white/10 rounded-lg p-1 flex-shrink-0" role="tablist" aria-label="Event year">
+                {yearTabs.map((year) => {
+                  const isActive = year === activeYear;
+                  return (
+                    <button
+                      key={year}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => handleYearSelect(year)}
+                      className={`px-4 sm:px-5 py-1.5 sm:py-2 rounded-md text-sm sm:text-base font-semibold transition-colors ${isActive
+                        ? "bg-[var(--dark-orange-red-light)] text-black"
+                        : "text-white hover:bg-white/10"
+                        }`}
+                    >
+                      {year === "both" ? "Both" : year}
+                    </button>
+                  );
+                })}
+              </div>
+
+            <div className="flex items-center gap-2 sm:gap-3 md:gap-4 flex-1 justify-center w-full sm:w-auto max-w-full overflow-hidden">
               <button className="date-nav-prev text-white hover:opacity-80 transition-opacity flex-shrink-0 p-1.5 md:p-2">
                 <svg width="18" height="18" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" className="sm:w-5 sm:h-5 md:w-6 md:h-6">
                   <path d="M10 12L6 8L10 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -132,6 +162,7 @@ export default function EventCalendar({ items = [], departments = [], showNews =
 
               <div className="flex-1 max-w-[200px] sm:max-w-[300px] md:max-w-[400px]">
                 <Swiper
+                  key={activeYear ?? "none"}
                   modules={[Navigation]}
                   spaceBetween={6}
                   slidesPerView={3}
@@ -147,26 +178,26 @@ export default function EventCalendar({ items = [], departments = [], showNews =
                   }}
                   className="date-swiper"
                 >
-                  {dates.map((dateObj, index) => {
-                    const isActive = (selectedDate === null && dateObj.fullDate === 'ALL') || (selectedDate === dateObj.fullDate);
+                  {dates.map((d) => {
+                    const isActive = selectedDate === d.time;
                     return (
-                      <SwiperSlide key={index}>
-                        <div
-                          className={`flex flex-col items-center cursor-pointer transition-all px-1.5 sm:px-2 md:px-2.5 py-1.5 sm:py-2 md:py-2.5 rounded-lg ${isActive
+                      <SwiperSlide key={d.time}>
+                        <button
+                          type="button"
+                          aria-pressed={isActive}
+                          className={`w-full flex flex-col items-center cursor-pointer transition-all px-1.5 sm:px-2 md:px-2.5 py-1.5 sm:py-2 md:py-2.5 rounded-lg ${isActive
                             ? "bg-[var(--dark-orange-red-light)]"
                             : "text-white hover:bg-[var(--dark-orange-red-light)] hover:bg-opacity-10"
                             }`}
-                          onClick={() => handleDateSelect(dateObj.fullDate)}
+                          onClick={() => handleDateSelect(d.time)}
                         >
-                          <span className={`text-sm sm:text-base md:text-lg font-semibold ${isActive ? "text-black" : "text-white"}`}>
-                            {dateObj.day}
+                          <span className={`text-base sm:text-lg md:text-xl font-semibold ${isActive ? "text-black" : "text-white"}`}>
+                            {d.day}
                           </span>
-                          {dateObj.shortMonth && (
-                            <span className={`text-[10px] sm:text-xs md:text-xs uppercase ${isActive ? "text-black" : "text-white opacity-80"}`}>
-                              {dateObj.shortMonth}
-                            </span>
-                          )}
-                        </div>
+                          <span className={`text-[10px] sm:text-xs whitespace-nowrap ${isActive ? "text-black" : "text-white opacity-80"}`}>
+                            {d.month}
+                          </span>
+                        </button>
                       </SwiperSlide>
                     )
                   })}
@@ -179,6 +210,7 @@ export default function EventCalendar({ items = [], departments = [], showNews =
                 </svg>
               </button>
             </div>
+            </div>
 
             {/* Filters Group (Department + Category) */}
             <div className="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
@@ -186,12 +218,12 @@ export default function EventCalendar({ items = [], departments = [], showNews =
               <div className="relative w-full sm:w-auto">
                 <select
                   value={selectedDepartment}
-                  onChange={(e) => setSelectedDepartment(e.target.value)}
-                  className="bg-[var(--light-gray)] px-3 py-2 rounded-lg text-xs sm:text-sm appearance-none pr-8 focus:outline-none cursor-pointer w-full sm:w-[150px]"
+                  onChange={(e) => { setSelectedDepartment(e.target.value); setCurrentPage(1); }}
+                  className="bg-[var(--light-gray)] px-3 py-2 rounded-lg text-xs sm:text-sm appearance-none pr-8 focus:outline-none cursor-pointer w-full sm:w-[200px]"
                 >
                   <option value="">All Departments</option>
-                  {departments.map(dep => (
-                    <option key={dep.id} value={dep.id}>{dep.name}</option>
+                  {DEPARTMENT_OPTIONS.map(dep => (
+                    <option key={dep.value} value={dep.value}>{dep.label}</option>
                   ))}
                 </select>
                 <div className="absolute right-2 top-1/2 transform -translate-y-1/2 pointer-events-none">
@@ -205,8 +237,8 @@ export default function EventCalendar({ items = [], departments = [], showNews =
               <div className="relative w-full sm:w-auto">
                 <select
                   value={selectedCategory}
-                  onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="bg-[var(--light-gray)] px-3 py-2 rounded-lg text-xs sm:text-sm appearance-none pr-8 focus:outline-none cursor-pointer w-full sm:w-[150px]"
+                  onChange={(e) => { setSelectedCategory(e.target.value); setCurrentPage(1); }}
+                  className="bg-[var(--light-gray)] px-3 py-2 rounded-lg text-xs sm:text-sm appearance-none pr-8 focus:outline-none cursor-pointer w-full sm:w-[250px]"
                 >
                   {filteredCategories.map(cat => (
                     <option key={cat.id} value={cat.id}>{cat.name}</option>
@@ -249,13 +281,22 @@ export default function EventCalendar({ items = [], departments = [], showNews =
                     return (
                       <div key={item.id} className="bg-[var(--light-gray)] rounded-lg shadow-sm overflow-hidden flex items-center flex-wrap md:flex-nowrap">
                         <div className="relative p-3 md:p-5 w-full md:w-auto flex-shrink-0">
-                          <div className="relative w-full md:w-[280px] h-[200px] md:h-[200px] !bg-[var(--light-sand)]">
+                          <div className="relative w-full md:w-[280px] h-[200px] md:h-[200px] rounded-lg overflow-hidden bg-[var(--dark-blue)]">
+                            {/* Blurred copy fills the box so photos of any shape show in full without empty bars */}
                             <Image
                               src={item.images?.[0]?.image || "https://cdn.kalingauniversity.ac.in/common/student.jpg"}
-                              alt={item.heading}
+                              alt=""
+                              aria-hidden="true"
                               fill
                               sizes="(max-width: 768px) 100vw, 280px"
-                              className="object-contain rounded-lg !bg-[var(--lite-sand)]"
+                              className="object-cover scale-110 blur-xl opacity-70"
+                            />
+                            <Image
+                              src={item.images?.[0]?.image || "https://cdn.kalingauniversity.ac.in/common/student.jpg"}
+                              alt={parseHtmlToText(item.heading)}
+                              fill
+                              sizes="(max-width: 768px) 100vw, 280px"
+                              className="object-contain"
                             />
                             {item.date && (
                               <div className="absolute bottom-4 right-4 bg-[var(--dark-orange-red-light)] bg-opacity-90 px-3 py-1.5 rounded text-black text-xs font-bold">
@@ -266,7 +307,7 @@ export default function EventCalendar({ items = [], departments = [], showNews =
                         </div>
                         <div className="p-4 md:p-6 w-full">
                           <h3 className="text-xl md:text-2xl  mb-3 font-stix leading-tight">
-                            {item.heading}
+                            {parseHtmlToText(item.heading)}
                           </h3>
                           <p className="text-[var(--text-gray)] mb-4 text-sm leading-relaxed">
                             {shortDesc}
@@ -349,27 +390,23 @@ export default function EventCalendar({ items = [], departments = [], showNews =
                   </div>
 
                   <div className="space-y-4 mb-6 flex-grow overflow-y-auto pr-2 custom-scrollbar">
-                    {latestNews.map((news, index) => (
-                      <Link href={`/news-and-events/${news.slug}`} key={news.id} className="block group">
-                        <div className={`flex gap-3 items-start pb-4 ${index !== latestNews.length - 1 ? 'border-b border-white/20' : ''}`}>
-                          <div className="flex-shrink-0 pt-1">
-                            <Image
-                              src={news.images?.[0]?.image || "https://cdn.kalingauniversity.ac.in/common/student.jpg"}
-                              alt={news.heading}
-                              width={80}
-                              height={80}
-                              className="w-20 h-20 object-cover rounded-lg group-hover:opacity-90 transition-opacity"
-                            />
-                          </div>
+                    {latestNewsEvents.map((news, index) => (
+                      <a href={news.link} key={news.id || index} target="_blank" rel="noopener noreferrer" className="block group">
+                        <div className={`flex flex-col gap-1 pb-4 ${index !== latestNewsEvents.length - 1 ? 'border-b border-white/20' : ''}`}>
                           <div className="flex-1 min-w-0">
-                            <p className="text-[var(--dark-orange-red-light)] text-xs mb-1 font-semibold">{news.date}</p>
-                            <p className="text-white text-sm leading-snug group-hover:text-gray-200 transition-colors line-clamp-3">
-                              {news.heading}
-                            </p>
+                            <p className="text-[var(--dark-orange-red-light)] text-xs mb-1 font-semibold">{news.event_date}</p>
+                            <h3 className="text-white text-xl leading-snug group-hover:text-gray-200 transition-colors line-clamp-3 font-medium">
+                              {parseHtmlToText(news.event_name)}
+                            </h3>
                           </div>
                         </div>
-                      </Link>
+                      </a>
                     ))}
+                    {latestNewsEvents.length === 0 && (
+                      <div className="text-white/60 text-sm text-center py-4 italic">
+                        No recent news or events
+                      </div>
+                    )}
                   </div>
 
                   {/* <div className="mt-auto flex-shrink-0 flex justify-center pt-2">

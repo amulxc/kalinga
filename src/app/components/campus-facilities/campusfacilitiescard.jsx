@@ -3,10 +3,15 @@
 import React, { useLayoutEffect, useRef } from "react";
 import Cards from "../ccrc/cards";
 
-function Campusfacilitiescard() {
+function Campusfacilitiescard({
+    title = "Campus Facilities",
+    titleClassName = "mb-1 text-black text-center",
+    cards: customCards,
+    showKnowMore = false
+}) {
     const wrapperRef = useRef(null);
 
-    const cards = [
+    const defaultCards = [
         {
             title: "Hostel",
             description:
@@ -157,27 +162,39 @@ function Campusfacilitiescard() {
         },
     ];
 
+    const cards = customCards || defaultCards;
+
     // ✅ useLayoutEffect runs earlier than useEffect (prevents flash)
     useLayoutEffect(() => {
         const root = wrapperRef.current;
         if (!root) return;
 
         // hide the buttons
-        const btns = root.querySelectorAll(".absolute.left-5.bottom-4");
-        btns.forEach((btn) => (btn.style.display = "none"));
+        if (!showKnowMore) {
+            const btns = root.querySelectorAll(".absolute.left-5.bottom-4");
+            btns.forEach((btn) => (btn.style.display = "none"));
+        }
 
         // unhide the wrapper after hiding buttons
         root.style.visibility = "visible";
-    }, []);
+    }, [showKnowMore]);
 
     return (
         <>
             <style jsx global>{`
         /* your existing image css stays same */
-        .campus-cards-wrapper img {
+        .campus-cards-wrapper img:not(.campus-img-centered) {
           width: 100% !important;
           object-fit: cover !important;
+          object-position: center !important;
           border-radius: 0.75rem;
+        }
+
+        .campus-cards-wrapper img.campus-img-centered {
+          max-width: 100% !important;
+          height: auto !important;
+          border-radius: 0.75rem;
+          object-fit: contain !important;
         }
 
         @media (min-width: 1024px) {
@@ -205,8 +222,8 @@ function Campusfacilitiescard() {
         }
       `}</style>
 
-            <h2 className="mb-1 text-black text-center">
-                Campus Facilities
+            <h2 className={titleClassName}>
+                {title}
             </h2>
 
             {/* ✅ hidden on first paint, shown immediately after layout effect */}

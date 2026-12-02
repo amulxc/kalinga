@@ -41,8 +41,9 @@ const AdmissionCareer = ({
       <div className="relative grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-0">
         {/* Left Panel - Admission */}
         <div className="w-full bg-[var(--dark-orange-red)] md:rounded-l-lg rounded-lg p-5 sm:p-7 md:p-13 text-white flex flex-col  justify-center items-start">
-          <h1>{leftTitle}</h1>
-          <h5 className="mt-4 sm:mt-6 md:mt-8 leading-tight sm:leading-normal font-stix leading-[32px] sm:leading-[40px] pr-4 sm:pr-8 md:pr-15">
+          {/* On lg+ the student photo covers the inner edge, so the text stops short of it */}
+          <h1 className="lg:pr-[250px]">{leftTitle}</h1>
+          <h5 className="mt-4 sm:mt-6 md:mt-8 leading-tight sm:leading-normal font-stix leading-[32px] sm:leading-[40px] pr-4 sm:pr-8 md:pr-15 lg:pr-[250px]">
             {leftDescription}
           </h5>
           <div className="mt-3 sm:mt-5 w-full sm:w-[211px] self-start">
@@ -80,8 +81,8 @@ const AdmissionCareer = ({
 
         {/* Right Panel - Career */}
         <div className="w-full bg-[var(--button-red)] md:rounded-r-lg rounded-lg p-5 sm:p-7 md:p-12 text-white md:text-right text-left flex flex-col md:items-end items-start md:justify-end justify-start">
-          <h1>{rightTitle}</h1>
-          <h5 className="mt-4 sm:mt-6 md:mt-8 leading-tight sm:leading-normal font-stix leading-[32px] sm:leading-[40px] pb-4 md:pl-20">
+          <h1 className="lg:pl-[250px]">{rightTitle}</h1>
+          <h5 className="mt-4 sm:mt-6 md:mt-8 leading-tight sm:leading-normal font-stix leading-[32px] sm:leading-[40px] pb-4 md:pl-20 lg:pl-[250px]">
             {rightDescription}
           </h5>
           <Link href="/contact-us">

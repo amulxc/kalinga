@@ -1,54 +1,72 @@
-import AcademicCalendarClient from "./AcademicCalendarClient";
+"use client";
 
-export const metadata = {
-  title: "Academic Calendar 2025-26 | Important Dates | Kalinga University",
-  description: "Stay updated with Kalinga University's academic calendar 2025-26. Find important dates for semesters, exams, holidays, and academic events for all departments.",
-  keywords: "Academic calendar Kalinga University, university dates 2025-26 Raipur, semester schedule Chhattisgarh, exam dates Kalinga",
-  alternates: {
-    canonical: "https://kalingauniversity.ac.in/academic-calendar",
+import GlobalArrowButton from "../components/general/global-arrow_button";
+
+// Academic Calendar page
+
+
+const annualReportButtons = [
+  {
+    id: 0,
+    text: "B. Pharmacy",
+    href: "/academic-calendar/b-pharmacy-2026-27.pdf",
   },
-};
+  {
+    id: 1,
+    text: "D. Pharmacy & Pharm D",
+    href: "/academic-calendar/d-pharmacy-and-pharm-d-2026-27.pdf",
+  },
+  {
+    id: 2,
+    text: "Except Annual Mode & B.Pharmacy / M.Pharmacy",
+    href: "/academic-calendar/except-annual-mode-and-b-pharmacy-m-pharmacy-2026-27.pdf",
+  },
 
-export default function AcademicCalendarPage() {
-  const annualReportButtons = [
-    {
-      id: 0,
-      text: "B. Pharmacy",
-      href: "https://cdn.kalingauniversity.ac.in/academic-calendar/Academic+Calendar+(Tentative)+2025-26+Only+for+B.+Pharmacy.pdf",
-    },
-    {
-      id: 1,
-      text: "D. Pharmacy & Pharm D (Revised)",
-      href: "https://cdn.kalingauniversity.ac.in/academic-calendar/Academic+Calendar+D.+Pharmacy+%26+Pharm+D+(Revised).pdf",
-    },
-    {
-      id: 2,
-      text: "Except Annual Mode & B. Pharmacy",
-      href: "https://cdn.kalingauniversity.ac.in/academic-calendar/Academic+Calendar+(Tentative)+2025-26+(Except+Annual+Mode+%26+B.+Pharmacy.pdf",
-    },
-  ];
+];
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Academic Calendar 2025-26 - Kalinga University",
-    "description": "The academic calendar for the year 2025-26 covers all the academic events scheduled throughout the year at Kalinga University.",
-    "breadcrumb": {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kalingauniversity.ac.in/" },
-        { "@type": "ListItem", "position": 2, "name": "Academic Calendar", "item": "https://kalingauniversity.ac.in/academic-calendar" }
-      ]
-    }
-  };
-
+export default function Page() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <AcademicCalendarClient annualReportButtons={annualReportButtons} />
+
+
+      {/* ✅ PAGE-SPECIFIC GRID */}
+      <section className="pt-16 pb-16 bg-white">
+        <div className="container mx-auto px-6">
+
+          {/* ✅ PAGE HEADING */}
+          <div className="mb-10 text-center">
+            <h2 className="mb-4" >
+              Academic Calendar 2026-27
+
+            </h2>
+            <p className="text-[16px] text-[#555]">
+              The academic calendar for the year 2026-27 covers all the academic events scheduled throughout the year at Kalinga University.
+            </p>
+          </div>
+
+          {/* ✅ BUTTON GRID */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {annualReportButtons.map((item) => (
+              <a
+                key={item.id}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block"
+              >
+                <GlobalArrowButton
+                  className="!w-full h-[60px] justify-between"
+                  arrowClassName="p-[3px] !px-2 mr-2 !py-1"
+                  arrowSize={29}
+                >
+                  {item.text}
+                </GlobalArrowButton>
+              </a>
+            ))}
+          </div>
+
+        </div>
+      </section>
     </>
   );
 }

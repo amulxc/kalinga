@@ -25,7 +25,7 @@ export const pageDataMap: Record<string, PageData> = {
     "/about-raipur": {
         slug: "/about-raipur",
         title: "About Raipur",
-        banner: "https://cdn.kalingauniversity.ac.in/about-raipur/raipur_breadcrujmb.webp",
+        banner: "https://cdn.kalingauniversity.ac.in/about-raipur/gallery/raipur-images-4.jpg",
     },
     "/about-us": {
         slug: "/about-us",
@@ -114,7 +114,7 @@ export const pageDataMap: Record<string, PageData> = {
     },
     "/career-and-corporate-resource-centre": {
         slug: "/career-and-corporate-resource-centre",
-        title: "Career and Corporate Resource Centre",
+        title: "CCRC",
         banner: "https://cdn.kalingauniversity.ac.in/ccrc/IMG-20250409-WA0032-Picsart-AiImageEnhancer.jpg",
         imagePosition: "object-center",
     },
@@ -163,6 +163,11 @@ export const pageDataMap: Record<string, PageData> = {
         title: "MSME Training",
         banner: "https://cdn.kalingauniversity.ac.in/msme/msme-banner.webp",
     },
+    "/centresofexcellence/ultratech": {
+        slug: "/centresofexcellence/ultratech",
+        title: "Training and Research",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
+    },
     "/centresofexcellence/robotics": {
         slug: "/centresofexcellence/robotics",
         title: "Robotics, Coding & Drones Training",
@@ -192,6 +197,60 @@ export const pageDataMap: Record<string, PageData> = {
         slug: "/conferences-and-events",
         title: "Conferences & Events",
         banner: "https://cdn.kalingauniversity.ac.in/conferences/conferences-objective.webp",
+    },
+    "/icdiacs-26": {
+        slug: "/icdiacs-26",
+        title: "ICDIACS 2026",
+        breadcrumbLabel: "ICDIACS 2026",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
+    },
+    "/ai-for-humanity-27": {
+        slug: "/ai-for-humanity-27",
+        title: "3rd International Conference on AI For Humanity",
+        breadcrumbLabel: "3rd International Conference on AI For Humanity",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
+    },
+    "/scisustain-2027": {
+        slug: "/scisustain-2027",
+        title: "SciSustain 2027",
+        breadcrumbLabel: "SciSustain 2027",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
+    },
+    "/ICBTAISG-2027": {
+        slug: "/ICBTAISG-2027",
+        title: "ICBTAISG 2027",
+        breadcrumbLabel: "ICBTAISG 2027",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
+    },
+    "/icbtaisg-2027": {
+        slug: "/icbtaisg-2027",
+        title: "ICBTAISG 2027",
+        breadcrumbLabel: "ICBTAISG 2027",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
+    },
+    "/iceasre-2027": {
+        slug: "/iceasre-2027",
+        title: "ICEASRE 2027",
+        breadcrumbLabel: "ICEASRE 2027",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
+    },
+    "/Indian-knowledge-systems": {
+        slug: "/Indian-knowledge-systems",
+        title: "Indian Knowledge Systems",
+        breadcrumbLabel: "Indian Knowledge Systems",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
+    },
+    "/indian-knowledge-systems": {
+        slug: "/indian-knowledge-systems",
+        title: "Indian Knowledge Systems",
+        breadcrumbLabel: "Indian Knowledge Systems",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
+    },
+    "/viksit-bharat-2047": {
+        slug: "/viksit-bharat-2047",
+        title: "Viksit Bharat 2047",
+        breadcrumbLabel: "Viksit Bharat 2047",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
     },
     "/contact-us": {
         slug: "/contact-us",
@@ -265,7 +324,7 @@ export const pageDataMap: Record<string, PageData> = {
     "/health-clinic": {
         slug: "/health-clinic",
         title: "Health Clinic",
-        banner: "https://cdn.kalingauniversity.ac.in/health-clinic/health-clinic-1.webp",
+        banner: "https://cdn.kalingauniversity.ac.in/campus-facilities/medical-facilities.webp",
     },
     "/hostel": {
         slug: "/hostel",
@@ -285,7 +344,7 @@ export const pageDataMap: Record<string, PageData> = {
     "/institution-innovation-council": {
         slug: "/institution-innovation-council",
         title: "Institution Innovation Council",
-        banner: "https://cdn.kalingauniversity.ac.in/contact-us/contact-us-banner.webp",
+        banner: "/images/iic/iic-banner.jpg",
     },
     "/internal-quality-assurance-cell": {
         slug: "/internal-quality-assurance-cell",
@@ -315,7 +374,7 @@ export const pageDataMap: Record<string, PageData> = {
     },
     "/ku-fees": {
         slug: "/ku-fees",
-        title: "KU Fees",
+        title: "Fee Structure",
         banner: "https://cdn.kalingauniversity.ac.in/contact-us/contact-us-banner.webp",
     },
     "/laboratories": {
@@ -363,15 +422,27 @@ export const pageDataMap: Record<string, PageData> = {
         title: "News & Events",
         banner: "",
     },
+    "/news-and-events/ideathon-6-0": {
+        slug: "/news-and-events/ideathon-6-0",
+        title: "IDEATHON 6.0",
+        banner: "/news-and-events/ideathon-6-0/banner.webp",
+        imagePosition: "object-center",
+    },
+    "/ku-hackathon-2027": {
+        slug: "/ku-hackathon-2027",
+        title: "KU Hackathon 2027",
+        banner: "/news-and-events/ku-hackathon-2027/banner.webp",
+        imagePosition: "object-center",
+    },
     "/nss": {
         slug: "/nss",
         title: "NSS",
-        banner: "https://cdn.kalingauniversity.ac.in/nss/nss-benefits-new.webp",
+        banner: "https://cdn.kalingauniversity.ac.in/nss/gallery/nss-images-2.jpeg",
     },
     "/organogram": {
         slug: "/organogram",
         title: "Organogram",
-        banner: "https://cdn.kalingauniversity.ac.in/organogram/kalinga-org-banner.webp",
+        banner: "https://cdn.kalingauniversity.ac.in/contact-us/contact-us-banner.webp",
     },
     "/other-committees": {
         slug: "/other-committees",
@@ -473,7 +544,9 @@ export const pageDataMap: Record<string, PageData> = {
     "/sustainability": {
         slug: "/sustainability",
         title: "Sustainability",
-        banner: "https://cdn.kalingauniversity.ac.in/common/kalinga-front-banner02.webp",
+        banner: "/banners/sustainability-banner.webp",
+        // Centre the crop so the SDG Cell team stays in frame in the 400px band.
+        imagePosition: "object-center",
     },
     "/sports-and-wellness-centre": {
         slug: "/sports-and-wellness-centre",
@@ -519,7 +592,7 @@ export const pageDataMap: Record<string, PageData> = {
     "/unnat-bharat-abhiyan": {
         slug: "/unnat-bharat-abhiyan",
         title: "Unnat Bharat Abhiyan",
-        banner: "https://cdn.kalingauniversity.ac.in/kif/kif-banner.webp",
+        banner: "/images/uba/uba-banner-village-visit.jpg",
     },
     "/value-added-course": {
         slug: "/value-added-course",
@@ -536,6 +609,280 @@ export const pageDataMap: Record<string, PageData> = {
         title: "Vice-Chancellor",
         banner: "https://cdn.kalingauniversity.ac.in/common/kalinga-front-banner02.webp",
     },
+    "/courses/bachelor-of-science-zoology-botany-chemistry": {
+        slug: "/courses/bachelor-of-science-zoology-botany-chemistry",
+        title: "Bachelor of Science in Zoology, Botany, Chemistry",
+        banner: "https://cdn.kalingauniversity.ac.in/common/kalinga-front-banner02.webp",
+    },
+    "/courses/bachelor-of-science-physics-chemistry-mathematics": {
+        slug: "/courses/bachelor-of-science-physics-chemistry-mathematics",
+        title: "Bachelor of Science in Physics, Chemistry, Mathematics",
+        banner: "https://cdn.kalingauniversity.ac.in/common/kalinga-front-banner02.webp",
+    },
+    "/courses/diploma-in-engineering-in-mechanical": {
+        slug: "/courses/diploma-in-engineering-in-mechanical",
+        title: "Diploma in Mechanical Engineering",
+        banner: "https://cdn.kalingauniversity.ac.in/common/kalinga-front-banner02.webp",
+    },
+    "/courses/diploma-in-engineering-in-civil": {
+        slug: "/courses/diploma-in-engineering-in-civil",
+        title: "Diploma in Civil Engineering",
+        banner: "https://cdn.kalingauniversity.ac.in/common/kalinga-front-banner02.webp",
+    },
+    "/courses/bachelor-of-technology-in-civil": {
+        slug: "/courses/bachelor-of-technology-in-civil",
+        title: "Bachelor of Technology in Civil Engineering",
+        banner: "https://cdn.kalingauniversity.ac.in/common/kalinga-front-banner02.webp",
+    },
+    "/courses/bachelor-of-arts-bachelor-of-law": {
+        slug: "/courses/bachelor-of-arts-bachelor-of-law",
+        title: "Bachelor of Arts and Bachelor of Law",
+        banner: "https://cdn.kalingauniversity.ac.in/common/kalinga-front-banner02.webp",
+    },
+    "/courses/master-of-law": {
+        slug: "/courses/master-of-law",
+        title: "Master of Law [Dual Specialisation] ",
+        banner: "https://cdn.kalingauniversity.ac.in/common/kalinga-front-banner02.webp",
+    },
+    "/courses/bachelor-of-technology-in-computer-science": {
+        slug: "/courses/bachelor-of-technology-in-computer-science",
+        title: "Bachelor of Technology in Computer Science Engineering",
+        banner: "https://cdn.kalingauniversity.ac.in/common/kalinga-front-banner02.webp",
+    },
+    "/courses/bachelor-of-library-information-science": {
+        slug: "/courses/bachelor-of-library-information-science",
+        title: "Bachelor of Library and Information Science",
+        banner: "https://cdn.kalingauniversity.ac.in/common/kalinga-front-banner02.webp",
+    },
+    "/courses/master-of-library-information-science": {
+        slug: "/courses/master-of-library-information-science",
+        title: "Master of Library and Information Science",
+        banner: "https://cdn.kalingauniversity.ac.in/common/kalinga-front-banner02.webp",
+    },
+    "/courses/bachelor-of-technology-in-computer-science-artificial-intelligence-machine-learning": {
+        slug: "/courses/bachelor-of-technology-in-computer-science-artificial-intelligence-machine-learning",
+        title: "Bachelor of Technology in Computer Science in AI & ML",
+        banner: "https://cdn.kalingauniversity.ac.in/common/kalinga-front-banner02.webp",
+    },
+    "/courses/bachelor-of-arts-with-psc-coaching": {
+        slug: "/courses/bachelor-of-arts-with-psc-coaching",
+        title: "Bachelor of Arts with PSC Coaching",
+        banner: "https://cdn.kalingauniversity.ac.in/common/kalinga-front-banner02.webp",
+    },
+    "/courses/master-of-arts-with-psc-coaching": {
+        slug: "/courses/master-of-arts-with-psc-coaching",
+        title: "Master of Arts with PSC Coaching",
+        banner: "https://cdn.kalingauniversity.ac.in/common/kalinga-front-banner02.webp",
+    },
+    "/courses/bachelor-of-social-work-with-psc-coaching": {
+        slug: "/courses/bachelor-of-social-work-with-psc-coaching",
+        title: "Bachelor of Social Work with PSC Coaching",
+        banner: "https://cdn.kalingauniversity.ac.in/common/kalinga-front-banner02.webp",
+    },
+    "/courses/master-of-social-work-with-psc-coaching": {
+        slug: "/courses/master-of-social-work-with-psc-coaching",
+        title: "Master of Social Work with PSC Coaching",
+        banner: "https://cdn.kalingauniversity.ac.in/common/kalinga-front-banner02.webp",
+    },
+    "/courses/bachelor-of-arts-in-journalism-and-mass-communication-with-psc-coaching": {
+        slug: "/courses/bachelor-of-arts-in-journalism-and-mass-communication-with-psc-coaching",
+        title: "Bachelor of Arts in Journalism and Mass Communication with PSC Coaching",
+        banner: "https://cdn.kalingauniversity.ac.in/common/kalinga-front-banner02.webp",
+    },
+    "/courses/master-of-arts-in-journalism-and-mass-communication-with-psc-coaching": {
+        slug: "/courses/master-of-arts-in-journalism-and-mass-communication-with-psc-coaching",
+        title: "Master of Arts in Journalism and Mass Communication with PSC Coaching",
+        banner: "https://cdn.kalingauniversity.ac.in/common/kalinga-front-banner02.webp",
+    },
+    "/courses/bachelor-of-computer-science-in-ai-ml-and-cybersecurity": {
+        slug: "/courses/bachelor-of-computer-science-in-ai-ml-and-cybersecurity",
+        title: "Bachelor of Computer Science in AI & ML and Cybersecurity",
+        banner: "https://cdn.kalingauniversity.ac.in/common/kalinga-front-banner02.webp",
+    },
+    "/courses/master-of-animation-visual-effects": {
+        slug: "/courses/master-of-animation-visual-effects",
+        title: "Master of Animation & Visual Effects",
+        banner: "https://cdn.kalingauniversity.ac.in/common/kalinga-front-banner02.webp",
+    },
+    "/courses/master-of-computer-science-in-artificial-intelligence-machine-learning-and-cybersecurity": {
+        slug: "/courses/master-of-computer-science-in-artificial-intelligence-machine-learning-and-cybersecurity",
+        title: "Master of Computer Science in AI & ML and Cybersecurity",
+        banner: "https://cdn.kalingauniversity.ac.in/common/kalinga-front-banner02.webp",
+    },
+    "/International-Journal-of-Research-and-Studies": {
+        slug: "/International-Journal-of-Research-and-Studies",
+        title: "Univista: International Journal of Research and Studies",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
+    },
+    "/International-Journal-of-Enterprise-Commerce-and-Management-Research": {
+        slug: "/International-Journal-of-Enterprise-Commerce-and-Management-Research",
+        title: "International Journal of Enterprise, Commerce and Management Research (IJECMR)",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
+    },
+    "/courses/bca-in-game-development-with-ai": {
+        slug: "/courses/bca-in-game-development-with-ai",
+        title: "Bachelor of Computer Applications in Game Development with Artificial Intelligence",
+        banner: "https://cdn.kalingauniversity.ac.in/common/kalinga-front-banner02.webp",
+    },
+    "/nirf": {
+        slug: "/nirf",
+        title: "NIRF",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
+    },
+    "/sustainability/energy-conservation": {
+        slug: "/sustainability/energy-conservation",
+        title: "Energy Conservation",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
+    },
+    "/sustainability/water-conservation": {
+        slug: "/sustainability/water-conservation",
+        title: "Water Conservation",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
+    },
+    "/sustainability/waste-management": {
+        slug: "/sustainability/waste-management",
+        title: "Waste Management",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
+    },
+    "/sustainability/sdg-1": {
+        slug: "/sustainability/sdg-1",
+        title: "SDG 1: No Poverty Report - Year 2025",
+        breadcrumbLabel: "SDG 1 Report",
+        banner: "/banners/sustainability-banner.webp",
+    },
+    "/sustainability/sdg-2": {
+        slug: "/sustainability/sdg-2",
+        title: "SDG 2: Zero Hunger Report - Year 2025",
+        breadcrumbLabel: "SDG 2 Report",
+        banner: "/banners/sustainability-banner.webp",
+    },
+    "/sustainability/sdg-3": {
+        slug: "/sustainability/sdg-3",
+        title: "SDG 3: Good Health and Well-Being Report - Year 2025",
+        breadcrumbLabel: "SDG 3 Report",
+        banner: "/banners/sustainability-banner.webp",
+    },
+    "/sustainability/sdg-4": {
+        slug: "/sustainability/sdg-4",
+        title: "SDG 4: Quality Education Report - Year 2025",
+        breadcrumbLabel: "SDG 4 Report",
+        banner: "/banners/sustainability-banner.webp",
+    },
+    "/sustainability/sdg-5": {
+        slug: "/sustainability/sdg-5",
+        title: "SDG 5: Gender Equality Report - Year 2025",
+        breadcrumbLabel: "SDG 5 Report",
+        banner: "/banners/sustainability-banner.webp",
+    },
+    "/sustainability/sdg-6": {
+        slug: "/sustainability/sdg-6",
+        title: "SDG 6: Clean Water and Sanitation Report - Year 2025",
+        breadcrumbLabel: "SDG 6 Report",
+        banner: "/banners/sustainability-banner.webp",
+    },
+    "/sustainability/sdg-7": {
+        slug: "/sustainability/sdg-7",
+        title: "SDG 7: Affordable and Clean Energy Report - Year 2025",
+        breadcrumbLabel: "SDG 7 Report",
+        banner: "/banners/sustainability-banner.webp",
+    },
+    "/sustainability/sdg-8": {
+        slug: "/sustainability/sdg-8",
+        title: "SDG 8: Decent Work and Economic Growth Report - Year 2025",
+        breadcrumbLabel: "SDG 8 Report",
+        banner: "/banners/sustainability-banner.webp",
+    },
+    "/sustainability/sdg-9": {
+        slug: "/sustainability/sdg-9",
+        title: "SDG 9: Industry, Innovation and Infrastructure Report - Year 2025",
+        breadcrumbLabel: "SDG 9 Report",
+        banner: "/banners/sustainability-banner.webp",
+    },
+    "/sustainability/sdg-10": {
+        slug: "/sustainability/sdg-10",
+        title: "SDG 10: Reduced Inequalities Report - Year 2025",
+        breadcrumbLabel: "SDG 10 Report",
+        banner: "/banners/sustainability-banner.webp",
+    },
+    "/sustainability/sdg-11": {
+        slug: "/sustainability/sdg-11",
+        title: "SDG 11: Sustainable Cities and Communities Report - Year 2025",
+        breadcrumbLabel: "SDG 11 Report",
+        banner: "/banners/sustainability-banner.webp",
+    },
+    "/sustainability/sdg-12": {
+        slug: "/sustainability/sdg-12",
+        title: "SDG 12: Responsible Consumption and Production Report - Year 2025",
+        breadcrumbLabel: "SDG 12 Report",
+        banner: "/banners/sustainability-banner.webp",
+    },
+    "/sustainability/sdg-13": {
+        slug: "/sustainability/sdg-13",
+        title: "SDG 13: Climate Action Report - Year 2025",
+        breadcrumbLabel: "SDG 13 Report",
+        banner: "/banners/sustainability-banner.webp",
+    },
+    "/sustainability/sdg-14": {
+        slug: "/sustainability/sdg-14",
+        title: "SDG 14: Life Below Water Report - Year 2025",
+        breadcrumbLabel: "SDG 14 Report",
+        banner: "/banners/sustainability-banner.webp",
+    },
+    "/sustainability/sdg-15": {
+        slug: "/sustainability/sdg-15",
+        title: "SDG 15: Life on Land Report - Year 2025",
+        breadcrumbLabel: "SDG 15 Report",
+        banner: "/banners/sustainability-banner.webp",
+    },
+    "/sustainability/sdg-16": {
+        slug: "/sustainability/sdg-16",
+        title: "SDG 16: Peace, Justice and Strong Institutions Report - Year 2025",
+        breadcrumbLabel: "SDG 16 Report",
+        banner: "/banners/sustainability-banner.webp",
+    },
+    "/sustainability/sdg-17": {
+        slug: "/sustainability/sdg-17",
+        title: "SDG 17: Partnerships for the Goals Report - Year 2025",
+        breadcrumbLabel: "SDG 17 Report",
+        banner: "/banners/sustainability-banner.webp",
+    },
+    "/sustainability/good-health-and-well-being": {
+        slug: "/sustainability/good-health-and-well-being",
+        title: "Good Health and Well-Being",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
+    },
+    "/sustainability/sustainable-initiatives-for-a-green-campus": {
+        slug: "/sustainability/sustainable-initiatives-for-a-green-campus",
+        title: "Sustainable Initiatives for a Green Campus",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
+    },
+    "/sustainability/partnerships-for-the-goals": {
+        slug: "/sustainability/partnerships-for-the-goals",
+        title: "Partnerships for the Goals",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
+    },
+    "/sustainability/emotional-wellness-and-mental-health-policy": {
+        slug: "/sustainability/emotional-wellness-and-mental-health-policy",
+        title: "Policy on Emotional Wellness, Mental Health and Resilience",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
+    },
+    "/law-organize-two-days-conference": {
+        slug: "/law-organize-two-days-conference",
+        title: "Two-Day Global Conference on Emerging Trends in Artificial Intelligence",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
+    },
+    "/departments/faculty-of-arts-humanities": {
+        slug: "/departments/faculty-of-arts-humanities",
+        title: "Faculty of Arts & Humanities",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
+    },
+    "/scisustain-27": {
+        slug: "/scisustain-27",
+        title: "SciSustain 2027",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
+    }
+
+
 };
 
 
@@ -553,8 +900,21 @@ function normalizePath(path: string): string {
  * Formats a slug segment into a human-readable title with smart capitalization.
  */
 export function formatSlugToTitle(slug: string, applyLowercaseRestrictions: boolean = true): string {
-    const words = slug.split('-').filter(Boolean);
-    if (words.length === 0) return '';
+    const rawWords = slug.split('-').filter(Boolean);
+    if (rawWords.length === 0) return '';
+
+    // A version number splits across a slug ("ideathon-6-0"), so stitch the
+    // pieces back together as "6.0". Requiring a single trailing digit keeps
+    // academic years such as "2026-27" from being merged the same way.
+    const words: string[] = [];
+    for (const word of rawWords) {
+        const previous = words[words.length - 1];
+        if (previous !== undefined && /^\d+$/.test(previous) && /^\d$/.test(word)) {
+            words[words.length - 1] = `${previous}.${word}`;
+        } else {
+            words.push(word);
+        }
+    }
 
     const lowercaseWords = ['of', 'and', 'the', 'a', 'an', 'in', 'on', 'at', 'to', 'for', 'with', 'by'];
 

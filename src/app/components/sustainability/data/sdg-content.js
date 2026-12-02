@@ -8,7 +8,7 @@
 /* ------------------------------------------------------------------ */
 
 export const SDG_CELL_INTRO =
-    "Our University promotes sustainable and eco-friendly practices by taking initiatives that minimise environmental impact for the betterment of our planet and future generations. The goal is to make our students environmentally conscious and responsible towards society. They are being taught ways to reduce their carbon footprints and conserve natural resources. By practising the 3 R’s (Reduce, Recycle, and Reuse), our students and faculty members work together towards green initiatives and set new benchmarks in the field of sustainable education.";
+    "Kalinga University promotes sustainable and eco-friendly practices by taking initiatives that minimise environmental impact for the betterment of our planet and future generations. The goal is to make our students environmentally conscious and responsible towards society. They are being taught ways to reduce their carbon footprints and conserve natural resources. By practising the 3 R’s (Reduce, Recycle, and Reuse), our students and faculty members work together towards green initiatives and set new benchmarks in the field of sustainable education.";
 
 export const COMMITMENT_PARAGRAPHS = [
     "The SDG Cell at Kalinga University was established on 12th April, 2022, to promote and implement initiatives related to the cell. We adopted all 17 practices to address global challenges and work towards impactful solutions by balancing social, economic, and environmental challenges. We integrate sustainable practices into our University’s academic, social, cultural, research, administrative, and community engagement activities.",
@@ -191,6 +191,18 @@ export const POLICY_STATEMENT_OUTRO =
 /* Sustainability Policies (goal → theme → policies)                    */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Goal-wise policy map for the "Sustainability Policies" table.
+ *
+ * A policy is a plain string, or an object when it needs to override the
+ * default destination:
+ * `{ label, href }` for a page on this site, `{ label, pdfUrl }` for a document
+ * that should open in a new tab.
+ *
+ * A plain string still gets a page: `policy-registry.js` derives the slug and
+ * URL for every policy listed here, so adding a name below is enough to give it
+ * an address. Only override when the policy already lives somewhere else.
+ */
 export const SUSTAINABILITY_POLICIES = [
     {
         goal: "SDG 1 – No Poverty",
@@ -198,14 +210,37 @@ export const SUSTAINABILITY_POLICIES = [
         policies: ["Poverty Alleviation Policy"],
     },
     {
+        goal: "SDG 2 – Zero Hunger",
+        theme: "Food Security, Nutrition",
+        policies: ["Policy on Subsidized Staff Meals"],
+    },
+    {
         goal: "SDG 3 – Good Health & Well-Being",
         theme: "Health, Safety, Wellbeing",
-        policies: ["Smoke-Free Campus Policy"],
+        policies: [
+            "Gender Sensitization",
+            {
+                // The written policy behind this heading is the emotional
+                // wellness policy, which already has its own page.
+                label: "Mental Health & Wellbeing",
+                href: "/sustainability/emotional-wellness-and-mental-health-policy",
+            },
+            "Smoke-Free Campus Policy",
+        ],
     },
     {
         goal: "SDG 4 – Quality Education",
         theme: "Access, Equity, Academic Quality",
-        policies: ["Lifelong Learning Access Policy"],
+        policies: [
+            "Lifelong Learning Access Policy",
+            "Policy for Admission Procedure",
+            "Policy for Advanced & Slow Learners",
+            "Internship & Training Policy",
+            "Policy for Teaching Enhancement",
+            "Policy for Mentoring Programmes",
+            "Policy for Scholarships & Fee Concessions",
+            "Policy for Students’ Council",
+        ],
     },
     {
         goal: "SDG 5 – Gender Equality",
@@ -265,9 +300,19 @@ export const SUSTAINABILITY_POLICIES = [
             "Ethical and Sustainable Sourcing Policy",
             "Hazardous Waste Disposal and Management Policy",
             "Landfill Waste Management and Reduction Policy",
+            "Minimisation Policy Extended",
             "Plastic Use Minimization Policy",
             "Policy on Extending the Useful Life of Disposable Items and Services",
             "Single-Use and Disposable Items Minimization Policy",
+        ],
+    },
+    {
+        goal: "SDG 13 – Climate Action",
+        theme: "Environmental Commitment",
+        policies: [
+            "Policy for Adoption and Integration of Sustainable Development Goals (SDGs)",
+            "Sustainable Investment Policy",
+            "Policy for Climate Action for Sustainability",
         ],
     },
     {
@@ -282,7 +327,10 @@ export const SUSTAINABILITY_POLICIES = [
         goal: "SDG 15 – Life on Land",
         theme: "Biodiversity",
         policies: [
-            "Hazardous Waste Disposal and Management Policy",
+            {
+                label: "Hazardous Waste Disposal and Management Policy",
+                slug: "hazardous-waste-disposal-and-management-policy-sdg-15",
+            },
             "Invasive and Alien Species Impact Reduction Policy",
             "Plastic Waste Reduction and Management Policy",
             "Policy on Conservation of IUCN-Listed and Other Threatened Species",
@@ -305,20 +353,23 @@ export const SUSTAINABILITY_POLICIES = [
 /* Composition of the SDG Cell                                          */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Members of the SDG Cell, in the order they appear in the table. The S.No.
+ * column is derived from this order, so rows can be added or removed without
+ * leaving a gap in the numbering.
+ */
 export const SDG_CELL_MEMBERS = [
-    { sno: 1, name: "Dr. R. Shridhar", designation: "Director", faculty: "Vice Chancellor" },
-    { sno: 2, name: "Dr. Sandeep Gandhi", designation: "Member Secretary", faculty: "Registrar" },
-    { sno: 3, name: "Dr. Vijayalaxmi", designation: "Chairperson", faculty: "IQAC" },
-    { sno: 4, name: "Dr. Anita Verma", designation: "Coordinator", faculty: "Faculty of Science" },
-    { sno: 5, name: "Ms. Ankita Nihlani", designation: "Member", faculty: "Faculty of Commerce & Management" },
-    { sno: 6, name: "Dr. Swapnil Jain", designation: "Member", faculty: "Faculty of Technology" },
-    { sno: 7, name: "Dr. Chandra Bhoosan Singh", designation: "Member", faculty: "Faculty of Commerce & Management" },
-    { sno: 8, name: "Dr. Priyanka Gupta", designation: "Member", faculty: "Faculty of Science" },
-    { sno: 9, name: "Dr. Anushree Saha", designation: "Member", faculty: "Faculty of Science" },
-    { sno: 10, name: "Ms. Sonali Kispotta", designation: "Member", faculty: "Faculty of Arts & Humanities" },
-    { sno: 11, name: "Ms. Jesika Minj", designation: "Member", faculty: "Faculty of Arts & Humanities" },
-    { sno: 12, name: "Ms. Moumita Pal", designation: "Member", faculty: "Faculty of Arts & Humanities" },
-    { sno: 13, name: "Mr. Ashutosh Kumar", designation: "Student Member", faculty: "B.Tech. (CSE) – 7th Semester" },
+    { name: "Dr. Vijayalaxmi", designation: "Chairperson", faculty: "IQAC" },
+    { name: "Dr. Anita Verma", designation: "Coordinator", faculty: "Faculty of Science" },
+    { name: "Dr. Amita Gautam", designation: "Member", faculty: "Faculty of Technology" },
+    { name: "Ms. Ankita Nihlani", designation: "Member", faculty: "Faculty of Commerce & Management" },
+    { name: "Dr. Swapnil Jain", designation: "Member", faculty: "Faculty of Technology" },
+    { name: "Dr. Chandra Bhooshan Singh", designation: "Member", faculty: "Faculty of Commerce & Management" },
+    { name: "Dr. Priyanka Gupta", designation: "Member", faculty: "Faculty of Science" },
+    { name: "Dr. Anushree Saha", designation: "Member", faculty: "Faculty of Science" },
+    { name: "Ms. Sonali Kispotta", designation: "Member", faculty: "Faculty of Arts & Humanities" },
+    { name: "Ms. Moumita Pal", designation: "Member", faculty: "Faculty of Arts & Humanities" },
+    { name: "Mr. Ashutosh Kumar", designation: "Student Member", faculty: "B.Tech. (CSE) – 7th Semester" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -326,12 +377,27 @@ export const SDG_CELL_MEMBERS = [
 /* ------------------------------------------------------------------ */
 
 /**
- * Goal-wise reports, served from `public/sdg-reports/` so they open directly in
- * the browser's built-in PDF viewer. Only the goals present in this map are
+ * Goal-wise report pages. Only the goals present in this map are
  * clickable; the rest render as plain tiles until their report is published.
  */
 export const SDG_GOAL_REPORTS = {
-    2: "/sdg-reports/sdg-02-zero-hunger-report.pdf",
+    1: "/sustainability/sdg-1",
+    2: "/sustainability/sdg-2",
+    3: "/sustainability/sdg-3",
+    4: "/sustainability/sdg-4",
+    5: "/sustainability/sdg-5",
+    6: "/sustainability/sdg-6",
+    7: "/sustainability/sdg-7",
+    8: "/sustainability/sdg-8",
+    9: "/sustainability/sdg-9",
+    10: "/sustainability/sdg-10",
+    11: "/sustainability/sdg-11",
+    12: "/sustainability/sdg-12",
+    13: "/sustainability/sdg-13",
+    14: "/sustainability/sdg-14",
+    15: "/sustainability/sdg-15",
+    16: "/sustainability/sdg-16",
+    17: "/sustainability/sdg-17",
 };
 
 export const SDG_GOAL_TILES = Array.from({ length: 17 }, (_, index) => {

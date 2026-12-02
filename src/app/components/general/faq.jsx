@@ -66,6 +66,7 @@ const FAQ = ({
   ],
   tableData = [],
   tableSections = [], // Array of { id, title, data } for multiple sections
+  expandAllSections = false, // table-display: start every section open and allow multiple open at once
   overflowX = false,
   pyClassName = "py-16",
   headerBgColor = "bg-[var(--dark-blue)]", // Background color for table header
@@ -480,9 +481,9 @@ const FAQ = ({
   // Wrapper component that conditionally renders with or without section
   const Wrapper = ({ children, className = "", id }) => {
     if (noSection) {
-      return <div id={id} className={className}>{children}</div>
+      return <div id={id} className={`scroll-mt-32 ${className}`}>{children}</div>
     }
-    return <section id={id} className={className}>{children}</section>
+    return <section id={id} className={`scroll-mt-32 ${className}`}>{children}</section>
   }
 
   // Render Table Display Variant (like first image)
@@ -524,9 +525,27 @@ const FAQ = ({
       return null
     })
 
+    // expandAllSections: every section starts open and each toggles independently
+    const [multiOpenIds, setMultiOpenIds] = useState(() => {
+      if (!expandAllSections) return new Set()
+      return new Set(tableSectionsList.map((s, idx) => `table-${s.id || idx}`))
+    })
+
+    const isSectionOpen = (fullId) =>
+      expandAllSections ? multiOpenIds.has(fullId) : unifiedOpenId === fullId
+
     // Unified toggle function for both types - only one can be open at a time
     const toggleUnified = (id, type) => {
       const fullId = `${type}-${id}`
+      if (expandAllSections) {
+        setMultiOpenIds(prev => {
+          const next = new Set(prev)
+          if (next.has(fullId)) next.delete(fullId)
+          else next.add(fullId)
+          return next
+        })
+        return
+      }
       setUnifiedOpenId(prev => prev === fullId ? null : fullId)
     }
 
@@ -537,31 +556,47 @@ const FAQ = ({
           const currentHash = window.location.hash.replace('#', '')
           if (currentHash) {
             // Check if any table section matches the hash
-            const matchingSection = tableSectionsList.find(s => slugify(s.title) === currentHash)
+            const matchingSection = tableSectionsList.find(s => (s.slug || slugify(s.title)) === currentHash)
             if (matchingSection) {
               const sectionId = matchingSection.id || tableSectionsList.indexOf(matchingSection)
               setUnifiedOpenId(`table-${sectionId}`)
 
-              // Reinforce scroll to the section
+              // Reinforce scroll to the section heading instead of specific item
               setTimeout(() => {
-                const element = document.getElementById(slugify(matchingSection.title))
+                const targetId = id || matchingSection.slug || slugify(matchingSection.title);
+                const element = document.getElementById(targetId);
                 if (element) {
-                  element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  const headerOffset = 120;
+                  const elementPosition = element.getBoundingClientRect().top;
+                  const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                  window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                  });
                 }
               }, 100)
               return;
             }
 
             // Check if any regular item matches the hash
-            const matchingItem = regularItems.find(item => slugify(item.question) === currentHash)
+            const matchingItem = regularItems.find(item => (item.slug || slugify(item.question)) === currentHash)
             if (matchingItem) {
               setUnifiedOpenId(`regular-${matchingItem.id}`)
 
-              // Reinforce scroll to the item
+              // Reinforce scroll to the section heading
               setTimeout(() => {
-                const element = document.getElementById(slugify(matchingItem.question))
+                const targetId = id || matchingItem.slug || slugify(matchingItem.question);
+                const element = document.getElementById(targetId);
                 if (element) {
-                  element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  const headerOffset = 120;
+                  const elementPosition = element.getBoundingClientRect().top;
+                  const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                  window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                  });
                 }
               }, 100)
             }
@@ -595,10 +630,10 @@ const FAQ = ({
             {tableSectionsList.map((section, index) => {
               const sectionId = section.id || index
               const fullId = `table-${sectionId}`
-              const isOpen = unifiedOpenId === fullId
+              const isOpen = isSectionOpen(fullId)
 
               return (
-                <div key={section.id || index} id={slugify(section.title)} className="border border-gray-200 rounded-lg overflow-hidden shadow-sm">
+                <div key={section.id || index} id={section.slug || slugify(section.title)} className="border border-gray-200 rounded-lg overflow-hidden shadow-sm">
                   <button
                     onClick={() => toggleUnified(sectionId, 'table')}
                     className="w-full flex items-center justify-between p-4 bg-gray-50 hover:bg-gray-100 transition-colors"
@@ -618,7 +653,7 @@ const FAQ = ({
                   </button>
 
                   <div
-                    className={`overflow-hidden hover:overflow-y-auto transition-all duration-300 ${isOpen ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'
+                    className={`overflow-y-auto transition-all duration-300 ${isOpen ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'
                       }`}
                   >
                     <div className="p-4 sm:p-5 md:p-6 bg-[var(--lite-sand)]">
@@ -699,6 +734,7 @@ const FAQ = ({
               return (
                 <div
                   key={item.id}
+                  id={item.slug || slugify(item.question)}
                   className="border border-gray-200 rounded-lg overflow-hidden shadow-sm"
                 >
                   <button
@@ -719,7 +755,7 @@ const FAQ = ({
                     </svg>
                   </button>
                   <div
-                    className={`overflow-hidden transition-all duration-300 ${isOpen ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'
+                    className={`overflow-y-auto transition-all duration-300 ${isOpen ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'
                       }`}
                   >
                     <div className="p-4 sm:p-5 md:p-6 bg-[var(--lite-sand)]">
@@ -749,6 +785,23 @@ const FAQ = ({
                         <p className="text-gray-700 text-sm leading-relaxed font-plus-jakarta-sans">
                           {renderTextWithLinks(item.answer)}
                         </p>
+                      )}
+                      {item.file && (
+                        <div className="mt-4">
+                          <FlipbookTrigger pdfUrl={item.file} title={item.question || "Document"}>
+                            <button className="px-5 py-2.5 bg-[var(--button-red)] text-white font-medium rounded-lg shadow hover:bg-[var(--dark-orange-red)] transition-colors flex items-center gap-2 font-plus-jakarta-sans">
+                              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                              </svg>
+                              View PDF file
+                            </button>
+                          </FlipbookTrigger>
+                        </div>
+                      )}
+                      {item.image && (
+                        <div className="mt-4 w-full flex justify-center">
+                          <img src={item.image} alt={item.question || "FAQ Image"} className="w-full max-w-4xl rounded-lg shadow-sm h-auto object-contain" />
+                        </div>
                       )}
                     </div>
                   </div>
@@ -800,6 +853,67 @@ const FAQ = ({
       setUnifiedOpenId(prev => prev === fullId ? null : fullId)
     }
 
+    // Handle hash-based opening of sections
+    useEffect(() => {
+      const handleHashJump = () => {
+        if (typeof window !== 'undefined' && window.location.hash) {
+          const currentHash = window.location.hash.replace('#', '')
+          if (currentHash) {
+            // Check if any table section matches the hash
+            const matchingSection = tableSectionsList.find(s => (s.slug || slugify(s.title)) === currentHash)
+            if (matchingSection) {
+              const sectionId = matchingSection.id || tableSectionsList.indexOf(matchingSection)
+              setUnifiedOpenId(`card-${sectionId}`)
+
+              // Reinforce scroll to the section heading instead of specific item
+              setTimeout(() => {
+                const targetId = id || matchingSection.slug || slugify(matchingSection.title);
+                const element = document.getElementById(targetId);
+                if (element) {
+                  const headerOffset = 120;
+                  const elementPosition = element.getBoundingClientRect().top;
+                  const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                  window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                  });
+                }
+              }, 100)
+              return;
+            }
+
+            // Check if any regular item matches the hash
+            const matchingItem = regularItems.find(item => (item.slug || slugify(item.question)) === currentHash)
+            if (matchingItem) {
+              setUnifiedOpenId(`regular-${matchingItem.id}`)
+
+              // Reinforce scroll to the section heading
+              setTimeout(() => {
+                const targetId = id || matchingItem.slug || slugify(matchingItem.question);
+                const element = document.getElementById(targetId);
+                if (element) {
+                  const headerOffset = 120;
+                  const elementPosition = element.getBoundingClientRect().top;
+                  const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                  window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                  });
+                }
+              }, 100)
+            }
+          }
+        }
+      }
+
+      // Run on initial load and when hash changes
+      handleHashJump()
+      window.addEventListener('hashchange', handleHashJump)
+      return () => window.removeEventListener('hashchange', handleHashJump)
+    }, [tableSectionsList])
+
     return (
       <Wrapper id={id} className={`${backgroundColor} ${pyClassName}`}>
         <div className="container mx-auto px-2">
@@ -822,7 +936,7 @@ const FAQ = ({
               const isOpen = unifiedOpenId === fullId
 
               return (
-                <div key={section.id || index} className="border border-gray-200 rounded-lg overflow-hidden shadow-sm">
+                <div key={section.id || index} id={slugify(section.title)} className="border border-gray-200 rounded-lg overflow-hidden shadow-sm">
                   <button
                     onClick={() => toggleUnified(sectionId, 'card')}
                     className="w-full flex items-center justify-between p-4 bg-gray-50 hover:bg-gray-100 transition-colors"
@@ -842,7 +956,7 @@ const FAQ = ({
                   </button>
 
                   <div
-                    className={`overflow-hidden transition-all duration-300 ${isOpen ? 'max-h-[10000px] opacity-100' : 'max-h-0 opacity-0'
+                    className={`overflow-y-auto transition-all duration-300 ${isOpen ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'
                       }`}
                   >
                     <div className="p-4 sm:p-5 md:p-6 bg-[var(--lite-sand)]">
@@ -880,9 +994,16 @@ const FAQ = ({
                                           <p className="text-xs font-semibold text-gray-500 uppercase mb-1">
                                             {column.label}
                                           </p>
-                                          <p className="text-sm text-[var(--foreground)] leading-relaxed font-plus-jakarta-sans">
-                                            {value}
-                                          </p>
+                                          {containsHTML(value) ? (
+                                            <p
+                                              className="text-sm text-[var(--foreground)] leading-relaxed font-plus-jakarta-sans [&_a]:text-[var(--button-red)] [&_a]:underline [&_a]:font-bold [&_a]:hover:text-[var(--dark-orange-red)] transition-colors"
+                                              dangerouslySetInnerHTML={{ __html: value }}
+                                            />
+                                          ) : (
+                                            <p className="text-sm text-[var(--foreground)] leading-relaxed font-plus-jakarta-sans">
+                                              {value}
+                                            </p>
+                                          )}
                                         </div>
                                       )
                                     })}
@@ -907,9 +1028,16 @@ const FAQ = ({
                                           <p className="text-xs font-semibold text-gray-500 uppercase mb-1">
                                             {key.charAt(0).toUpperCase() + key.slice(1).replace(/([A-Z])/g, ' $1')}
                                           </p>
-                                          <p className="text-sm text-[var(--foreground)] leading-relaxed font-plus-jakarta-sans">
-                                            {value}
-                                          </p>
+                                          {containsHTML(value) ? (
+                                            <p
+                                              className="text-sm text-[var(--foreground)] leading-relaxed font-plus-jakarta-sans [&_a]:text-[var(--button-red)] [&_a]:underline [&_a]:font-bold [&_a]:hover:text-[var(--dark-orange-red)] transition-colors"
+                                              dangerouslySetInnerHTML={{ __html: value }}
+                                            />
+                                          ) : (
+                                            <p className="text-sm text-[var(--foreground)] leading-relaxed font-plus-jakarta-sans">
+                                              {value}
+                                            </p>
+                                          )}
                                         </div>
                                       )
                                     })}
@@ -965,6 +1093,7 @@ const FAQ = ({
               return (
                 <div
                   key={item.id}
+                  id={slugify(item.question)}
                   className="border border-gray-200 rounded-lg overflow-hidden shadow-sm"
                 >
                   <button
@@ -985,7 +1114,7 @@ const FAQ = ({
                     </svg>
                   </button>
                   <div
-                    className={`overflow-hidden transition-all duration-300 ${isOpen ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'
+                    className={`overflow-y-auto transition-all duration-300 ${isOpen ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'
                       }`}
                   >
                     <div className="p-4 sm:p-5 md:p-6 bg-[var(--lite-sand)]">
@@ -1010,6 +1139,23 @@ const FAQ = ({
                         <p className="text-gray-700 text-sm leading-relaxed font-plus-jakarta-sans">
                           {renderTextWithLinks(item.answer)}
                         </p>
+                      )}
+                      {item.file && (
+                        <div className="mt-4">
+                          <FlipbookTrigger pdfUrl={item.file} title={item.question || "Document"}>
+                            <button className="px-5 py-2.5 bg-[var(--button-red)] text-white font-medium rounded-lg shadow hover:bg-[var(--dark-orange-red)] transition-colors flex items-center gap-2 font-plus-jakarta-sans">
+                              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                              </svg>
+                              View PDF file
+                            </button>
+                          </FlipbookTrigger>
+                        </div>
+                      )}
+                      {item.image && (
+                        <div className="mt-4 w-full flex justify-center">
+                          <img src={item.image} alt={item.question || "FAQ Image"} className="w-full max-w-4xl rounded-lg shadow-sm h-auto object-contain" />
+                        </div>
                       )}
                     </div>
                   </div>
@@ -1080,7 +1226,7 @@ const FAQ = ({
 
                 {/* Content with Buttons */}
                 <div
-                  className={`overflow-hidden transition-all duration-300 ${isCollapsed ? 'max-h-0' : 'max-h-[2000px]'
+                  className={`overflow-y-auto transition-all duration-300 ${isCollapsed ? 'max-h-0' : 'max-h-[1000px]'
                     }`}
                 >
                   <div className="bg-[var(--lite-sand)] p-6">
@@ -1334,7 +1480,7 @@ const FAQ = ({
 
                 {/* Answer Content */}
                 <div
-                  className={`overflow-hidden transition-all duration-300 ${isOpen ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0'
+                  className={`overflow-y-auto transition-all duration-300 ${isOpen ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'
                     }`}
                 >
                   <div className="p-4 sm:p-5 md:p-6 bg-[var(--lite-sand)]">
@@ -1389,6 +1535,23 @@ const FAQ = ({
                       <p className="text-gray-700 text-sm leading-relaxed font-plus-jakarta-sans">
                         {renderTextWithLinks(item.answer)}
                       </p>
+                    )}
+                    {item.file && (
+                      <div className="mt-4">
+                        <FlipbookTrigger pdfUrl={item.file} title={item.question || "Document"}>
+                          <button className="px-5 py-2.5 bg-[var(--button-red)] text-white font-medium rounded-lg shadow hover:bg-[var(--dark-orange-red)] transition-colors flex items-center gap-2 font-plus-jakarta-sans">
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            View PDF file
+                          </button>
+                        </FlipbookTrigger>
+                      </div>
+                    )}
+                    {item.image && (
+                      <div className="mt-4 w-full flex justify-center">
+                        <img src={item.image} alt={item.question || "FAQ Image"} className="w-full max-w-4xl rounded-lg shadow-sm h-auto object-contain" />
+                      </div>
                     )}
                   </div>
                 </div>

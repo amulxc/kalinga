@@ -1,0 +1,2052 @@
+[
+    {
+        "source": "/book-publication",
+        "destination": "/book-publications",
+        "permanent": true
+    },
+    {
+        "source": "/admission_procedure",
+        "destination": "/admission-procedure",
+        "permanent": true
+    },
+    {
+        "source": "/about_kalinga",
+        "destination": "/about-us",
+        "permanent": true
+    },
+    {
+        "source": "/downloads_information.php",
+        "destination": "/downloads",
+        "permanent": true
+    },
+    {
+        "source": "/downloads_information",
+        "destination": "/downloads",
+        "permanent": true
+    },
+    {
+        "source": "/contact",
+        "destination": "/contact-us",
+        "permanent": true
+    },
+    {
+        "source": "/international",
+        "destination": "/international-students",
+        "permanent": true
+    },
+    {
+        "source": "/job_openings",
+        "destination": "/careers",
+        "permanent": true
+    },
+    {
+        "source": "/rti.php",
+        "destination": "/rti",
+        "permanent": true
+    },
+    {
+        "source": "/brochures",
+        "destination": "/downloads",
+        "permanent": true
+    },
+    {
+        "source": "/doc_veri",
+        "destination": "/document-verification",
+        "permanent": true
+    },
+    {
+        "source": "/ku",
+        "destination": "/ku-fees",
+        "permanent": true
+    },
+    {
+        "source": "/ph.d-admissions",
+        "destination": "/admissions",
+        "permanent": true
+    },
+    {
+        "source": "/science_conference",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/law_national_conference",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/ciftrainingprogram",
+        "destination": "/central-instrumentation-facility",
+        "permanent": true
+    },
+    {
+        "source": "/kalsee_2021",
+        "destination": "/kalsee",
+        "permanent": true
+    },
+    {
+        "source": "/faculty_of_commerce",
+        "destination": "/departments/faculty-of-commerce-and-management",
+        "permanent": true
+    },
+    {
+        "source": "/big-data",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/registrar_message",
+        "destination": "/registrar",
+        "permanent": true
+    },
+    {
+        "source": "/SIMETGSD-2024",
+        "destination": "/departments/faculty-of-commerce-and-management",
+        "permanent": true
+    },
+    {
+        "source": "/reel_competition2022",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/riect22",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/ICETSD-2024",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/Law-Conference",
+        "destination": "/departments/faculty-of-law",
+        "permanent": true
+    },
+    {
+        "source": "/antisquad",
+        "destination": "/anti-ragging-cell",
+        "permanent": true
+    },
+    {
+        "source": "/virtual_placement_fest_2022",
+        "destination": "/training-and-placements",
+        "permanent": true
+    },
+    {
+        "source": "/ku_value_addition",
+        "destination": "/value-additions",
+        "permanent": true
+    },
+    {
+        "source": "/PhD-Ordinance",
+        "destination": "/phd",
+        "permanent": true
+    },
+    {
+        "source": "/grievancecommittee",
+        "destination": "/grievance-redressal",
+        "permanent": true
+    },
+    {
+        "source": "/research_convention",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/post_graduate_engineering",
+        "destination": "/departments/faculty-of-technology",
+        "permanent": true
+    },
+    {
+        "source": "/under_graduate",
+        "destination": "/admissions",
+        "permanent": true
+    },
+    {
+        "source": "/sports",
+        "destination": "/sports-and-wellness-centre",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/iqacnew",
+        "destination": "/internal-quality-assurance-cell",
+        "permanent": true
+    },
+    {
+        "source": "/arun-diwakar",
+        "destination": "/",
+        "permanent": true
+    },
+    {
+        "source": "/PrincipalsMeet",
+        "destination": "/leadership",
+        "permanent": true
+    },
+    {
+        "source": "/mess",
+        "destination": "/cafeteria-mess",
+        "permanent": true
+    },
+    {
+        "source": "/faith_worship_facility2",
+        "destination": "/student-welfare",
+        "permanent": true
+    },
+    {
+        "source": "/cafeteria",
+        "destination": "/cafeteria-mess",
+        "permanent": true
+    },
+    {
+        "source": "/under_graduate_bio",
+        "destination": "/admissions",
+        "permanent": true
+    },
+    {
+        "source": "/anubhuti-koshle",
+        "destination": "/",
+        "permanent": true
+    },
+    {
+        "source": "/post_graduate_art",
+        "destination": "/departments/faculty-of-arts-humanities",
+        "permanent": true
+    },
+    {
+        "source": "/culture",
+        "destination": "/campuslife",
+        "permanent": true
+    },
+    {
+        "source": "/faculty_and_staff",
+        "destination": "/leadership",
+        "permanent": true
+    },
+    {
+        "source": "/report",
+        "destination": "/internal-quality-assurance-cell",
+        "permanent": true
+    },
+    {
+        "source": "/action",
+        "destination": "/internal-quality-assurance-cell",
+        "permanent": true
+    },
+    {
+        "source": "/pso",
+        "destination": "/internal-quality-assurance-cell",
+        "permanent": true
+    },
+    {
+        "source": "/policy",
+        "destination": "/internal-quality-assurance-cell",
+        "permanent": true
+    },
+    {
+        "source": "/under_graduate_fashion",
+        "destination": "/departments/faculty-of-arts-humanities",
+        "permanent": true
+    },
+    {
+        "source": "/internships",
+        "destination": "/training-and-placements",
+        "permanent": true
+    },
+    {
+        "source": "/corporate_training_and_consultancy_division",
+        "destination": "/corporate-training-and-consultancy-division",
+        "permanent": true
+    },
+    {
+        "source": "/otherfacilities",
+        "destination": "/campus-facilities",
+        "permanent": true
+    },
+    {
+        "source": "/sport",
+        "destination": "/sports-and-wellness-centre",
+        "permanent": true
+    },
+    {
+        "source": "/post_graduate_sc",
+        "destination": "/admissions",
+        "permanent": true
+    },
+    {
+        "source": "/transport_details",
+        "destination": "/transport-facility",
+        "permanent": true
+    },
+    {
+        "source": "/kalinga_faqs",
+        "destination": "/admissions",
+        "permanent": true
+    },
+    {
+        "source": "/minutes",
+        "destination": "/internal-quality-assurance-cell",
+        "permanent": true
+    },
+    {
+        "source": "/raipur_city",
+        "destination": "/about-raipur",
+        "permanent": true
+    },
+    {
+        "source": "/kalsee_2019",
+        "destination": "/kalsee",
+        "permanent": true
+    },
+    {
+        "source": "/contact_us",
+        "destination": "/contact-us",
+        "permanent": true
+    },
+    {
+        "source": "/faculty_of_law/1000",
+        "destination": "/departments/faculty-of-law",
+        "permanent": true
+    },
+    {
+        "source": "/iqaccomposition",
+        "destination": "/internal-quality-assurance-cell",
+        "permanent": true
+    },
+    {
+        "source": "/under_graduate_art",
+        "destination": "/departments/faculty-of-arts-humanities",
+        "permanent": true
+    },
+    {
+        "source": "/dr_rajendra_prasad_patel",
+        "destination": "/leadership",
+        "permanent": true
+    },
+    {
+        "source": "/post_graduate_journalism",
+        "destination": "/admissions",
+        "permanent": true
+    },
+    {
+        "source": "/beyond_the_classroom",
+        "destination": "/campuslife",
+        "permanent": true
+    },
+    {
+        "source": "/accommodation",
+        "destination": "/hostel",
+        "permanent": true
+    },
+    {
+        "source": "/dr_ranjeeta_singh",
+        "destination": "/leadership",
+        "permanent": true
+    },
+    {
+        "source": "/events-campus",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/under_graduate_science",
+        "destination": "/departments/faculty-of-science",
+        "permanent": true
+    },
+    {
+        "source": "/advantage_kalinga",
+        "destination": "/about-us",
+        "permanent": true
+    },
+    {
+        "source": "/campus",
+        "destination": "/campuslife",
+        "permanent": true
+    },
+    {
+        "source": "/department/education",
+        "destination": "/departments/faculty-of-education",
+        "permanent": true
+    },
+    {
+        "source": "/schedule_aspirants",
+        "destination": "/admissions",
+        "permanent": true
+    },
+    {
+        "source": "/we_wush_the_boundaries_knowledge",
+        "destination": "/academics",
+        "permanent": true
+    },
+    {
+        "source": "/post_graduate_bio",
+        "destination": "/departments/faculty-of-science",
+        "permanent": true
+    },
+    {
+        "source": "/extension-activities",
+        "destination": "/student-clubs",
+        "permanent": true
+    },
+    {
+        "source": "/code_conduct",
+        "destination": "/",
+        "permanent": true
+    },
+    {
+        "source": "/faculty_of_computer_science.php/1000",
+        "destination": "/departments/faculty-of-science",
+        "permanent": true
+    },
+    {
+        "source": "/medical-facility",
+        "destination": "/health-clinic",
+        "permanent": true
+    },
+    {
+        "source": "/gym-facility",
+        "destination": "/campus-facilities",
+        "permanent": true
+    },
+    {
+        "source": "/indoor-games",
+        "destination": "/sports-and-wellness-centre",
+        "permanent": true
+    },
+    {
+        "source": "/e-battery-cycle",
+        "destination": "/campus-facilities",
+        "permanent": true
+    },
+    {
+        "source": "/plagiarism-policy",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/faculty_of_management.php/1000",
+        "destination": "/departments/faculty-of-commerce-and-management",
+        "permanent": true
+    },
+    {
+        "source": "/faculty_of_fashion_and_interior_design.php/1000",
+        "destination": "/departments/faculty-of-science",
+        "permanent": true
+    },
+    {
+        "source": "/extra-curricular",
+        "destination": "/student-clubs",
+        "permanent": true
+    },
+    {
+        "source": "/about_raipur.php/1000",
+        "destination": "/about-raipur",
+        "permanent": true
+    },
+    {
+        "source": "/banking-atm",
+        "destination": "/campus-facilities",
+        "permanent": true
+    },
+    {
+        "source": "/tie-ups",
+        "destination": "/training-and-placements",
+        "permanent": true
+    },
+    {
+        "source": "/student-erp",
+        "destination": "/",
+        "permanent": true
+    },
+    {
+        "source": "/green-campus",
+        "destination": "/campus-life",
+        "permanent": true
+    },
+    {
+        "source": "/training-programs",
+        "destination": "/training-and-placements",
+        "permanent": true
+    },
+    {
+        "source": "/ku/30novwebinar",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/ICRAMSM-2025",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/PO-PSO-CO/Post_Graduation_Diploma_In_Computer_Applications",
+        "destination": "/departments/faculty-of-information-technology",
+        "permanent": true
+    },
+    {
+        "source": "/e-htp-safety-tank",
+        "destination": "/campus-facilities",
+        "permanent": true
+    },
+    {
+        "source": "/about_kalinga.php/about_raipur",
+        "destination": "/about-raipur",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Science/programs",
+        "destination": "/departments/faculty-of-science",
+        "permanent": true
+    },
+    {
+        "source": "/research/New-Patents-2022",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/sexual-harassment-prevention-committee",
+        "destination": "/other-committees",
+        "permanent": true
+    },
+    {
+        "source": "/Sustainable-Initiatives/Constitutional-Obligations",
+        "destination": "/sustainability",
+        "permanent": true
+    },
+    {
+        "source": "/ku-national-2020",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/ku-icbt-2020",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/department/DSW-2018-19",
+        "destination": "/academics",
+        "permanent": true
+    },
+    {
+        "source": "/IQAC%20Initiative",
+        "destination": "/internal-quality-assurance-cell",
+        "permanent": true
+    },
+    {
+        "source": "/sanitary-napkin-vending-machines",
+        "destination": "/campus-facilities",
+        "permanent": true
+    },
+    {
+        "source": "/how_to_reach_campus",
+        "destination": "/contact-us",
+        "permanent": true
+    },
+    {
+        "source": "/ku/fee_structure",
+        "destination": "/ku-fees",
+        "permanent": true
+    },
+    {
+        "source": "/academic-facilities-student-erp",
+        "destination": "/campus-facilities",
+        "permanent": true
+    },
+    {
+        "source": "/about_kalinga",
+        "destination": "/about-us",
+        "permanent": true
+    },
+    {
+        "source": "/ph.d-admissions",
+        "destination": "/admissions",
+        "permanent": true
+    },
+    {
+        "source": "/ku/cg-fee",
+        "destination": "/ku-fees",
+        "permanent": true
+    },
+    {
+        "source": "/doc_veri",
+        "destination": "/document-verification",
+        "permanent": true
+    },
+    {
+        "source": "/student-services",
+        "destination": "/student-support",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Education/programs",
+        "destination": "/departments/faculty-of-education",
+        "permanent": true
+    },
+    {
+        "source": "/academic_calendar",
+        "destination": "/academic-calendar",
+        "permanent": true
+    },
+    {
+        "source": "/internshipprogram",
+        "destination": "/training-and-placements",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Law",
+        "destination": "/departments/faculty-of-law",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Technology",
+        "destination": "/departments/faculty-of-technology",
+        "permanent": true
+    },
+    {
+        "source": "/placement_cell",
+        "destination": "/training-and-placements",
+        "permanent": true
+    },
+    {
+        "source": "/conferences",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/e-journals-portal",
+        "destination": "/library",
+        "permanent": true
+    },
+    {
+        "source": "/faculty_of_mass_communication_media_and_journalism",
+        "destination": "/admissions",
+        "permanent": true
+    },
+    {
+        "source": "/ku/job-openings",
+        "destination": "/careers",
+        "permanent": true
+    },
+    {
+        "source": "/faculty_of_engineering_and_technology",
+        "destination": "/departments/faculty-of-technology",
+        "permanent": true
+    },
+    {
+        "source": "/ku/admission-procedure",
+        "destination": "/admissions",
+        "permanent": true
+    },
+    {
+        "source": "/faculty_research",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/contact",
+        "destination": "/contact-us",
+        "permanent": true
+    },
+    {
+        "source": "/kalsee_2021",
+        "destination": "/kalsee",
+        "permanent": true
+    },
+    {
+        "source": "/approvals",
+        "destination": "/about-us",
+        "permanent": true
+    },
+    {
+        "source": "/admission_formp",
+        "destination": "/admissions",
+        "permanent": true
+    },
+    {
+        "source": "/faculty_of_law",
+        "destination": "/departments/faculty-of-law",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Law",
+        "destination": "/departments/faculty-of-law",
+        "permanent": true
+    },
+    {
+        "source": "/kalinga_university_fraud",
+        "destination": "/",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Arts-and-Humanities/Our-Faculties",
+        "destination": "/departments/faculty-of-arts-humanities",
+        "permanent": true
+    },
+    {
+        "source": "/photo_gallery",
+        "destination": "/news-and-events#events-activities",
+        "permanent": true
+    },
+    {
+        "source": "/ku/mba-5",
+        "destination": "/departments/management",
+        "permanent": true
+    },
+    {
+        "source": "/faculty_of_education",
+        "destination": "/departments/faculty-of-education",
+        "permanent": true
+    },
+    {
+        "source": "/kuhighlights",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/faculty_of_computer_science",
+        "destination": "/departments/faculty-of-technology",
+        "permanent": true
+    },
+    {
+        "source": "/for_recruiters",
+        "destination": "/",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Technology/Scheme-and-Syllabus",
+        "destination": "/departments/faculty-of-technology",
+        "permanent": true
+    },
+    {
+        "source": "/ku/bba",
+        "destination": "/courses/bachelor-of-business-administration",
+        "permanent": true
+    },
+    {
+        "source": "/hostel-kulanga-uni",
+        "destination": "/hostel",
+        "permanent": true
+    },
+    {
+        "source": "/list-of-holiday",
+        "destination": "/academic-calendar",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Law/Faculty-Profile",
+        "destination": "/departments/faculty-of-law",
+        "permanent": true
+    },
+    {
+        "source": "/National-Moot-Court-Competition",
+        "destination": "/departments/faculty-of-law",
+        "permanent": true
+    },
+    {
+        "source": "/faculty_of_management_studies",
+        "destination": "/departments/management",
+        "permanent": true
+    },
+    {
+        "source": "/PO-PSO-CO/Bachelor-of-Arts",
+        "destination": "/departments/faculty-of-arts-humanities",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Arts-and-Humanities/programs",
+        "destination": "/departments/faculty-of-arts-humanities",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Science/research",
+        "destination": "/departments/faculty-of-science",
+        "permanent": true
+    },
+    {
+        "source": "/research-papers-till",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/hostel_fee",
+        "destination": "/hostel",
+        "permanent": true
+    },
+    {
+        "source": "/libraries",
+        "destination": "/library",
+        "permanent": true
+    },
+    {
+        "source": "/research/research-papers-till",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Technology/programs",
+        "destination": "/departments/faculty-of-technology",
+        "permanent": true
+    },
+    {
+        "source": "/placement",
+        "destination": "/training-and-placements",
+        "permanent": true
+    },
+    {
+        "source": "/faculty_of_pharmacy",
+        "destination": "/departments/faculty-of-pharmacy",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Information-and-Technology",
+        "destination": "/departments/faculty-of-information-technology",
+        "permanent": true
+    },
+    {
+        "source": "/wp/admission-procedure",
+        "destination": "/admissions",
+        "permanent": true
+    },
+    {
+        "source": "/result",
+        "destination": "/kalsee",
+        "permanent": true
+    },
+    {
+        "source": "/application_process/admission_registration",
+        "destination": "/admissions",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Commerce-and-Management/faculty_of_fashion_and_interior_design.php",
+        "destination": "/departments/faculty-of-commerce-and-management",
+        "permanent": true
+    },
+    {
+        "source": "/newsletter/Kalinga Buzz August 2020.PDF",
+        "destination": "/kalinga-buzz",
+        "permanent": true
+    },
+    {
+        "source": "/newsletter/Kalinga%20Buzz%20August%202020.PDF",
+        "destination": "/kalinga-buzz",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Science/overview",
+        "destination": "/departments/faculty-of-science",
+        "permanent": true
+    },
+    {
+        "source": "/faculty_of_management",
+        "destination": "/departments/faculty-of-commerce-and-management",
+        "permanent": true
+    },
+    {
+        "source": "/downloads_information",
+        "destination": "/downloads",
+        "permanent": true
+    },
+    {
+        "source": "/dr_krushna_chandra",
+        "destination": "/leadership",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/Financial-Audited-Statements",
+        "destination": "/internal-quality-assurance-cell",
+        "permanent": true
+    },
+    {
+        "source": "/ku/bba/",
+        "destination": "/courses/bachelor-of-business-administration",
+        "permanent": true
+    },
+    {
+        "source": "/department/botany",
+        "destination": "/courses/bachelor-of-science-zoology-botany-chemistry",
+        "permanent": true
+    },
+    {
+        "source": "/eligibility_and_fee_structure.php/ipr-cell",
+        "destination": "/ku-fees",
+        "permanent": true
+    },
+    {
+        "source": "/how_to_reach_campus.php/ipr-cell",
+        "destination": "/ipr-cell",
+        "permanent": true
+    },
+    {
+        "source": "/faculty_of_engineering_and_technology",
+        "destination": "/departments/faculty-of-technology",
+        "permanent": true
+    },
+    {
+        "source": "/KAL-MAT-2025-26/",
+        "destination": "/kalmat",
+        "permanent": true
+    },
+    {
+        "source": "/KAL-MAT-2025-26/index.html",
+        "destination": "/kalmat",
+        "permanent": true
+    },
+    {
+        "source": "/job_openings.php/ipr-cell",
+        "destination": "/ipr-cell",
+        "permanent": true
+    },
+    {
+        "source": "/contact.php/1000",
+        "destination": "/contact-us",
+        "permanent": true
+    },
+    {
+        "source": "/transport-facilities",
+        "destination": "/transport-facility",
+        "permanent": true
+    },
+    {
+        "source": "/contact.php/overview",
+        "destination": "/contact-us",
+        "permanent": true
+    },
+    {
+        "source": "/research/Students-list-2025-Uploading-for-Portal",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/research/seed-money",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/hostel-kulanga-uni",
+        "destination": "/hostel",
+        "permanent": true
+    },
+    {
+        "source": "/ncc-ku",
+        "destination": "/Ncc",
+        "permanent": true
+    },
+    {
+        "source": "/academic_calendar",
+        "destination": "/academic-calendar",
+        "permanent": true
+    },
+    {
+        "source": "/hostel-reading-rooms",
+        "destination": "/hostel",
+        "permanent": true
+    },
+    {
+        "source": "/IIC/Innovation-Ambassadors",
+        "destination": "/institution-innovation-council",
+        "permanent": true
+    },
+    {
+        "source": "/ku/cg-fee",
+        "destination": "/ku-fees",
+        "permanent": true
+    },
+    {
+        "source": "/doc_veri.php/ipr-cell",
+        "destination": "/ipr-cell",
+        "permanent": true
+    },
+    {
+        "source": "/placement/voter_portal",
+        "destination": "/voter-portal",
+        "permanent": true
+    },
+    {
+        "source": "/voter_portal",
+        "destination": "/voter-portal",
+        "permanent": true
+    },
+    {
+        "source": "/kalinga-buzz/Kalinga-Buzz-Feb-2020",
+        "destination": "/kalinga-buzz",
+        "permanent": true
+    },
+    {
+        "source": "/othercommittees/Minority-cell",
+        "destination": "/other-committees/#minority-cell",
+        "permanent": true
+    },
+    {
+        "source": "/kalingaplus/ipr-cell",
+        "destination": "/ipr-cell",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Information-and-Technology/programs",
+        "destination": "/departments/information-technology",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Information-and-Technology/",
+        "destination": "/departments/information-technology",
+        "permanent": true
+    },
+    {
+        "source": "/examination",
+        "destination": "/entrance-exam",
+        "permanent": true
+    },
+    {
+        "source": "/application_process/admission_registration",
+        "destination": "/admissions",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Commerce-and-Management/faculty_of_fashion_and_interior_design",
+        "destination": "/departments/faculty-of-commerce-and-management",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Science/overview",
+        "destination": "/departments/faculty-of-science",
+        "permanent": true
+    },
+    {
+        "source": "/uba/hostel_fee",
+        "destination": "/ku-fees",
+        "permanent": true
+    },
+    {
+        "source": "/director-general",
+        "destination": "/leadership",
+        "permanent": true
+    },
+    {
+        "source": "/courses/phd---biochemistry",
+        "destination": "/phd",
+        "permanent": true
+    },
+    {
+        "source": "/PO-PSO-CO/Bachelor-Of-Design",
+        "destination": "/departments/faculty-of-science",
+        "permanent": true
+    },
+    {
+        "source": "/governing-body",
+        "destination": "/about-us#governing-body",
+        "permanent": true
+    },
+    {
+        "source": "/board-of-management",
+        "destination": "/about-us/#board-of-management",
+        "permanent": true
+    },
+    {
+        "source": "/Academic-Council",
+        "destination": "/about-us#academic-council",
+        "permanent": true
+    },
+    {
+        "source": "/other-committees/internal_complaint_committee",
+        "destination": "/other-committees/#internal-complaint-committee",
+        "permanent": true
+    },
+    {
+        "source": "/other-committees/grievance-redressal-committee",
+        "destination": "/other-committees/#grievance-redressal-committee",
+        "permanent": true
+    },
+    {
+        "source": "/othercommittees/grievance-redressal-committee",
+        "destination": "/other-committees/#grievance-redressal-committee",
+        "permanent": true
+    },
+    {
+        "source": "/other-committees/sexual-harassment-prevention-committee",
+        "destination": "/other-committees/#women-cell-prevention-of-sexual-harassment-posh-committee",
+        "permanent": true
+    },
+    {
+        "source": "/IIC/Composition",
+        "destination": "/institution-innovation-council/#iic-committee",
+        "permanent": true
+    },
+    {
+        "source": "/anticommittee",
+        "destination": "/anti-ragging-cell",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/iqaccomposition",
+        "destination": "/internal-quality-assurance-cell/#committee-iqac",
+        "permanent": true
+    },
+    {
+        "source": "/grievancecell",
+        "destination": "/grievance-redressal",
+        "permanent": true
+    },
+    {
+        "source": "/research/ipr-cell",
+        "destination": "/ipr-cell",
+        "permanent": true
+    },
+    {
+        "source": "/other-committees/obc-cell",
+        "destination": "/other-committees/#obc-cell",
+        "permanent": true
+    },
+    {
+        "source": "/other-committees/sc-st-cell",
+        "destination": "/other-committees/#scst-cell",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Commerce-and-Management",
+        "destination": "/academics/management",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/strategicplan",
+        "destination": "/internal-quality-assurance-cell/#strategies-plan-deployment",
+        "permanent": true
+    },
+    {
+        "source": "/ideathon4.0",
+        "destination": "/academics/management#activities",
+        "permanent": true
+    },
+    {
+        "source": "/uba",
+        "destination": "/unnat-bharat-abhiyan",
+        "permanent": true
+    },
+    {
+        "source": "/ideathonprog",
+        "destination": "/academics/management#activities",
+        "permanent": true
+    },
+    {
+        "source": "/ideathon",
+        "destination": "/academics/management#activities",
+        "permanent": true
+    },
+    {
+        "source": "/IIC",
+        "destination": "/institution-innovation-council",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Commerce-and-Management/Library",
+        "destination": "/academics/management/#library",
+        "permanent": true
+    },
+    {
+        "source": "/alumni",
+        "destination": "/alumini",
+        "permanent": true
+    },
+    {
+        "source": "/alumniform",
+        "destination": "/alumini",
+        "permanent": true
+    },
+    {
+        "source": "/research/ethics-committee-constitution",
+        "destination": "/brochure/Ethics-board.pdf",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Commerce-and-Management/Board-of-Studies",
+        "destination": "/academics/management/#board-of-studies",
+        "permanent": true
+    },
+    {
+        "source": "/research/research-advisory-committee",
+        "destination": "/brochure/research-advisory-committee.pdf",
+        "permanent": true
+    },
+    {
+        "source": "/Alumni-Cell",
+        "destination": "/alumini",
+        "permanent": true
+    },
+    {
+        "source": "/research/research-consultancy-ipr-policy",
+        "destination": "/brochure/research-consultancy-ipr-policy.pdf",
+        "permanent": true
+    },
+    {
+        "source": "/Sustainable-Initiatives",
+        "destination": "/sustainability",
+        "permanent": true
+    },
+    {
+        "source": "/other-committees/minority-cell",
+        "destination": "/other-committees/#minority-cell",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/why_kalinga",
+        "destination": "/about-us",
+        "permanent": true
+    },
+    {
+        "source": "/departments/management",
+        "destination": "/academics/management",
+        "permanent": true
+    },
+    {
+        "source": "/job_openings.php/seed-money",
+        "destination": "/careers",
+        "permanent": true
+    },
+    {
+        "source": "/department/chemistry",
+        "destination": "/courses/bachelor-of-science-physics-chemistry-mathematics",
+        "permanent": true
+    },
+    {
+        "source": "/PO-PSO-CO/Master-Of-Science-(Mathematics)",
+        "destination": "/courses/master-of-science",
+        "permanent": true
+    },
+    {
+        "source": "/departments/information-technology",
+        "destination": "/departments/faculty-of-information-technology",
+        "permanent": true
+    },
+    {
+        "source": "/6months-internship/research-consultancy-ipr-policy",
+        "destination": "/brochure/research-consultancy-ipr-policy",
+        "permanent": true
+    },
+    {
+        "source": "/6-Months-Internship-2025-2026/ipr-cell",
+        "destination": "/ipr-cell",
+        "permanent": true
+    },
+    {
+        "source": "/placement/overview",
+        "destination": "/training-and-placements",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Pharmacy/ipr-cell",
+        "destination": "/departments/faculty-of-pharmacy",
+        "permanent": true
+    },
+    {
+        "source": "/research/voter_portal",
+        "destination": "/voter-portal",
+        "permanent": true
+    },
+    {
+        "source": "/film-making-workshop/ipr-cell",
+        "destination": "/courses/bachelor-of-arts-in-film-making",
+        "permanent": true
+    },
+    {
+        "source": "/faculty-of-arts-and-humanities",
+        "destination": "/departments/faculty-of-arts-humanities",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Science/hostel_fee",
+        "destination": "/ku-fees",
+        "permanent": true
+    },
+    {
+        "source": "/faculty-of-management",
+        "destination": "/academics/management",
+        "permanent": true
+    },
+    {
+        "source": "/faculty-of-science",
+        "destination": "/departments/faculty-of-science",
+        "permanent": true
+    },
+    {
+        "source": "/faculty-of-engineering-and-technology",
+        "destination": "/departments/faculty-of-technology",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Law/hostel_fee",
+        "destination": "/ku-fees",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Commerce-and-Management/hostel_fee",
+        "destination": "/ku-fees",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Arts-and-Humanities/hostel_fee",
+        "destination": "/ku-fees",
+        "permanent": true
+    },
+    {
+        "source": "/ieee/hostel_fee",
+        "destination": "/ku-fees",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Technology/hostel_fee",
+        "destination": "/ku-fees",
+        "permanent": true
+    },
+    {
+        "source": "/index",
+        "destination": "/",
+        "permanent": true
+    },
+    {
+        "source": "/job_openings.php/1000",
+        "destination": "/careers",
+        "permanent": true
+    },
+    {
+        "source": "/career",
+        "destination": "/careers",
+        "permanent": true
+    },
+    {
+        "source": "/brochure/voter_portal",
+        "destination": "/voter-portal",
+        "permanent": true
+    },
+    {
+        "source": "/ieee/ipr-cell",
+        "destination": "/ipr-cell",
+        "permanent": true
+    },
+    {
+        "source": "/botany/seed-money",
+        "destination": "/courses/bachelor-of-science-zoology-botany-chemistry",
+        "permanent": true
+    },
+    {
+        "source": "/department/voter_portal",
+        "destination": "/voter-portal",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Education/hostel_fee",
+        "destination": "/ku-fees",
+        "permanent": true
+    },
+    {
+        "source": "/annual-report/voter_portal",
+        "destination": "/voter-portal",
+        "permanent": true
+    },
+    {
+        "source": "/faculties/research-consultancy-ipr-policy",
+        "destination": "/brochure/research-consultancy-ipr-policy",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Education/hostel_fee",
+        "destination": "/ku-fees",
+        "permanent": true
+    },
+    {
+        "source": "/ai-ml/research-consultancy-ipr-policy",
+        "destination": "/brochure/research-consultancy-ipr-policy.pdf",
+        "permanent": true
+    },
+    {
+        "source": "/phd-programs",
+        "destination": "/phd",
+        "permanent": true
+    },
+    {
+        "source": "/seminar/ethics-committee-constitution",
+        "destination": "/brochure/Ethics-board.pdf",
+        "permanent": true
+    },
+    {
+        "source": "/seminar/research-consultancy-ipr-policy",
+        "destination": "/brochure/research-consultancy-ipr-policy.pdf",
+        "permanent": true
+    },
+    {
+        "source": "/Institute-of-Pharmacy/PO-PSO-CO",
+        "destination": "/departments/faculty-of-pharmacy",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Arts-and-Humanities/research-integrity-ethics-policy",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/iccppdd2022/research-integrity-ethics-policy",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/contact.php/ipr-cell",
+        "destination": "/ipr-cell",
+        "permanent": true
+    },
+    {
+        "source": "/ku/ug-courses",
+        "destination": "/admissions?studyLevel=UG",
+        "permanent": true
+    },
+    {
+        "source": "/wp/webinar-hindi",
+        "destination": "/news-and-events#events-activities",
+        "permanent": true
+    },
+    {
+        "source": "/botany-internship/overview",
+        "destination": "/training-and-placements",
+        "permanent": true
+    },
+    {
+        "source": "/ai-ml/seed-money",
+        "destination": "/courses/bachelor-of-technology-in-computer-science-artificial-intelligence-machine-learning",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/Peer-Team-Visit",
+        "destination": "/internal-quality-assurance-cell",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/other_offices",
+        "destination": "/internal-quality-assurance-cell",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/faculty_interior_design",
+        "destination": "/internal-quality-assurance-cell",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/faculty_of_pharmacy",
+        "destination": "/departments/faculty-of-pharmacy",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/approvals",
+        "destination": "/accreditations-and-approvals",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/chancellors",
+        "destination": "/chancellor",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/international_student_cell",
+        "destination": "/internal-quality-assurance-cell",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/faculty_of_science",
+        "destination": "/departments/faculty-of-science",
+        "permanent": true
+    },
+    {
+        "source": "/6-Months-Internship-2025-2026/research-consultancy-ipr-policy",
+        "destination": "/brochure/research-consultancy-ipr-policy.pdf",
+        "permanent": true
+    },
+    {
+        "source": "/contact.php/ipr-cell",
+        "destination": "/ipr-cell",
+        "permanent": true
+    },
+    {
+        "source": "/environment-initatives",
+        "destination": "/sustainability",
+        "permanent": true
+    },
+    {
+        "source": "/kuhackathon2025",
+        "destination": "/news-and-events/hackathon-2025",
+        "permanent": true
+    },
+    {
+        "source": "/nss-ku",
+        "destination": "/nss",
+        "permanent": true
+    },
+    {
+        "source": "/student-services.php/index",
+        "destination": "/student-support",
+        "permanent": true
+    },
+    {
+        "source": "/placement/software-used-for-plagiarism",
+        "destination": "/training-and-placement-cell",
+        "permanent": true
+    },
+    {
+        "source": "/chemistry-internship/research-integrity-ethics-policy",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/kuhighlights.php/1000",
+        "destination": "/about-us",
+        "permanent": true
+    },
+    {
+        "source": "/contact-us.php/overview",
+        "destination": "/contact-us",
+        "permanent": true
+    },
+    {
+        "source": "/contact-us.php/seed-money",
+        "destination": "/contact-us",
+        "permanent": true
+    },
+    {
+        "source": "/student-services.php/1000",
+        "destination": "/student-support",
+        "permanent": true
+    },
+    {
+        "source": "/student-services.php/1000",
+        "destination": "/student-support",
+        "permanent": true
+    },
+    {
+        "source": "/job_openings.php/overview",
+        "destination": "/careers",
+        "permanent": true
+    },
+    {
+        "source": "/contact-us.php/1000",
+        "destination": "/contact-us",
+        "permanent": true
+    },
+    {
+        "source": "/&",
+        "destination": "/",
+        "permanent": true
+    },
+    {
+        "source": "/$",
+        "destination": "/",
+        "permanent": true
+    },
+    {
+        "source": "/kalingaplus/voter_portal",
+        "destination": "/voter-portal",
+        "permanent": true
+    },
+    {
+        "source": "/memorandum",
+        "destination": "/mou",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Technology/Vigilance-Awareness-Week-2025-%281%29",
+        "destination": "/departments/faculty-of-technology",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/faculty_of_education",
+        "destination": "/departments/faculty-of-education",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/pre_arrival_guidelines",
+        "destination": "/internal-quality-assurance-cell",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/scholarship",
+        "destination": "/scholarships",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/guidelines_visa_fro_frro",
+        "destination": "/internal-quality-assurance-cell",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/faculty_research_post",
+        "destination": "/internal-quality-assurance-cell",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/governing-body",
+        "destination": "/internal-quality-assurance-cell",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/prochancellors",
+        "destination": "/pro-chancellor",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/placement_cell",
+        "destination": "/training-and-placements",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/placements",
+        "destination": "/training-and-placements",
+        "permanent": true
+    },
+    {
+        "source": "/research-integrity-ethics-policy",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/research-advisory-committee",
+        "destination": "/brochure/research-advisory-committee.pdf",
+        "permanent": true
+    },
+    {
+        "source": "/overview",
+        "destination": "/",
+        "permanent": true
+    },
+    {
+        "source": "/Executive-Development",
+        "destination": "/executive-development-program",
+        "permanent": true
+    },
+    {
+        "source": "/ICETSD2025",
+        "destination": "/news-and-events/icetsd-2025",
+        "permanent": true
+    },
+    {
+        "source": "/other_offices",
+        "destination": "/contact-us",
+        "permanent": true
+    },
+    {
+        "source": "/seminar-rooms",
+        "destination": "/academic-facilities",
+        "permanent": true
+    },
+    {
+        "source": "/annual-report/ipr-cell",
+        "destination": "/ipr-cell",
+        "permanent": true
+    },
+    {
+        "source": "/admission-policy",
+        "destination": "/admission-procedure",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Pharmacy/research-integrity-ethics-policy",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/Details-Of-Currently-Enrolled-Ph.d.-Scholars-And-Details-Of-Supervisor",
+        "destination": "/phd",
+        "permanent": true
+    },
+    {
+        "source": "/Fellowship%20Scholarship%20Policy%20for%20Ph.D.%20Scholars",
+        "destination": "/phd",
+        "permanent": true
+    },
+    {
+        "source": "/Best%20Practices%20&%20Process%20Improvement",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/Research%20Advisory%20Committee%20And%20Its%20Functions",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/research-policy",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/ku/national-fee",
+        "destination": "/ku-fees",
+        "permanent": true
+    },
+    {
+        "source": "/constitution%20of%20ethics%20board%20for%20maintaining%20research%20integrity",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/confrence-2023-24/Ku-Ref-Citation",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/confrence-2023-24/research-integrity-ethics-policy",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/IQAC%20Initiative",
+        "destination": "/internal-quality-assurance-cell",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Information-and-Technology/Scheme-and-Syllabus",
+        "destination": "/departments/faculty-of-information-technology",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Science/research-methodology-syllabus",
+        "destination": "/departments/faculty-of-science",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Pharmacy/plagiarism-policy",
+        "destination": "/departments/faculty-of-pharmacy",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Science/plagiarism-policy",
+        "destination": "/departments/faculty-of-science",
+        "permanent": true
+    },
+    {
+        "source": "/DSW/student-services",
+        "destination": "/student-support",
+        "permanent": true
+    },
+    {
+        "source": "/DSW/student-services",
+        "destination": "/student-support",
+        "permanent": true
+    },
+    {
+        "source": "/Conference2024-25/research-integrity-ethics-policy",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/Conference2024-25/research-consultancy-ipr-policy",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Science/Ku-Ref-Citation",
+        "destination": "/departments/faculty-of-science",
+        "permanent": true
+    },
+    {
+        "source": "/Conference2024-25/software-used-for-plagiarism",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/ku-ncame-2019",
+        "destination": "/internal-quality-assurance-cell",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Pharmacy/research-methodology-syllabus",
+        "destination": "/departments/faculty-of-pharmacy",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Pharmacy/research-consultancy-ipr-policy",
+        "destination": "/departments/faculty-of-pharmacy",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Science/software-used-for-plagiarism",
+        "destination": "/departments/faculty-of-science",
+        "permanent": true
+    },
+    {
+        "source": "/Sustainable-Initiatives/research-advisory-committee",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Science/research-advisory-committee",
+        "destination": "/departments/faculty-of-science",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/leavepolicie",
+        "destination": "/internal-quality-assurance-cell",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Science/ethics-committee-constitution",
+        "destination": "/departments/faculty-of-science",
+        "permanent": true
+    },
+    {
+        "source": "/uba/ipr-cell",
+        "destination": "/ipr-cell",
+        "permanent": true
+    },
+    {
+        "source": "/research/Departmental%20Academic%20Integrity%20Panel%20And%20Its%20Functions",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/PhD-Ordinance/Ku-Ref-Citation",
+        "destination": "/phd",
+        "permanent": true
+    },
+    {
+        "source": "/other-committees/research-integrity-ethics-policy",
+        "destination": "/other-committees",
+        "permanent": true
+    },
+    {
+        "source": "/internshipprogram/research-methodology-syllabus",
+        "destination": "/training-and-placements",
+        "permanent": true
+    },
+    {
+        "source": "/film-making-workshop/plagiarism-policy",
+        "destination": "/courses/bachelor-of-arts-in-film-making",
+        "permanent": true
+    },
+    {
+        "source": "/placement/research-methodology-syllabus",
+        "destination": "/training-and-placements",
+        "permanent": true
+    },
+    {
+        "source": "/research/details%20of%20approved%20supervisor%20and%20registered%20scholars%20in%20the%20university",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/botany/research-methodology-syllabus",
+        "destination": "/courses/bachelor-of-science-zoology-botany-chemistry",
+        "permanent": true
+    },
+    {
+        "source": "/DSW/student-welfare-services",
+        "destination": "/student-welfare",
+        "permanent": true
+    },
+    {
+        "source": "/PhD-Ordinance/research-methodology-syllabus",
+        "destination": "/phd",
+        "permanent": true
+    },
+    {
+        "source": "/research/Policy%20on%20Grievance%20Redress%20Mechanism%20for%20Scholars",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/Sustainable-Initiatives/research-consultancy-ipr-policy",
+        "destination": "/sustainability",
+        "permanent": true
+    },
+    {
+        "source": "/wlcs22/ipr-cell",
+        "destination": "/ipr-cell",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Science/seed-money",
+        "destination": "/departments/faculty-of-science",
+        "permanent": true
+    },
+    {
+        "source": "/PhD-Ordinance/software-used-for-plagiarism",
+        "destination": "/phd",
+        "permanent": true
+    },
+    {
+        "source": "/seminar/Ku-Ref-Citation",
+        "destination": "/conferences-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/seminar/Ku-Ref-Citation",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/film-making-workshop/software-used-for-plagiarism",
+        "destination": "/courses/bachelor-of-arts-in-film-making",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/ph_d_admissionstatus",
+        "destination": "/phd",
+        "permanent": true
+    },
+    {
+        "source": "/internshipprogram/research-integrity-ethics-policy",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/Faculty-of-Science/research-integrity-ethics-policy",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/faculty_of_law",
+        "destination": "/departments/faculty-of-law",
+        "permanent": true
+    },
+    {
+        "source": "/seminar/research-methodology-syllabus",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/PhD-Ordinance/research-advisory-committee",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/iqac/vision_and_mission",
+        "destination": "/internal-quality-assurance-cell",
+        "permanent": true
+    },
+    {
+        "source": "/PhD-Ordinance/research-consultancy-ipr-policy",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/other-committees/monthly_report",
+        "destination": "/other-committees",
+        "permanent": true
+    },
+    {
+        "source": "/PhD-Ordinance/research-integrity-ethics-policy",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/confrence-2022-23/research-methodology-syllabus",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/other-committees/invitations_greetings",
+        "destination": "/other-committees",
+        "permanent": true
+    },
+    {
+        "source": "/physics-45-days-internship/research-consultancy-ipr-policy",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/physics-45-days-internship/research-methodology-syllabus",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/physics-45-days-internship/overview",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/physics-45-days-internship/ethics-committee-constitution",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/physics-45-days-internship/research-integrity-ethics-policy",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/seminarondesigncourses/research-methodology-syllabus",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/film-making-workshop/research-integrity-ethics-policy",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/seminarondesigncourses/software-used-for-plagiarism",
+        "destination": "/conferences-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/ciftrainingprogram/research-methodology-syllabus",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/icicmce2022/research-integrity-ethics-policy",
+        "destination": "/research",
+        "permanent": true
+    },
+    {
+        "source": "/wp/event",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/ku-national-20201",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/engineering_computer_conf/Ku-Ref-Citation",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/biotech-tools-techniques/software-used-for-plagiarism",
+        "destination": "/courses/bachelor-of-science-in-biotechnology",
+        "permanent": true
+    },
+    {
+        "source": "/ncriet2022/plagiarism-policy",
+        "destination": "/news-and-events",
+        "permanent": true
+    },
+    {
+        "source": "/KAL-MAT-2025-26",
+        "destination": "/kalmat",
+        "permanent": true
+    },
+    {
+        "source": "/sustainability/sdg-2-report",
+        "destination": "/sustainability/sdg-2",
+        "permanent": true
+    },
+    {
+        "source": "/sustainability/sdg-3-report",
+        "destination": "/sustainability/sdg-3",
+        "permanent": true
+    },
+    {
+        "source": "/sustainability/sdg-4-report",
+        "destination": "/sustainability/sdg-4",
+        "permanent": true
+    },
+    {
+        "source": "/sustainability/sdg-8-report",
+        "destination": "/sustainability/sdg-8",
+        "permanent": true
+    },
+    {
+        "source": "/sustainability/sdg-17-report",
+        "destination": "/sustainability/sdg-17",
+        "permanent": true
+    }
+]

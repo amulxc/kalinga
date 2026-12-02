@@ -187,6 +187,72 @@ const defaultTab2Gallery = [
   },
 ];
 
+// Upcoming Masterclasses 2026-27 (each item carries its own popup `details`)
+const defaultUpcomingActivities = [
+  {
+    id: 'u1',
+    imageSrc: "https://cdn.kalingauniversity.ac.in/ctcd/upcoming-27/images-1.jpg",
+    imageAlt: "Operational Excellence With Six Sigma",
+    title: "Operational Excellence With Six Sigma",
+    description: "Resource Person: Mr. Subodh Jain",
+    buttonText: "Read More",
+    date: "August 2026",
+    details: {
+      title: "Operational Excellence With Six Sigma",
+      date: "18.08.2026 to 20.08.2026",
+      time: "09:30 A.M. – 04:30 P.M.",
+      venue: "Vimtara, Shanti Nagar, Raipur, Chhattisgarh",
+      mode: "Offline",
+      resourcePerson: "Mr. Subodh Jain",
+      fee: "INR 7,500/-",
+      whoCanAttend: "Manufacturing, Energy, Mining, Healthcare, and Service Industries",
+      pdfUrl: "https://cdn.kalingauniversity.ac.in/ctcd/Operational-Excellence-with-Six-Sigma.pdf",
+    },
+  },
+  // No `details` on the entries below - photos and full details to be added later,
+  // so these render without a Read More button / popup.
+  {
+    id: 'u2',
+    imageSrc: "https://cdn.kalingauniversity.ac.in/ctcd/upcoming-27/images-2.jpg",
+    imageAlt: "AI-Powered HR Professional - The Future of HR in an AI-Enabled Workplace",
+    title: "AI-Powered HR Professional - The Future of HR in an AI-Enabled Workplace",
+    description: "",
+    date: "October 2026",
+  },
+  {
+    id: 'u3',
+    imageSrc: "https://cdn.kalingauniversity.ac.in/ctcd/upcoming-27/images-3.jpg",
+    imageAlt: "Resilient Leadership in High-Performance Workplaces",
+    title: "Resilient Leadership in High-Performance Workplaces",
+    description: "",
+    date: "December 2026",
+  },
+  {
+    id: 'u4',
+    imageSrc: "https://cdn.kalingauniversity.ac.in/ctcd/upcoming-27/images-4.jpg",
+    imageAlt: "Future Skills 2030 / Skills for Industry 5.0",
+    title: "Future Skills 2030 / Skills for Industry 5.0",
+    description: "",
+    date: "February 2027",
+  },
+  {
+    id: 'u5',
+    imageSrc: "https://cdn.kalingauniversity.ac.in/ctcd/upcoming-27/images-5.jpg",
+    imageAlt: "Business Analytics Tools: Making Technology Work For You",
+    title: "Business Analytics Tools: Making Technology Work For You",
+    description: "",
+    date: "April 2027",
+  },
+  {
+    id: 'u6',
+    imageSrc: "https://cdn.kalingauniversity.ac.in/ctcd/upcoming-27/images-6.jpg",
+    imageAlt: "Strategic HR: From Support Function To Business Driver",
+    title: "Strategic HR: From Support Function To Business Driver",
+    description: "",
+    date: "June 2027",
+  },
+];
+
 // Annual Masterclass Calendar Data 2025-26
 const masterclassCalendar = [
   {
@@ -324,6 +390,59 @@ const masterclassDetails = {
   }
 };
 
+// Slider navigation arrows (shared by the masterclass carousels)
+const SliderNavButtons = ({ prevRef, nextRef, className = "" }) => (
+  <div className={`flex justify-center items-center gap-3 mt-8 ${className}`}>
+    <button
+      ref={prevRef}
+      type="button"
+      aria-label="Previous slide"
+      className="student-activities-swiper-button-prev w-12 h-12 rounded-lg bg-[var(--button-red)] hover:bg-[#A2A2A2] flex items-center justify-center hover:opacity-90 transition-opacity shadow-md"
+    >
+      <svg
+        width="25"
+        height="25"
+        viewBox="0 0 16 16"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="text-white transition-colors"
+      >
+        <path
+          d="M10 12L6 8L10 4"
+          stroke="currentColor"
+          strokeWidth="1"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </button>
+
+    <button
+      ref={nextRef}
+      type="button"
+      aria-label="Next slide"
+      className="student-activities-swiper-button-next w-12 h-12 rounded-lg bg-[var(--button-red)] hover:bg-[#A2A2A2] flex items-center justify-center hover:opacity-90 transition-opacity shadow-md"
+    >
+      <svg
+        width="25"
+        height="25"
+        viewBox="0 0 16 16"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="text-white transition-colors"
+      >
+        <path
+          d="M6 4L10 8L6 12"
+          stroke="currentColor"
+          strokeWidth="1"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </button>
+  </div>
+);
+
 export default function MasterClassTab({
   tab1Activities = defaultTab1Activities,
   tab1Gallery = defaultTab1Gallery,
@@ -332,6 +451,11 @@ export default function MasterClassTab({
   tab2Gallery = defaultTab2Gallery,
   tab2GalleryTitle = "Annual Masterclass Calendar 2025-26 Glimpse",
   tab2GalleryclassName = "",
+  showTab1Gallery = true,
+  showTab2Gallery = true,
+  showUpcomingTab = false,
+  upcomingActivities = defaultUpcomingActivities,
+  upcomingTabLabel = "Upcoming Masterclasses 2026-27",
 }) {
   const [activeTab, setActiveTab] = useState('tab1');
   const [showCalendar, setShowCalendar] = useState(false);
@@ -342,6 +466,9 @@ export default function MasterClassTab({
   const mobilePrevRef = useRef(null);
   const mobileNextRef = useRef(null);
   const mobileSwiperRef = useRef(null);
+  const upcomingPrevRef = useRef(null);
+  const upcomingNextRef = useRef(null);
+  const upcomingSwiperRef = useRef(null);
 
   // Ensure we use defaults if null/undefined/empty arrays are passed
   const activities1 = (tab1Activities && tab1Activities.length > 0) ? tab1Activities : defaultTab1Activities;
@@ -351,10 +478,10 @@ export default function MasterClassTab({
 
   const showAsSlider = activities1 && activities1.length > 3;
 
-  const bindNavigation = (swiperInstance) => {
-    if (!swiperInstance || !prevRef.current || !nextRef.current) return;
-    swiperInstance.params.navigation.prevEl = prevRef.current;
-    swiperInstance.params.navigation.nextEl = nextRef.current;
+  const bindNav = (swiperInstance, pRef, nRef) => {
+    if (!swiperInstance || !pRef.current || !nRef.current) return;
+    swiperInstance.params.navigation.prevEl = pRef.current;
+    swiperInstance.params.navigation.nextEl = nRef.current;
     if (swiperInstance.navigation) {
       swiperInstance.navigation.destroy();
       swiperInstance.navigation.init();
@@ -362,15 +489,20 @@ export default function MasterClassTab({
     }
   };
 
+  const bindNavigation = (swiperInstance) => bindNav(swiperInstance, prevRef, nextRef);
+
   useEffect(() => {
     if (swiperRef.current) {
       bindNavigation(swiperRef.current);
     }
   }, [activities1]);
 
+  const upcoming = (upcomingActivities && upcomingActivities.length > 0) ? upcomingActivities : defaultUpcomingActivities;
+
   const tabs = [
     { id: 'tab1', label: 'Our Successful Masterclasses 2024-25' },
     { id: 'tab2', label: 'Annual Masterclass Calendar 2025-26' },
+    ...(showUpcomingTab ? [{ id: 'tab3', label: upcomingTabLabel }] : []),
   ];
 
   return (
@@ -450,10 +582,7 @@ export default function MasterClassTab({
                           modules={[Navigation, Autoplay]}
                           spaceBetween={24}
                           slidesPerView={1.2}
-                          autoplay={{
-                            delay: 3000,
-                            disableOnInteraction: false,
-                          }}
+                          autoplay={false}
                           loop={true}
                           breakpoints={{
                             768: {
@@ -493,10 +622,7 @@ export default function MasterClassTab({
                               modules={[Navigation, Autoplay]}
                               spaceBetween={24}
                               slidesPerView={1}
-                              autoplay={{
-                                delay: 3000,
-                                disableOnInteraction: false,
-                              }}
+                              autoplay={false}
                               loop={activities1.length > 1}
                               navigation={{
                                 prevEl: mobilePrevRef.current,
@@ -549,18 +675,33 @@ export default function MasterClassTab({
                           </div>
                         </>
                       )}
+
+                      {/* Slider arrows */}
+                      {showAsSlider ? (
+                        <SliderNavButtons prevRef={prevRef} nextRef={nextRef} />
+                      ) : (
+                        activities1.length > 1 && (
+                          <SliderNavButtons
+                            prevRef={mobilePrevRef}
+                            nextRef={mobileNextRef}
+                            className="md:hidden"
+                          />
+                        )
+                      )}
                     </div>
                   );
                 })()}
               </div>
-              <Gallery
-                title={tab1GalleryTitle}
-                images={gallery1}
-                backgroundColor="bg-white"
-                paddingClassName="py-0"
-                titleClassName="font-plus-jakarta-sans text-lg font-medium sm:text-xl md:text-2xl mb-6 sm:mb-8 md:mb-10 mt-5 text-[var(--foreground)] text-center"
-                forceSliderOnMobile={true}
-              />
+              {showTab1Gallery && (
+                <Gallery
+                  title={tab1GalleryTitle}
+                  images={gallery1}
+                  backgroundColor="bg-white"
+                  paddingClassName="py-0"
+                  titleClassName="font-plus-jakarta-sans text-lg font-medium sm:text-xl md:text-2xl mb-6 sm:mb-8 md:mb-10 mt-5 text-[var(--foreground)] text-center"
+                  forceSliderOnMobile={true}
+                />
+              )}
             </>
           )}
           {activeTab === 'tab2' && (
@@ -581,15 +722,18 @@ export default function MasterClassTab({
                 activities={activities2}
                 paddingClassName="py-0"
                 cardHeightClass="h-max"
+                autoplay={false}
               />
-              <Gallery
-                title={tab2GalleryTitle}
-                images={gallery2}
-                backgroundColor="bg-white"
-                paddingClassName={`py-0 ${tab2GalleryclassName}`}
-                titleClassName="font-plus-jakarta-sans text-lg font-medium sm:text-xl md:text-2xl mb-6 sm:mb-8 md:mb-10 text-[var(--foreground)] text-center mt-10"
-                forceSliderOnMobile={true}
-              />
+              {showTab2Gallery && (
+                <Gallery
+                  title={tab2GalleryTitle}
+                  images={gallery2}
+                  backgroundColor="bg-white"
+                  paddingClassName={`py-0 ${tab2GalleryclassName}`}
+                  titleClassName="font-plus-jakarta-sans text-lg font-medium sm:text-xl md:text-2xl mb-6 sm:mb-8 md:mb-10 text-[var(--foreground)] text-center mt-10"
+                  forceSliderOnMobile={true}
+                />
+              )}
 
               {/* Calendar Modal */}
               {showCalendar && (
@@ -655,6 +799,87 @@ export default function MasterClassTab({
               )}
             </>
           )}
+          {activeTab === 'tab3' && (
+            <div className="container mx-auto px-2 mt-5">
+              <Swiper
+                modules={[Navigation, Autoplay]}
+                spaceBetween={24}
+                slidesPerView={1.2}
+                autoplay={false}
+                loop={upcoming.length > 3}
+                breakpoints={{
+                  768: {
+                    slidesPerView: 3,
+                    spaceBetween: 32,
+                  },
+                }}
+                navigation={{
+                  prevEl: upcomingPrevRef.current,
+                  nextEl: upcomingNextRef.current,
+                }}
+                onBeforeInit={(swiper) => {
+                  swiper.params.navigation.prevEl = upcomingPrevRef.current;
+                  swiper.params.navigation.nextEl = upcomingNextRef.current;
+                }}
+                onSwiper={(swiper) => {
+                  upcomingSwiperRef.current = swiper;
+                  setTimeout(() => bindNav(swiper, upcomingPrevRef, upcomingNextRef), 0);
+                }}
+                onInit={(swiper) => {
+                  swiper.navigation.init();
+                  swiper.navigation.update();
+                }}
+                className="student-activities-swiper [&_.swiper-wrapper]:!flex [&_.swiper-wrapper]:items-stretch [&_.swiper-slide]:!h-auto [&_.swiper-slide]:!flex"
+              >
+                {upcoming.map((activity) => (
+                  <SwiperSlide key={activity.id}>
+                    <div className="bg-[var(--light-gray)] rounded-lg p-5 flex flex-col h-full w-full">
+                      <div className="relative w-full h-[250px]">
+                        <Image
+                          src={activity.imageSrc}
+                          alt={activity.imageAlt}
+                          fill
+                          className="rounded-lg object-cover"
+                        />
+                        {activity.date && (
+                          <div className="absolute bottom-3 right-3 bg-[var(--dark-orange-red-light)] px-3 py-1.5 rounded text-[#000] text-[11px] font-medium z-10">
+                            {activity.date}
+                          </div>
+                        )}
+                      </div>
+                      <h3 className="text-left text-lg mt-5 mb-2 leading-normal">
+                        {activity.title}
+                      </h3>
+                      <div className="text-left flex-grow text-neutral-800">
+                        <p className="m-0 text-sm">{activity.description}</p>
+                      </div>
+                      {activity.details && (
+                        <div className="mt-4">
+                          <GlobalArrowButton
+                            onClick={() => setSelectedMasterclass(activity.details)}
+                            className="w-fit !bg-[var(--light-gray)] !shadow-none hover:!shadow-none gap-3 !px-0"
+                            textClassName="!text-[var(--button-red)] !px-0"
+                            arrowClassName="p-[3px] !px-1 mr-2 !py-1 !bg-[var(--button-red)]"
+                            arrowIconClassName="!text-white"
+                          >
+                            {activity.buttonText || 'Read More'}
+                          </GlobalArrowButton>
+                        </div>
+                      )}
+                    </div>
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+
+              {/* Slider arrows */}
+              {upcoming.length > 1 && (
+                <SliderNavButtons
+                  prevRef={upcomingPrevRef}
+                  nextRef={upcomingNextRef}
+                />
+              )}
+            </div>
+          )}
         </div>
       </div>
 
@@ -684,14 +909,42 @@ export default function MasterClassTab({
               </h2>
 
               <div className="space-y-4 mb-6">
-                <div>
-                  <span className="font-semibold text-gray-700">Date: </span>
-                  <span className="text-gray-600">{selectedMasterclass.date}</span>
-                </div>
-                <div>
-                  <span className="font-semibold text-gray-700">Resource Person: </span>
-                  <span className="text-gray-600">{selectedMasterclass.resourcePerson}</span>
-                </div>
+                {selectedMasterclass.date && (
+                  <div>
+                    <span className="font-semibold text-gray-700">Date: </span>
+                    <span className="text-gray-600">{selectedMasterclass.date}</span>
+                  </div>
+                )}
+                {selectedMasterclass.time && (
+                  <div>
+                    <span className="font-semibold text-gray-700">Time: </span>
+                    <span className="text-gray-600">{selectedMasterclass.time}</span>
+                  </div>
+                )}
+                {selectedMasterclass.venue && (
+                  <div>
+                    <span className="font-semibold text-gray-700">Venue: </span>
+                    <span className="text-gray-600">{selectedMasterclass.venue}</span>
+                  </div>
+                )}
+                {selectedMasterclass.mode && (
+                  <div>
+                    <span className="font-semibold text-gray-700">Mode: </span>
+                    <span className="text-gray-600">{selectedMasterclass.mode}</span>
+                  </div>
+                )}
+                {selectedMasterclass.resourcePerson && (
+                  <div>
+                    <span className="font-semibold text-gray-700">Resource Person: </span>
+                    <span className="text-gray-600">{selectedMasterclass.resourcePerson}</span>
+                  </div>
+                )}
+                {selectedMasterclass.fee && (
+                  <div>
+                    <span className="font-semibold text-gray-700">Fee: </span>
+                    <span className="text-gray-600">{selectedMasterclass.fee}</span>
+                  </div>
+                )}
                 {selectedMasterclass.pdfUrl && (
                   <div>
                     <a
@@ -706,22 +959,30 @@ export default function MasterClassTab({
                 )}
               </div>
 
-              <div className="mb-6">
-                <h3 className="text-xl font-bold text-[var(--foreground)] mb-3">Key Deliverables:</h3>
-                <ul className="space-y-2 text-gray-700 list-none">
-                  {selectedMasterclass.keyDeliverables.map((item, index) => (
-                    <li key={index} className="flex items-start">
-                      <span className="mr-2">➤</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {selectedMasterclass.keyDeliverables && selectedMasterclass.keyDeliverables.length > 0 && (
+                <div className="mb-6">
+                  <h3 className="text-xl font-bold text-[var(--foreground)] mb-3">Key Deliverables:</h3>
+                  <ul className="space-y-2 text-gray-700 list-none">
+                    {selectedMasterclass.keyDeliverables.map((item, index) => (
+                      <li key={index} className="flex items-start">
+                        <span className="mr-2">➤</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
-              <div>
-                <h3 className="text-xl font-bold text-[var(--foreground)] mb-3">Who Attended?</h3>
-                <p className="text-gray-700">{selectedMasterclass.whoAttended}</p>
-              </div>
+              {(selectedMasterclass.whoCanAttend || selectedMasterclass.whoAttended) && (
+                <div>
+                  <h3 className="text-xl font-bold text-[var(--foreground)] mb-3">
+                    {selectedMasterclass.whoCanAttend ? "Who Can Attend?" : "Who Attended?"}
+                  </h3>
+                  <p className="text-gray-700">
+                    {selectedMasterclass.whoCanAttend || selectedMasterclass.whoAttended}
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>

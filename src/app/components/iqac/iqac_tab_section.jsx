@@ -1,8 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { submitForm } from "../../config/api";
 import FlipbookTrigger from "../general/FlipbookTrigger";
+import ResearchSixGridButtons from "../research/research_six_grid-buttons";
+import DocumentLinks from "../sustainability/DocumentLinks";
+import { GOVERNMENT_FUNDED_PROJECTS } from "./governmentFundedProjects";
 
 // Student Feedback Form Component
 function StudentFeedbackForm({ onClose }) {
@@ -1232,6 +1235,11 @@ const IQAC_TABS = [
   { id: "naac", label: "NAAC SSR" },
   { id: "financial", label: "Financial Audited Statements" },
   { id: "feedback-form", label: "Feedback Form" },
+  { id: "https://kalingauniversity.ac.in/International-Journal-of-Research-and-Studies", label: "Univista: International Journal of Research and Studies" },
+  { id: "nba", label: "NBA" },
+  { id: "https://kalingauniversity.ac.in/nirf", label: "NIRF" },
+  { id: "annual-reports", label: "Annual Reports" },
+  { id: "government-funded-projects", label: "Government Funded Projects" }
 ];
 
 const IQAC_OBJECTIVES = [
@@ -1306,6 +1314,57 @@ const IQAC_COMMITTEE = [
 
 // IQAC Initiatives Data
 const IQAC_INITIATIVES = {
+
+  "2024-25": [
+    { sno: 1, initiative: "Lab Performance based audit", year: "2024-25" },
+    { sno: 2, initiative: "Audit of Non-teaching departments - Extended", year: "2024-25" },
+    { sno: 3, initiative: "Conduction of activities and reporting of IIC (Quarter)- Q1, Q2, Q3, Q4", year: "2024-25" },
+    { sno: 4, initiative: "NBA Accreditation - MBA Program", year: "2024-25" },
+    { sno: 5, initiative: "CSR Ranking – Law, Engineering", year: "2024-25" },
+    { sno: 6, initiative: "DST Survey (Form submitted)", year: "2024-25" },
+    { sno: 7, initiative: "MBA Program - Rating Survey 2025", year: "2024-25" },
+    { sno: 8, initiative: "Activity conducted regarding ‘CO-PO Framing, Mapping & Attainment’", year: "2024-25" },
+    { sno: 9, initiative: "Activity conducted regarding ‘Awareness Session on NBA Accreditation’", year: "2024-25" },
+    { sno: 10, initiative: "Feedbacks on ‘Academics & Infrastructure’", year: "2024-25" },
+    { sno: 11, initiative: "Started Student Feedbacks on ‘Internships’", year: "2024-25" },
+    { sno: 12, initiative: "Community Development Survey (For Farmers, SHGs, Youth & Women)", year: "2024-25" },
+    { sno: 13, initiative: "Conducted ‘Summer Camps’ at various Schools", year: "2024-25" },
+    { sno: 14, initiative: "Conducted Seminar on ‘Writing an Effective IEEE Proposal for funding’", year: "2024-25" },
+    { sno: 15, initiative: "Conducted Workshops on ‘Promoting Climate Change & Sustainability’ at adopted villages", year: "2024-25" },
+    { sno: 16, initiative: "Conducted Symposium on ‘Environmental, Social, Governance (ESG) & Sustainability Symposium’", year: "2024-25" },
+    { sno: 17, initiative: "Conducted various Hands on Training on ‘Coding, Robotics & Drone Technology’ for School & UG Level Students", year: "2024-25" },
+    { sno: 18, initiative: "Sessions on Outcome Based Education (OBE) at various institutes", year: "2024-25" },
+    { sno: 19, initiative: "Sessions on ‘Capacity Building Programme’ at various institutes", year: "2024-25" },
+    { sno: 20, initiative: "Hands on Training on ‘Exposing Rural Students To Opportunities in STEM’ for various Government School Students’", year: "2024-25" },
+    { sno: 21, initiative: "Conducted International Conference ‘3rd WCONF-2025’", year: "2024-25" },
+    { sno: 22, initiative: "Review & report on Rain Water harvesting & Drip irrigation", year: "2024-25" },
+    { sno: 23, initiative: "Academic Audit", year: "2024-25" },
+    { sno: 24, initiative: "Initiated Project/ live model exhibition for all departments", year: "2024-25" },
+    { sno: 25, initiative: "Updation of Patents to receive funds under KAPILA Scheme", year: "2024-25" },
+    { sno: 26, initiative: "Initiation towards Kalinga University Journal", year: "2024-25" },
+    { sno: 27, initiative: "Conducted Laboratory Internal Re Audit for checking compliance", year: "2024-25" },
+    { sno: 28, initiative: "Ensuring effective maintenance of department level files", year: "2024-25" },
+    { sno: 29, initiative: "Criteria wise maintenance of data and files for NAAC", year: "2024-25" },
+    { sno: 30, initiative: "Collection and maintenance of monthly data from departments", year: "2024-25" },
+    { sno: 31, initiative: "Updation / revision of various policies", year: "2024-25" },
+    { sno: 32, initiative: "Updation of Environment, Health and Saftey policy at University", year: "2024-25" },
+    { sno: 33, initiative: "Guidance and maintenance of research related data", year: "2024-25" },
+    { sno: 34, initiative: "Collection of department level club activity reports", year: "2024-25" },
+    { sno: 35, initiative: "Maintenance of University level conference proceeding with guidelines with SOP", year: "2024-25" },
+    { sno: 36, initiative: "Collection and analysis of all event feedbacks", year: "2024-25" },
+    { sno: 37, initiative: "Involved in research work and publications", year: "2024-25" },
+    { sno: 38, initiative: "Working regarding green and energy audit for the campus", year: "2024-25" },
+    { sno: 39, initiative: "Audit of e- contents", year: "2024-25" },
+    { sno: 40, initiative: "Update of Innovation related activities in IIC portal", year: "2024-25" },
+    { sno: 41, initiative: "Unnat Bharat Abhiyan", year: "2024-25" },
+    { sno: 42, initiative: "Feedback collection and analysis of conferences", year: "2024-25" },
+    { sno: 43, initiative: "Feedback collection and analysis of Campus Recruitment Training", year: "2024-25" },
+    { sno: 44, initiative: "Standardization of event report format", year: "2024-25" },
+    { sno: 45, initiative: "NEP-2020 implementation", year: "2024-25" },
+    { sno: 46, initiative: "Development of Research Ecosystem", year: "2024-25" },
+    { sno: 47, initiative: "Session on NAAC accreditation", year: "2024-25" },
+    { sno: 48, initiative: "Mentoring other HEIs towards accreditation", year: "2024-25" }
+  ],
   "2023-24": [
     { sno: 1, initiative: "Academic Audit", year: "2023-24" },
     { sno: 2, initiative: "Initiated the installation of a Biogas plant in the University", year: "2023-24" },
@@ -1421,6 +1480,8 @@ const IQAC_INITIATIVES = {
 
 // Minutes of Meeting Data
 const MINUTES_OF_MEETING = {
+  "2024-25": [],
+  "2023-24": [],
   "2022-23": [
     { title: "Minutes of Meeting (18-09-2022)", url: "https://cdn.kalingauniversity.ac.in/IQAC/18-09-2022-mom.pdf" },
   ],
@@ -1441,8 +1502,32 @@ const MINUTES_OF_MEETING = {
   ],
 };
 
+const nba = {
+  "SAR": [
+    { id: 1, text: "SAR", href: "https://cdn.kalingauniversity.ac.in/IQAC/nba/final-sar.pdf", useSlider: true, limitPages: 0, lockAfterInitialPages: true },
+  ],
+  "Student Details": [
+    { id: 2, text: "Student Details - 2025-26", href: "https://cdn.kalingauniversity.ac.in/IQAC/documents.pdf", useSlider: true, limitPages: 0, lockAfterInitialPages: true },
+    { id: 3, text: "Student Details - 2024-25", href: "https://cdn.kalingauniversity.ac.in/IQAC/documents.pdf", useSlider: true, limitPages: 0, lockAfterInitialPages: true },
+    { id: 4, text: "Student Details - 2023-24", href: "https://cdn.kalingauniversity.ac.in/IQAC/documents.pdf", useSlider: true, limitPages: 0, lockAfterInitialPages: true },
+    { id: 5, text: "Student Details - 2022-23", href: "https://cdn.kalingauniversity.ac.in/IQAC/documents.pdf", useSlider: true, limitPages: 0, lockAfterInitialPages: true },
+  ],
+  "Faculty Details": [
+    { id: 6, text: "Faculty Details - 2022-23", href: "https://cdn.kalingauniversity.ac.in/IQAC/documents.pdf", useSlider: true, limitPages: 0, lockAfterInitialPages: true },
+    { id: 7, text: "Faculty Details - 2023-24", href: "https://cdn.kalingauniversity.ac.in/IQAC/documents.pdf", useSlider: true, limitPages: 0, lockAfterInitialPages: true },
+    { id: 8, text: "Faculty Details - 2024-25", href: "https://cdn.kalingauniversity.ac.in/IQAC/documents.pdf", useSlider: true, limitPages: 0, lockAfterInitialPages: true },
+    { id: 9, text: "Faculty Details - 2025-26", href: "https://cdn.kalingauniversity.ac.in/IQAC/documents.pdf", useSlider: true, limitPages: 0, lockAfterInitialPages: true },
+  ],
+  "Placement Details": [
+    { id: 10, text: "Placement Details - 2021-22", href: "https://cdn.kalingauniversity.ac.in/IQAC/documents.pdf", useSlider: true, limitPages: 0, lockAfterInitialPages: true },
+    { id: 11, text: "Placement Details - 2022-23", href: "https://cdn.kalingauniversity.ac.in/IQAC/documents.pdf", useSlider: true, limitPages: 0, lockAfterInitialPages: true },
+    { id: 12, text: "Placement Details - 2023-24", href: "https://cdn.kalingauniversity.ac.in/IQAC/documents.pdf", useSlider: true, limitPages: 0, lockAfterInitialPages: true },
+  ],
+};
+
 // Feedback Analysis Data
 const FEEDBACK_ANALYSIS = {
+  "2024-25": [],
   "2023-24": [
     { title: "Students Feedback Report 2023-2024", url: "https://cdn.kalingauniversity.ac.in/IQAC/Students+Feedback+Report-2023-2024.pdf" },
     { title: "Faculty Feedback 2023-2024", url: "https://cdn.kalingauniversity.ac.in/IQAC/Faculty+Feedback-2023-2024.pdf" },
@@ -1505,6 +1590,22 @@ const FEEDBACK_ANALYSIS = {
   ],
 };
 
+// Annual Reports Data (same documents as the SDG Cell annual reports on /sustainability)
+const ANNUAL_REPORTS = [
+  { label: "Annual Report 2025–26", pdfUrl: "/annual-reports/annual-report-2025-26.pdf" },
+  { label: "Annual Report 2024–25", pdfUrl: "https://cdn.kalingauniversity.ac.in/annual-reports/Annual_Report_2024-2025.pdf" },
+  { label: "Annual Report 2023–24", pdfUrl: "https://cdn.kalingauniversity.ac.in/annual-reports/Annual_Report_2023-2024.pdf" },
+  { label: "Annual Report 2022–23", pdfUrl: "https://cdn.kalingauniversity.ac.in/annual-reports/Annual+Report+2022-23+.pdf" },
+];
+
+const formatINR = (amount) => `₹${amount.toLocaleString("en-IN")}`;
+
+const FINANCIAL_STATEMENTS = [
+  { id: 1, text: "Financial Audited Statements 2024-25", href: "https://cdn.kalingauniversity.ac.in/IQAC/statments-2024-25.pdf", useSlider: true, limitPages: 0, lockAfterInitialPages: true },
+  { id: 2, text: "Financial Audited Statements 2023-24", href: "https://cdn.kalingauniversity.ac.in/IQAC/statments-2023-24.pdf", useSlider: true, limitPages: 0, lockAfterInitialPages: true },
+  { id: 3, text: "Financial Audited Statements 2022-23", href: "https://cdn.kalingauniversity.ac.in/IQAC/statments-2022-23.pdf", useSlider: true, limitPages: 0, lockAfterInitialPages: true },
+];
+
 // Strategic Plan Content
 const STRATEGIC_PLAN_CONTENT = `Kalinga University promotes knowledge development through innovation & research, hands-on learning, and student startups. It provides a platform for students to experiment, work on real-world projects, and bring their innovative ideas. It has also established an incubation centre to support and transform the brilliant startup ideas of young students into successful businesses.
 
@@ -1515,7 +1616,8 @@ These initiatives prove the University's commitment to expanding its horizons an
 export default function IqacTabSection() {
   const [activeTab, setActiveTab] = useState("initiatives");
   const [expandedYears, setExpandedYears] = useState({
-    "2023-24": true,
+    "2024-25": true,
+    "2023-24": false,
     "2022-23": false,
     "2021-22": false,
     "2020-21": false,
@@ -1528,45 +1630,111 @@ export default function IqacTabSection() {
   });
   const [activeFeedbackModal, setActiveFeedbackModal] = useState(null);
 
+  useEffect(() => {
+    const handleHash = () => {
+      if (typeof window !== 'undefined' && window.location.hash) {
+        const hash = window.location.hash.replace('#', '');
+        if (hash.endsWith('-iqac')) {
+          const tabId = hash.replace('-iqac', '');
+          // Check if tabId exists in IQAC_TABS
+          const tabExists = IQAC_TABS.some(t => t.id === tabId);
+          if (tabExists) {
+            setActiveTab(tabId);
+            setTimeout(() => {
+              const section = document.getElementById('iqac-tab-section');
+              if (section) {
+                // To account for fixed header, use a small offset
+                const headerOffset = 100;
+                const elementPosition = section.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                window.scrollTo({
+                  top: offsetPosition,
+                  behavior: 'smooth'
+                });
+              }
+            }, 100);
+          }
+        } else if (hash === 'strategies-plan-deployment') {
+          setActiveTab('strategic');
+          setTimeout(() => {
+            const element = document.getElementById(hash);
+            if (element) {
+              const headerOffset = 100;
+              const elementPosition = element.getBoundingClientRect().top;
+              const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+              window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+              });
+            }
+          }, 100);
+        }
+        else if (hash === 'finanical-audited-statements') {
+          setActiveTab('financial');
+          setTimeout(() => {
+            const element = document.getElementById(hash);
+            if (element) {
+              const headerOffset = 100;
+              const elementPosition = element.getBoundingClientRect().top;
+              const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+              window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+              });
+            }
+          }, 100);
+        }
+      }
+    };
+
+    handleHash();
+    window.addEventListener('hashchange', handleHash);
+    return () => window.removeEventListener('hashchange', handleHash);
+  }, []);
+
   const handleTabClick = (tabId) => {
     setActiveTab(tabId);
   };
 
   const toggleYear = (year) => {
     setExpandedYears((prev) => {
-      // If the clicked year is already expanded, close it
+      const newState = {};
+      // Reset all existing keys to false to ensure only one can be open
+      Object.keys(prev).forEach((y) => {
+        newState[y] = false;
+      });
+
+      // If the clicked item was already expanded, we've already reset everything to false, so just return
       if (prev[year]) {
-        // Close all years
-        const newState = {};
-        Object.keys(prev).forEach((y) => {
-          newState[y] = false;
-        });
-        return newState;
-      } else {
-        // Close all years and open only the clicked year
-        const newState = {};
-        Object.keys(prev).forEach((y) => {
-          newState[y] = y === year;
-        });
         return newState;
       }
+
+      // Otherwise, expand the clicked item
+      return { ...newState, [year]: true };
     });
   };
 
   // Get available years based on active tab
   const getAvailableYears = () => {
     if (activeTab === "initiatives") {
-      return ["2023-24", "2022-23", "2021-22", "2020-21", "2019-20", "2018-19", "2017-18", "2016-17"];
+      return ["2024-25", "2023-24", "2022-23", "2021-22", "2020-21", "2019-20", "2018-19", "2017-18", "2016-17"];
     } else if (activeTab === "minutes") {
-      return ["2022-23", "2021-22", "2020-21", "2019-20", "2018-19", "2017-18", "2016-17"];
+      return ["2024-25", "2023-24", "2022-23", "2021-22", "2020-21", "2019-20", "2018-19", "2017-18", "2016-17"];
     } else if (activeTab === "feedback") {
-      return ["2023-24", "2022-23", "2021-22", "2020-21", "2019-20", "2018-19", "2017-18", "2016-17", "2015-16", "2014-15"];
+      return ["2024-25", "2023-24", "2022-23", "2021-22", "2020-21", "2019-20", "2018-19", "2017-18", "2016-17", "2015-16", "2014-15"];
+    } else if (activeTab === "government-funded-projects") {
+      return Object.keys(GOVERNMENT_FUNDED_PROJECTS).sort((a, b) => b.localeCompare(a));
     }
     return [];
   };
 
+
+
   return (
-    <section className="w-full py-4 px-2">
+    <section className="w-full py-4 px-2 scroll-mt-24" id="iqac-tab-section">
       <style jsx>{`
         .scrollbar-hide::-webkit-scrollbar {
           display: none;
@@ -1584,19 +1752,37 @@ export default function IqacTabSection() {
               <nav className="flex flex-row lg:flex-col gap-2 overflow-x-auto lg:overflow-x-visible pb-2 lg:pb-0 scrollbar-hide">
                 {IQAC_TABS.map((tab) => {
                   const isActive = activeTab === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      onClick={() => handleTabClick(tab.id)}
-                      className={`
+                  const isExternal = tab.id.startsWith("http");
+                  const className = `
                         flex-shrink-0 lg:w-full text-left px-4 py-5 rounded-[8px] 
                         font-plus-jakarta-sans text-sm md:text-base font-semibold
                         transition-all duration-200
-                        ${isActive
-                          ? "bg-[var(--button-red)] text-white font-semibold"
-                          : "bg-[var(--lite-sand)] text-[var(--foreground)] hover:opacity-90"
-                        }
-                      `}
+                        ${isActive && !isExternal
+                      ? "bg-[var(--button-red)] text-white font-semibold"
+                      : "bg-[var(--lite-sand)] text-[var(--foreground)] hover:opacity-90"
+                    }
+                      `;
+
+                  if (isExternal) {
+                    return (
+                      <a
+                        key={tab.id}
+                        href={tab.id}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={className}
+                      >
+                        {tab.label}
+                      </a>
+                    );
+                  }
+
+                  return (
+                    <button
+                      key={tab.id}
+                      id={`${tab.id}-iqac`}
+                      onClick={() => handleTabClick(tab.id)}
+                      className={className}
                     >
                       {tab.label}
                     </button>
@@ -1609,6 +1795,18 @@ export default function IqacTabSection() {
           {/* Content Area - White Background */}
           <div className="flex-1 w-full">
             <div className="rounded-[16px] bg-white p-4 md:p-5 shadow-sm h-full flex flex-col">
+              {/* Financial Audited Statements Tab */}
+              {activeTab?.trim().toLowerCase() === "financial" && (
+                <div className="flex-1" id="finanical-audited-statements">
+                  <h2 className="font-plus-jakarta-sans text-xl md:text-3xl text-[var(--foreground)] mb-6 text-center mt-3">
+                    Financial Audited Statements
+                  </h2>
+                  <ResearchSixGridButtons
+                    buttons={FINANCIAL_STATEMENTS}
+                    noSection={true}
+                  />
+                </div>
+              )}
               {/* Objectives Tab */}
               {activeTab === "objectives" && (
                 <div className="flex-1">
@@ -1893,7 +2091,7 @@ export default function IqacTabSection() {
 
               {/* Strategic Plan Tab */}
               {activeTab === "strategic" && (
-                <div className="flex-1">
+                <div className="flex-1" id="strategies-plan-deployment">
                   <h2 className="font-plus-jakarta-sans text-xl md:text-3xl text-[var(--foreground)] mb-4 text-center mt-3">
                     Strategic Plan & Deployment
                   </h2>
@@ -1920,7 +2118,7 @@ export default function IqacTabSection() {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                       {/* 2025-2029 Plan */}
                       <a
-                        href="https://cdn.kalingauniversity.ac.in/IQAC/Perspective+Cum+Strategic+Plan+for+2025-2029.pdf"
+                        href="/iqac/strategic-plan/Strategic-Plan-for-2025-29.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="group bg-white border-2 border-gray-200 rounded-xl p-6 hover:border-[var(--button-red)] hover:shadow-lg transition-all duration-300"
@@ -1950,7 +2148,7 @@ export default function IqacTabSection() {
 
                       {/* 2020-2024 Plan */}
                       <a
-                        href="https://cdn.kalingauniversity.ac.in/IQAC/Perspective+Cum+Strategic+Plan+for+2020-2024.pdf"
+                        href="https://cdn.kalingauniversity.ac.in/IQAC/strategic-plan/Strategic-Plan-for-2020-24.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="group bg-white border-2 border-gray-200 rounded-xl p-6 hover:border-[var(--button-red)] hover:shadow-lg transition-all duration-300"
@@ -1980,7 +2178,7 @@ export default function IqacTabSection() {
 
                       {/* 2014-2019 Plan */}
                       <a
-                        href="https://cdn.kalingauniversity.ac.in/IQAC/Perspective+Cum+Strategic+Plan+for+2014-2019.pdf"
+                        href="https://cdn.kalingauniversity.ac.in/IQAC/strategic-plan/Strategic-Plan-for-2014-19.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="group bg-white border-2 border-gray-200 rounded-xl p-6 hover:border-[var(--button-red)] hover:shadow-lg transition-all duration-300"
@@ -2059,8 +2257,128 @@ export default function IqacTabSection() {
                 </div>
               )}
 
+              {/* NBA Tab */}
+              {activeTab === "nba" && (
+                <div className="flex-1">
+                  <h2 className="font-plus-jakarta-sans text-xl md:text-3xl text-[var(--foreground)] mb-6 text-center mt-3">
+                    NBA
+                  </h2>
+                  <div className="space-y-2 text-left">
+                    {Object.entries(nba).map(([category, items], idx) => {
+                      const isExpanded = expandedYears[category] || false;
+                      return (
+                        <div key={idx} className="border-b border-[var(--button-red)] pb-2 last:border-b-0">
+                          <button
+                            onClick={() => toggleYear(category)}
+                            className="w-full flex items-center gap-2 py-1 hover:opacity-80 transition-opacity justify-between pr-3"
+                            aria-label={`Toggle ${category}`}
+                          >
+                            <h3 className="font-plus-jakarta-sans text-sm md:text-base text-[var(--foreground)]">
+                              {category}
+                            </h3>
+                            <div className={`text-[var(--background)] bg-[var(--button-red)] rounded-sm p-3 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`}>
+                              <svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 1L6 6L11 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                              </svg>
+                            </div>
+                          </button>
+                          {isExpanded && (
+                            <div className="mt-4 mb-2">
+                              <ResearchSixGridButtons buttons={items} noSection={true} />
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Annual Reports Tab */}
+              {activeTab === "annual-reports" && (
+                <div className="flex-1">
+                  <h2 className="font-plus-jakarta-sans text-xl md:text-3xl text-[var(--foreground)] mb-6 text-center mt-3">
+                    Annual Reports
+                  </h2>
+                  <DocumentLinks documents={ANNUAL_REPORTS} columns={2} />
+                </div>
+              )}
+
+              {/* Government Funded Projects Tab */}
+              {activeTab === "government-funded-projects" && (
+                <div className="flex-1 min-w-0">
+                  <h2 className="font-plus-jakarta-sans text-xl md:text-3xl text-[var(--foreground)] mb-2 text-center mt-3">
+                    Government Funded Projects
+                  </h2>
+                  <p className="text-center text-sm md:text-base text-[var(--foreground)]/70 mb-4">
+                    Funds received from government organisations
+                  </p>
+                  <div className="space-y-2 text-left">
+                    {getAvailableYears().map((year) => {
+                      const isExpanded = expandedYears[year] || false;
+                      const projects = GOVERNMENT_FUNDED_PROJECTS[year] || [];
+                      const total = projects.reduce((sum, p) => (p.grantNote ? sum : sum + p.grant), 0);
+                      return (
+                        <div key={year} className="border-b border-[var(--button-red)] pb-2 last:border-b-0">
+                          <button
+                            onClick={() => toggleYear(year)}
+                            className="w-full flex items-center gap-2 py-1 hover:opacity-80 transition-opacity justify-between pr-3"
+                            aria-expanded={isExpanded}
+                            aria-label={`Toggle ${year}`}
+                          >
+                            <h3 className="font-plus-jakarta-sans text-sm md:text-base text-[var(--foreground)]">
+                              {year}
+                            </h3>
+                            <div className={`text-[var(--background)] bg-[var(--button-red)] rounded-sm p-3 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`}>
+                              <svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 1L6 6L11 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                              </svg>
+                            </div>
+                          </button>
+                          {isExpanded && (
+                            <div className="mt-3 mb-2 overflow-x-auto rounded-lg border border-gray-200">
+                              <table className="w-full min-w-[720px] text-left text-xs md:text-sm font-plus-jakarta-sans">
+                                <thead className="bg-[var(--dark-blue)] text-white">
+                                  <tr>
+                                    <th className="px-3 py-3 font-semibold">S. No.</th>
+                                    <th className="px-3 py-3 font-semibold">Project Title</th>
+                                    <th className="px-3 py-3 font-semibold">Principal / Co-Investigator</th>
+                                    <th className="px-3 py-3 font-semibold">Funding Agency</th>
+                                    <th className="px-3 py-3 font-semibold">Department</th>
+                                    <th className="px-3 py-3 font-semibold text-right whitespace-nowrap">Grant Received (INR)</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  {projects.map((project, idx) => (
+                                    <tr key={idx} className="border-t border-gray-200 odd:bg-white even:bg-gray-50 align-top text-[var(--foreground)]">
+                                      <td className="px-3 py-3">{idx + 1}</td>
+                                      <td className="px-3 py-3">{project.title}</td>
+                                      <td className="px-3 py-3">{project.investigator}</td>
+                                      <td className="px-3 py-3">{project.agency}</td>
+                                      <td className="px-3 py-3">{project.department}</td>
+                                      <td className="px-3 py-3 text-right whitespace-nowrap">
+                                        {formatINR(project.grant)}
+                                        {project.grantNote && <span className="block text-xs text-[var(--foreground)]/60">({project.grantNote})</span>}
+                                      </td>
+                                    </tr>
+                                  ))}
+                                  <tr className="border-t border-gray-300 bg-[var(--lite-sand)] font-semibold text-[var(--foreground)]">
+                                    <td className="px-3 py-3" colSpan={5}>Total Amount</td>
+                                    <td className="px-3 py-3 text-right whitespace-nowrap">{formatINR(total)}</td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
               {/* Placeholder content for other tabs */}
-              {!["committee", "initiatives", "minutes", "feedback", "strategic", "satisfaction", "feedback-form", "objectives", "functions", "strategies", "benefits"].includes(activeTab) && (
+              {!["committee", "initiatives", "minutes", "feedback", "strategic", "satisfaction", "feedback-form", "objectives", "functions", "strategies", "benefits", "financial", "nba", "annual-reports", "government-funded-projects"].includes(activeTab) && (
                 <div className="flex-1">
                   <h2 className="font-plus-jakarta-sans text-xl md:text-3xl text-[var(--foreground)] mb-4 text-center mt-3">
                     {IQAC_TABS.find((tab) => tab.id === activeTab)?.label}

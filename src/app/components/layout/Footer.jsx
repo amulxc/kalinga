@@ -64,6 +64,8 @@ export default function Footer() {
                     <li><a className="hover:text-white transition-colors" href="/research">Research</a></li>
                     <li><a className="hover:text-white transition-colors" href="/training-and-placements">Placements</a></li>
                     <li><a className="hover:text-white transition-colors" href="/campuslife">Campus life</a></li>
+                    <li><a className="hover:text-white transition-colors" href="/contact-us">Contact Us</a></li>
+                    <li><a className="hover:text-white transition-colors" href="/html-sitemap">Sitemap</a></li>
                   </ul>
                   {/* <ul className="text-white/80 space-y-2 sm:space-y-3">
                 <li><a className="hover:text-white transition-colors" href="#"></a>Media</li>
@@ -85,12 +87,13 @@ export default function Footer() {
                   <ul className="text-white/80 space-y-2 sm:space-y-3">
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/student-welfare">Student Welfare</a></li>
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="https://wpengineering.kalingauniversity.ac.in/">Working Professionals</a></li>
-                    <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/sustainability">SDG Cell</a></li>
+                    <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/sustainability">Sustainability</a></li>
+                    <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="https://kusis.kalingauniversity.edu.in/" target="_blank" rel="noopener noreferrer">ERP Login</a></li>
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/ieee">IEEE Student Branch</a></li>
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/executive-development-program">Executive <br />Development Program</a></li>
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/csr">CSR @ KU</a></li>
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="kalinga-incubation-foundation">KIF</a></li>
-                    <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="#">SC & ST Grievance Cell</a></li>
+                    <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/anti-ragging-cell">Anti Ragging</a></li>
 
                   </ul>
                   <ul className="text-white/80 space-y-2 sm:space-y-3">
@@ -104,17 +107,18 @@ export default function Footer() {
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/voter-portal">Voter Portal</a></li>
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/careers">Careers</a></li>
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/institution-innovation-council">IIC</a></li>
+                    <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words cursor-pointer" onClick={() => setIsFraudModalOpen(true)}>Fraud Awareness Guidelines</a></li>
 
 
 
 
                   </ul>
                   <ul className="text-white/80 space-y-2 sm:space-y-3">
-                    <li>
+                    {/* <li>
                       <FlipbookTrigger pdfUrl="https://cdn.kalingauniversity.ac.in/downloads/KU+NIRF+2024+DCF.pdf" title="NIRF Ranking">
                         <a className="hover:text-white transition-colors lg:whitespace-nowrap break-words cursor-pointer" onClick={() => openFlipbook("https://cdn.kalingauniversity.ac.in/downloads/KU+NIRF+2024+DCF.pdf", "NIRF Ranking")}>NIRF Ranking</a>
                       </FlipbookTrigger>
-                    </li>
+                    </li> */}
                     <li>
                       <FlipbookTrigger pdfUrl="https://cdn.kalingauniversity.ac.in/common/UGC+(Detailed+Info.).pdf" title="UGC Detailed Information">
                         <a className="hover:text-white transition-colors lg:whitespace-nowrap break-words cursor-pointer" onClick={() => openFlipbook("https://cdn.kalingauniversity.ac.in/common/UGC+(Detailed+Info.).pdf", "UGC Detailed Information")}>UGC Detailed Information</a>
@@ -131,6 +135,9 @@ export default function Footer() {
                     </li>
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/grievance-redressal">Grievance Redressal</a></li>
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/other-committees">Other Committees</a></li>
+                    <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/national-council-teacher-education">NCTE</a></li>
+                    <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/rti">RTI</a></li>
+                    <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="https://www.aicte.gov.in/schemes/students-development-schemes">AICTE Scholarship/Fellowship Schemes</a></li>
 
 
                   </ul>
@@ -139,7 +146,7 @@ export default function Footer() {
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/radio">Kalinga Radio</a></li>
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/podcast">Kalinga Podcast</a></li>
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/kalinga-buzz">Kalinga Buzz</a></li>
-                    <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words cursor-pointer" onClick={() => setIsFraudModalOpen(true)}>Fraud Awareness Guidelines</a></li>
+                    {/* <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="https://kusis.kalingauniversity.edu.in/" target="_blank" rel="noopener noreferrer">ERP Login</a></li> */}
                   </ul>
 
                 </div>
@@ -173,7 +180,7 @@ export default function Footer() {
                           <svg className="w-4 h-4 sm:w-5 sm:h-5 mt-0.5 text-[var(--dark-orange-red)] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd"></path></svg>
                           <div className="flex-1 min-w-0">
                             <p className="font-medium text-white text-xs sm:text-sm">Kalinga University</p>
-                            <p className="text-[10px] sm:text-xs leading-relaxed break-words">Kotni, Near Mantralaya, Naya Raipur - 492101,<br className="hidden sm:inline" /> Chhattisgarh, India</p>
+                            <p className="text-[10px] sm:text-xs leading-relaxed break-words">Kotni, Near Mantralaya, Naya Raipur - 492101/492001,<br className="hidden sm:inline" /> Chhattisgarh, India</p>
                           </div>
                         </div>
                       </div>
@@ -228,7 +235,7 @@ export default function Footer() {
             </h2>
           </div>
         </div>
-        <div suppressHydrationWarning className="text-center py-3 text-black flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-1 sm:gap-0 px-6 sm:px-16">
+        <div suppressHydrationWarning className="text-center pt-3 pb-[112px] md:pb-[76px] text-black flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-1 sm:gap-0 px-6 sm:px-16">
           <p className="text-xs">Designed & Developed by <a href="https://www.xtracut.com" className="text-[var(--dark-orange-red)]" target="_blank">Xtracut</a></p>
           <p className="text-xs">© 2026 Kalinga University. All rights reserved.</p>
         </div>

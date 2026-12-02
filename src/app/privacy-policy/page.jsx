@@ -1,42 +1,15 @@
-import React from 'react'
+'use client';
+
+import React, { useEffect } from 'react'
 import SectionHeading from '../components/general/SectionHeading'
 
-export const metadata = {
-  title: "Privacy Policy | Kalinga University",
-  description:
-    "Learn about how Kalinga University collects, uses, and protects your personal information. Our privacy policy ensures transparency and security for all our website visitors and students.",
-  keywords: [
-    "Privacy Policy",
-    "Data Protection",
-    "Kalinga University Privacy",
-    "Information Security",
-    "User Data Policy",
-    "Privacy Terms",
-  ],
-  alternates: {
-    canonical: "https://kalingauniversity.ac.in/privacy-policy/",
-  },
-};
+
 
 export default function PrivacyPolicyPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy - Kalinga University",
-    "description": "Privacy policy and data protection guidelines of Kalinga University.",
-    "publisher": {
-      "@type": "University",
-      "name": "Kalinga University",
-      "url": "https://kalingauniversity.ac.in/"
-    }
-  };
+
 
   return (
     <section className='container mx-auto px-6 py-16'>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
       <div className='text-center'>
         <SectionHeading
           title="Privacy Policy"
@@ -57,6 +30,9 @@ export default function PrivacyPolicyPage() {
         </p>
         <p className='text-sm pt-2'>
           If you send us personal correspondence, such as emails or letters, or if other users or third parties send us correspondence about your activities or postings on the Platform, we may collect such information into a file specific to you. In our efforts to continually improve our branding, we and our affiliates collect and analyse demographic and profile data about our users' activity on our Platform. We identify and use your IP address to help diagnose problems with our server, and to administer our Platform. Your IP address is also used to help identify you and to gather broad demographic information.
+        </p>
+        <p className='text-sm pt-2'>
+          When you voluntarily send us electronic mail / fill-up the form, we will keep a record of this information so that we can respond to you. We only collect information from you when you register on our site or fill out a form. Also, when filling out a form on our site, you may be asked to enter your: name, e-mail address or phone number. You may, however, visit our site anonymously. In case you have submitted your personal information and contact details, we reserve the rights to Call, SMS, Email or WhatsApp about our products and offers, even if your number has DND activated on it.
         </p>
         <h3 className='text-2xl pt-6'>Cookies</h3>
         <p className='text-sm'>

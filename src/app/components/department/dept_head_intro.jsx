@@ -4,7 +4,7 @@ import Image from "next/image";
 import SectionHeading from "../general/SectionHeading";
 import GlobalArrowButton from '../general/global-arrow_button';
 
-const DEFAULT_IMAGE_SRC = "https://cdn.kalingauniversity.ac.in/IQAC/chart.webp";
+const DEFAULT_IMAGE_SRC = "https://cdn.kalingauniversity.ac.in/IQAC/iqac-new.png";
 const DEFAULT_TITLE = "Mr. Omprakash Dewangan";
 const DEFAULT_SUBTITLE = "Head of Department";
 const DEFAULT_DEPARTMENT = "Faculty of Information Technology";
@@ -22,7 +22,7 @@ function MentorCard({
   contentWrapperClassName = "",
   contactInfo = null,
   showQuotes = true,
-  quoteContainerClassName = "p-14 pl-14",
+  quoteContainerClassName = "p-10 pt-16 md:p-14 md:pl-24",
 }) {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [isQuoteExpanded, setIsQuoteExpanded] = useState(false);
@@ -126,7 +126,7 @@ function MentorCard({
 
           <div className={`bg-[var(--dark-blue)] rounded-xl relative overflow-hidden z-10 ${quoteContainerClassName}`}>
             {showQuotes && (
-              <div className="absolute top-10 left-12">
+              <div className="absolute top-6 left-6 md:top-10 md:left-8">
                 <div className="flex gap-1">
                   <svg width="26" height="41" viewBox="0 0 26 41" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M18.2832 40.0727C19.6607 40.0727 20.7877 38.9457 20.7877 37.5682C20.7877 36.6916 20.412 35.9402 19.6607 35.5645C19.5355 35.4393 19.5355 35.4393 19.4102 35.3141C13.1489 31.1816 12.7732 26.2977 13.9002 22.5409H22.5409C23.9184 22.5409 25.0455 21.4139 25.0455 20.0364V2.50455C25.0455 1.12705 23.9184 0 22.5409 0H2.50455C1.12705 0 0 1.12705 0 2.50455V24.795C0 27.9257 1.00182 31.0564 2.88023 33.5609C5.13432 36.5663 9.6425 39.9475 18.2832 40.0727Z" fill="white" />
@@ -141,7 +141,7 @@ function MentorCard({
             <div className="relative z-10">
               <div
                 ref={quoteRef}
-                className="text-white text-base leading-relaxed pt-10 pb-8 [&_a]:text-white [&_a]:underline [&_a]:font-bold transition-colors"
+                className="text-white text-base leading-relaxed [&_a]:text-white [&_a]:underline [&_a]:font-bold transition-colors py-10"
                 style={!isQuoteExpanded ? {
                   display: '-webkit-box',
                   WebkitLineClamp: 4,
@@ -175,8 +175,8 @@ function MentorCard({
                     )}
                     {contactInfo.phone && (
                       <div className="flex items-center gap-3">
-                        <svg className="w-5 h-5 text-[var(--dark-orange-red)] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                        <svg className="w-5 h-5 text-[var(--dark-orange-red)] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                          <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 004.87 4.87l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
                         </svg>
                         <a href={`tel:${contactInfo.phone}`} className="text-sm sm:text-base hover:text-white transition-colors">
                           {contactInfo.phone}

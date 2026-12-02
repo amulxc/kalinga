@@ -15,14 +15,15 @@ export default function ProgramCard({
   titleClassName = ""
 }) {
   return (
-    <div className="bg-white flex items-center justify-between rounded-xl p-4 md:p-6 relative overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
+    <div className="bg-white flex flex-col justify-between rounded-xl p-4 md:p-6 relative overflow-hidden shadow-lg hover:shadow-xl transition-shadow h-full">
       {/* Background UG Text - Top Right */}
       <div className="absolute top-2 right-2 md:top-4 md:right-4 text-6xl md:text-8xl !font-bold text-gray-200 leading-none opacity-50 z-0 font-stix">
         {program.type}
       </div>
 
       {/* Program Content */}
-      <div className="relative z-10">
+      <div className="relative z-10 flex flex-col justify-between h-full w-full flex-grow">
+        <div className="flex-grow">
         {/* Main Red Heading - Short Name */}
         <h3 className={`text-[var(--button-red)] text-xl md:text-2xl lg:text-3xl !font-medium mb-1 font-plus-jakarta-sans normal-case ${titleClassName}`}>
           {program.shortName || program.title}
@@ -48,9 +49,16 @@ export default function ProgramCard({
         <div className="mb-4 md:mb-6 md:flex  gap-5">
           {/* Duration */}
           {!program.hideDuration && program.duration && (
-            <p className="whitespace-nowrap">
-              Duration : {program.duration}
-            </p>
+            <div>
+              <p className="whitespace-nowrap">
+                Duration : {program.duration}
+              </p>
+              {program.venue && (
+                <p className="whitespace-nowrap">
+                  Venue : {program.venue}
+                </p>
+              )}
+            </div>
           )}
           {/* Eligibility */}
           {program.eligibility && (
@@ -118,52 +126,54 @@ export default function ProgramCard({
           </div>
         </div>
 
-        {/* Action Buttons */}
-        <div className="flex flex-row gap-2 md:gap-3">
+        </div>
 
-          {/* Check Eligibility Button - Dark Red with white arrow in white square */}
-          <a href={href} onClick={(e) => {
-            e.preventDefault();
-            if (program.exploreLinkText || exploreLinkText) onExploreProgramClick(program);
+        {/* Action Buttons */}
+        <div className="flex flex-row gap-2 md:gap-3 mt-auto">
+
+          {/* Explore Program Button - Dark Red with white arrow in white square */}
+          <a href={href || program.coursePageUrl || "#"} onClick={(e) => {
+            if (onExploreProgramClick) {
+              e.preventDefault();
+              onExploreProgramClick(program);
+            }
           }}>
             <GlobalArrowButton
               className="!bg-[var(--dark-orange-red)] !text-[var(--background)] whitespace-nowrap text-xs md:text-sm lg:text-base !h-[38px] md:!h-[40px] !rounded-lg !px-1"
               arrowClassName="!bg-[var(--background)] !px-1"
               arrowIconClassName="!text-[var(--button-red)]"
               textClassName="!text-[12px] md:!text-[14px] !px-2 md:!px-3"
-              onClick={(e) => {
-                e.preventDefault();
-                if (onCheckEligibility) onCheckEligibility(program);
-              }}
             >
               {program.exploreLinkText || exploreLinkText}
             </GlobalArrowButton>
           </a>
 
           {/* Apply Now Button - Dark Red with white arrow in white square */}
-          <a
-            href={applyNowLink}
-            {...(applyNowLink.startsWith('#') ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-            onClick={(e) => {
-              if (applyNowLink.startsWith('#')) {
-                e.preventDefault();
-                const element = document.querySelector(applyNowLink);
-                if (element) {
-                  element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          {!program.hideApplyNow && (
+            <a
+              href={applyNowLink}
+              {...(applyNowLink.startsWith('#') ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+              onClick={(e) => {
+                if (applyNowLink.startsWith('#')) {
+                  e.preventDefault();
+                  const element = document.querySelector(applyNowLink);
+                  if (element) {
+                    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }
                 }
-              }
-              if (onApplyNow) onApplyNow(program);
-            }}
-          >
-            <GlobalArrowButton
-              className="!bg-[var(--button-red)] !text-[var(--background)] whitespace-nowrap !text-xs md:!text-sm lg:!text-base !h-[38px] md:!h-[40px] !rounded-lg !px-1"
-              arrowClassName="!bg-[var(--background)] !px-1 !text-white"
-              arrowIconClassName="!text-[var(--button-red)]"
-              textClassName="!text-[12px] md:!text-[14px] !px-2 md:!px-3"
+                if (onApplyNow) onApplyNow(program);
+              }}
             >
-              Apply Now
-            </GlobalArrowButton>
-          </a>
+              <GlobalArrowButton
+                className="!bg-[var(--button-red)] !text-[var(--background)] whitespace-nowrap !text-xs md:!text-sm lg:!text-base !h-[38px] md:!h-[40px] !rounded-lg !px-1"
+                arrowClassName="!bg-[var(--background)] !px-1 !text-white"
+                arrowIconClassName="!text-[var(--button-red)]"
+                textClassName="!text-[12px] md:!text-[14px] !px-2 md:!px-3"
+              >
+                Apply Now
+              </GlobalArrowButton>
+            </a>
+          )}
         </div>
       </div>
     </div>

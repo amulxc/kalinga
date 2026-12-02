@@ -4,26 +4,12 @@ import EventDetailContent from '@/app/components/news_and_events/event_detail_co
 import CareerApplicationForm from '@/app/components/careers/CareerApplicationForm';
 import AdmissionCareer from '@/app/components/general/admission_cta';
 import UpcomingEvents from '@/app/components/admissions/upcoming_events';
-import { fetchNewsEvents, fetchNewsEventDetails, fetchNewsEventSEO, parseHtmlToParagraphs, parseHtmlListItems } from '@/app/lib/api';
-
-// Brochures hosted in /public for events whose CMS entry has no `link` yet
-const EVENT_BROCHURES = {
-    'two-days-global-conference-on-recent-trends-in-law': '/brochures/global-law-conference-2026.pdf',
-};
-
-// Static Generation for News & Events Pages
-export async function generateStaticParams() {
-    try {
-        const newsResponse = await fetchNewsEvents({ is_published: true });
-        const news = newsResponse?.results || newsResponse;
-        return news.map((item) => ({
-            slug: item.slug,
-        }));
-    } catch (error) {
-        console.error("Error generating static params for news & events:", error);
-        return [];
-    }
-}
+import { fetchNewsEvents, fetchNewsEventDetails, fetchNewsEventSEO, parseHtmlToParagraphs, parseHtmlListItems, parseHtmlToText } from '@/app/lib/api';
+import { getEventDisplayDate } from './eventDateOverrides';
+import { getEventContent, getEventLink, getEventLinkCard } from './eventContentOverrides';
+import { getEventGlimpses } from './eventGlimpses';
+import { getEventImage, shouldHideInlineImage } from './eventImageOverrides';
+import Gallery from '@/app/components/general/gallery';
 
 // Generate metadata for SEO
 export async function generateMetadata({ params }) {
@@ -32,12 +18,9 @@ export async function generateMetadata({ params }) {
 
     if (seoData) {
         return {
-            title: {
-                absolute: seoData.meta_title || seoData.title,
-            },
+            title: seoData.meta_title || seoData.title,
             description: seoData.meta_description,
-            keywords: seoData.meta_keywords || seoData.keywords,
-            authors: seoData.author ? [{ name: seoData.author }] : [{ name: "Kalinga University" }],
+            keywords: seoData.meta_keywords,
             openGraph: {
                 title: seoData.og_title || seoData.meta_title,
                 description: seoData.og_description || seoData.meta_description,
@@ -50,24 +33,19 @@ export async function generateMetadata({ params }) {
                 images: seoData.twitter_image ? [seoData.twitter_image] : [],
             },
             alternates: {
-                canonical: seoData.canonical_url || `https://kalingauniversity.ac.in/news-and-events/${slug}`,
+                canonical: seoData.canonical_url,
             },
         };
     }
 
-    // Fallback metadata if SEO endpoint doesn't return data (only if empty)
+    // Fallback metadata if SEO endpoint doesn't return data (or returns 404 but item exists)
+    // We'll try to fetch the item details to get basic info
     try {
         const item = await fetchNewsEventDetails(slug);
         if (item) {
-            const title = `${item.heading} | Kalinga University`;
             return {
-                title: {
-                    absolute: title,
-                },
-                description: item.heading,
-                alternates: {
-                    canonical: `https://kalingauniversity.ac.in/news-and-events/${slug}`,
-                }
+                title: parseHtmlToText(item.heading),
+                description: parseHtmlToText(item.heading), // We could parse content if needed
             }
         }
     } catch (e) {
@@ -100,41 +78,68 @@ export default async function NewsEventDetailsPage({ params }) {
 
     // Transform API data for the UI component
     const tags = [];
-    if (newsEvent.date) tags.push({ label: newsEvent.date, color: 'orange' });
+    // Multi-day events carry their range in eventDateOverrides, since the CMS
+    // date field only holds the opening day.
+    const displayDate = getEventDisplayDate(decodedSlug, newsEvent.date);
+    if (displayDate) tags.push({ label: displayDate, color: 'orange' });
     if (newsEvent.category_name) tags.push({ label: newsEvent.category_name, color: 'blue' });
     if (newsEvent.department_name) tags.push({ label: newsEvent.department_name, color: 'red' });
 
+    // Events whose CMS copy is still just the launch teaser carry their full
+    // write-up in eventContentOverrides.
+    const content = getEventContent(decodedSlug, newsEvent.content);
+
+    // Photos of the previous edition, where the CMS gallery holds only the poster.
+    const glimpses = getEventGlimpses(decodedSlug);
+
     // Parse description/content
-    const description = parseHtmlToParagraphs(newsEvent.content);
+    const description = parseHtmlToParagraphs(content);
 
     // Images
-    const mainImage = {
-        src: newsEvent.images && newsEvent.images.length > 0
-            ? newsEvent.images.find(img => img.is_featured)?.image || newsEvent.images[0].image
-            : 'https://cdn.kalingauniversity.ac.in/common/student.jpg',
-        alt: newsEvent.heading
-    };
+    // A repo photo stands in where the CMS entry still carries the generic
+    // "upcoming events" placeholder.
+    const imageOverride = getEventImage(decodedSlug);
+    const cmsImages = newsEvent.images || [];
+    const cmsBanner = cmsImages.find(img => img.is_featured) || cmsImages[0];
 
-    // Brochure: prefer the CMS `link` field, fall back to a locally hosted PDF
-    const brochureUrl = newsEvent.link || EVENT_BROCHURES[decodedSlug] || '';
+    const mainImage = imageOverride
+        ? { src: imageOverride.image, alt: imageOverride.alt }
+        : {
+            src: cmsBanner?.image || 'https://cdn.kalingauniversity.ac.in/common/student.jpg',
+            alt: parseHtmlToText(newsEvent.heading)
+        };
 
-    const galleryImages = newsEvent.images ? newsEvent.images.map(img => ({
-        id: img.id,
-        src: img.image,
-        alt: img.alt || newsEvent.heading
-    })) : [];
+    // The thumbnail strip sets the large image on click, so the banner an
+    // override replaces must not stay in it.
+    const galleryImages = cmsImages
+        .filter(img => !(imageOverride && img === cmsBanner))
+        .map(img => ({
+            id: img.id,
+            src: img.image,
+            alt: img.alt || parseHtmlToText(newsEvent.heading)
+        }));
 
 
     return (
         <>
             <EventDetailContent
                 tags={tags}
-                title={newsEvent.heading}
+                title={parseHtmlToText(newsEvent.heading)}
                 description={description}
+                htmlContent={content}
                 mainImage={mainImage}
                 galleryImages={galleryImages}
-                brochureUrl={brochureUrl}
+                link={getEventLink(decodedSlug, newsEvent.link)}
+                linkCard={getEventLinkCard(decodedSlug)}
+                showMainImage={!shouldHideInlineImage(decodedSlug)}
             />
+            {glimpses && (
+                <Gallery
+                    title={glimpses.title}
+                    images={glimpses.images}
+                    enableLightbox={true}
+                />
+            )}
             <UpcomingEvents />
             <AdmissionCareer />
         </>

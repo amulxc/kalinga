@@ -1,5 +1,5 @@
 'use client'
-import React, { useState, useRef, useEffect } from 'react'
+import React, { useState, useEffect, useMemo } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import GlobalArrowButton from '../general/global-arrow_button'
@@ -7,16 +7,19 @@ import FeaturedNewsCard from '../general/featured_news_card'
 import SectionHeading from '../general/SectionHeading'
 
 import { fetchNewsEvents, parseHtmlToText } from '../../lib/api'
+import { EVENT_CALENDAR_SLUGS } from '../../lib/localNewsEvents'
+import { DEPARTMENT_OPTIONS, matchesDepartment, eventYear, sortNewestFirst, yearTabsFor } from '../../lib/eventFilters'
+
+const FALLBACK_IMAGE = 'https://cdn.kalingauniversity.ac.in/common/student.jpg'
 
 export default function NewsEvents({ categoryId, categoryIds, title, fallback = 'all', hideCalendar = false, titleClassName = '' }) {
-  const [selectedDate, setSelectedDate] = useState(null)
   const [newsItems, setNewsItems] = useState([])
   const [featuredNews, setFeaturedNews] = useState(null)
   const [calendarEvents, setCalendarEvents] = useState([])
-  const [dateItems, setDateItems] = useState([])
+  const [selectedYear, setSelectedYear] = useState(null) // null = latest year; 'both' = every year
+  const [selectedDepartment, setSelectedDepartment] = useState('')
   const [loading, setLoading] = useState(true)
   const [isVisible, setIsVisible] = useState(true)
-  const datesScrollRef = useRef(null)
 
   useEffect(() => {
     const loadNews = async () => {
@@ -62,7 +65,7 @@ export default function NewsEvents({ categoryId, categoryIds, title, fallback = 
           if (featured) {
             setFeaturedNews({
               id: featured.id,
-              title: featured.heading,
+              title: parseHtmlToText(featured.heading),
               image: featured.images && featured.images.length > 0 ? featured.images[0].image : 'https://cdn.kalingauniversity.ac.in/common/student.jpg',
               date: featured.date,
               badgeText: featured.category_name,
@@ -77,56 +80,20 @@ export default function NewsEvents({ categoryId, categoryIds, title, fallback = 
             .map(item => ({
               id: item.id,
               date: item.date,
-              title: item.heading,
+              title: parseHtmlToText(item.heading),
               image: item.images && item.images.length > 0 ? item.images[0].image : 'https://cdn.kalingauniversity.ac.in/common/student.jpg',
               slug: item.slug
             }))
 
           setNewsItems(listItems)
 
-          // 3. Event Calendar Logic (Category 'Events' or all with dates)
-          // Note: If we already filtered by Category (e.g. Sports), 'results' only has Sports.
-          // So the calendar will show Sports events.
-          // We SHOULD NOT strict filter by 'Events' category here if we represent other categories.
-          // BUT original logic was: item.category_name === 'Events' || item.category === 2
-          // If we are in "Research" mode, and research items have dates, they should show in calendar? Yes.
-          // So we relax the calendar filter if specific category props are passed.
-
-          let eventsData = [];
-          if (categoryId || (categoryIds && categoryIds.length > 0)) {
-            // If specific mode, show everything in results that has a date
-            eventsData = results.map(item => ({
-              id: item.id,
-              date: item.date,
-              title: item.heading,
-              image: item.images && item.images.length > 0 ? item.images[0].image : 'https://cdn.kalingauniversity.ac.in/common/student.jpg',
-              slug: item.slug
-            }));
-          } else {
-            // Default Home Page Logic: Filter for Events category
-            eventsData = results
-              .filter(item => item.category_name === 'Events' || item.category === 2)
-              .map(item => ({
-                id: item.id,
-                date: item.date, // YYYY-MM-DD
-                title: item.heading,
-                image: item.images && item.images.length > 0 ? item.images[0].image : 'https://cdn.kalingauniversity.ac.in/common/student.jpg',
-                slug: item.slug
-              }));
-          }
-
-          setCalendarEvents(eventsData)
-
-          // Extract Unique Dates
-          const uniqueDates = [...new Set(eventsData.map(e => e.date))].sort();
-          const formattedDateItems = uniqueDates.map(dateStr => {
-            const dateObj = new Date(dateStr);
-            const day = dateObj.getDate();
-            const month = dateObj.toLocaleString('default', { month: 'short' });
-            return { day, month, fullDate: dateStr }
-          });
-
-          setDateItems(formattedDateItems);
+          // 3. Event Calendar: on the homepage, the same events as the News & Events
+          // page's Event Calendar; with category props (Sports, NSS, Research
+          // pages), everything in `results`.
+          const isCategoryMode = categoryId || (categoryIds && categoryIds.length > 0)
+          setCalendarEvents(
+            isCategoryMode ? results : results.filter(item => EVENT_CALENDAR_SLUGS.has(item.slug))
+          )
         }
       } catch (error) {
         console.error("Failed to load news", error)
@@ -137,32 +104,28 @@ export default function NewsEvents({ categoryId, categoryIds, title, fallback = 
     loadNews()
   }, [categoryId, categoryIds, fallback])
 
-  // Filter events based on selectedDate
-  const filteredEvents = selectedDate
-    ? calendarEvents.filter(e => e.date === selectedDate)
-    : calendarEvents;
+  // Year tabs: 2026, 2025 (plus any other year with events), then "Both"
+  const yearTabs = useMemo(() => yearTabsFor(calendarEvents), [calendarEvents])
+  const activeYear = selectedYear ?? yearTabs[0]
+
+  const filteredEvents = useMemo(() => {
+    let list = calendarEvents
+    if (activeYear !== 'both') {
+      list = list.filter(item => eventYear(item) === activeYear)
+    }
+    if (selectedDepartment) {
+      list = list.filter(item => matchesDepartment(item, selectedDepartment))
+    }
+    return sortNewestFirst(list).map(item => ({
+      id: item.id,
+      date: item.date,
+      title: parseHtmlToText(item.heading),
+      image: item.images?.[0]?.image || FALLBACK_IMAGE,
+      slug: item.slug,
+    }))
+  }, [calendarEvents, activeYear, selectedDepartment])
 
   if (!isVisible && !loading) return null;
-
-  const handlePrevDay = () => {
-    if (datesScrollRef.current) {
-      datesScrollRef.current.scrollBy({ left: -120, behavior: 'smooth' })
-    }
-  }
-
-  const handleNextDay = () => {
-    if (datesScrollRef.current) {
-      datesScrollRef.current.scrollBy({ left: 120, behavior: 'smooth' })
-    }
-  }
-
-  const handleDateClick = (fullDate) => {
-    if (selectedDate === fullDate) {
-      setSelectedDate(null);
-    } else {
-      setSelectedDate(fullDate);
-    }
-  }
 
   return (
     <>
@@ -203,7 +166,7 @@ export default function NewsEvents({ categoryId, categoryIds, title, fallback = 
       <section className="relative w-full py-16" suppressHydrationWarning={true}>
         <div suppressHydrationWarning className="container mx-auto px-2">
           {/* Main Layout: News section with title + Event Calendar */}
-          <div suppressHydrationWarning className={`${hideCalendar ? 'flex justify-center' : 'grid grid-cols-1 md:grid-cols-[1.8fr_2.0fr_0.8fr]'} gap-6 sm:gap-6 items-end`}>
+          <div suppressHydrationWarning className={`${hideCalendar ? 'flex justify-center' : 'grid grid-cols-1 md:grid-cols-[1.8fr_2.0fr_1.15fr]'} gap-6 sm:gap-6 items-end`}>
             {/* Left section: News & Events title and two cards */}
             <div suppressHydrationWarning className={`${hideCalendar ? 'w-full md:w-[82%]' : 'md:col-span-2'} flex flex-col`}>
               {/* Section title */}
@@ -279,89 +242,90 @@ export default function NewsEvents({ categoryId, categoryIds, title, fallback = 
             {/* Column 3: Event Calendar */}
             {!hideCalendar && (
               <div className="w-full max-w-[380px] md:max-w-[420px]">
-                <div className="bg-[var(--dark-blue)] text-white overflow-hidden shadow-lg h-auto md:h-[470px] w-full rounded-[9px] p-4 sm:p-5">
-                  <div className="pt-2 pb-6 flex justify-center">
-                    <h3 className="!text-[30px] font-stix text-center font-medium ">Event Calendar</h3>
+                <div className="bg-[var(--dark-blue)] text-white overflow-hidden shadow-lg h-[560px] md:h-[470px] w-full rounded-[9px] p-4 sm:p-5 flex flex-col">
+                  <div className="pb-3 flex justify-center flex-shrink-0">
+                    <h3 className="!text-[28px] font-stix text-center font-medium leading-tight">Event Calendar</h3>
                   </div>
 
-                  {/* Day selector */}
-                  <div className="flex items-center justify-center gap-2 sm:gap-4 mb-4 sm:mt-[-30px] pt-3 border-b border-white pb-3">
-                    <button
-                      onClick={handlePrevDay}
-                      className="w-8 h-8 sm:w-10 sm:h-10  bg-[var(--dark-blue)] flex items-center justify-center transition-colors flex-shrink-0"
-                      aria-label="Previous day"
-                    >
-                      <img
-                        src="https://cdn.kalingauniversity.ac.in/common/arrow.png"
-                        alt="Previous"
-                        className="sm:w-10 sm:h-10 object-contain rotate-0"
-                      />
-                    </button>
+                  {/* Year tabs */}
+                  <div className="flex bg-white/10 rounded-lg p-1 mb-3 flex-shrink-0" role="tablist" aria-label="Event year">
+                    {yearTabs.map((year) => {
+                      const isActive = year === activeYear
+                      return (
+                        <button
+                          key={year}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          onClick={() => setSelectedYear(year)}
+                          className={`flex-1 px-3 py-1.5 rounded-md text-sm font-semibold transition-colors ${isActive
+                            ? 'bg-[var(--dark-orange-red-light)] text-black'
+                            : 'text-white hover:bg-white/10'
+                            }`}
+                        >
+                          {year === 'both' ? 'Both' : year}
+                        </button>
+                      )
+                    })}
+                  </div>
 
-                    <div
-                      ref={datesScrollRef}
-                      className="flex items-center gap-2 sm:gap-4 md:gap-6 overflow-x-auto date-scrollbar-hide flex-1 justify-between md:justify-center px-4 sm:px-6 first:ml-4"
+                  {/* Department dropdown */}
+                  <div className="relative mb-4 pb-4 border-b border-white/40 flex-shrink-0">
+                    <select
+                      value={selectedDepartment}
+                      onChange={(e) => setSelectedDepartment(e.target.value)}
+                      aria-label="Filter events by department"
+                      className="bg-[var(--light-gray)] text-black px-3 py-2 rounded-lg text-sm appearance-none pr-8 focus:outline-none cursor-pointer w-full"
                     >
-                      {dateItems.map((item, idx) => {
-                        // Highlight if matches selectedDate
-                        const isActive = selectedDate === item.fullDate
-                        return (
-                          <button
-                            key={idx}
-                            onClick={() => handleDateClick(item.fullDate)}
-                            className={`flex-shrink-0 flex flex-col items-center transition-all duration-200 md:first:ml-15 md:last:mr-2 ${isActive ? '' : 'text-white/70 hover:text-white'}`}
-                          >
-                            {isActive ? (
-                              <div className={`bg-orange-500 text-white rounded-md w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 flex flex-col items-center justify-center font-bold shadow-md`}>
-                                <span className="text-xl sm:text-2xl md:text-3xl">{item.day}</span>
-                                <span className="text-[8px] sm:text-[10px] md:text-xs font-medium">{item.month}</span>
-                              </div>
-                            ) : (
-                              <div className="flex flex-col items-center gap-0.5">
-                                <span className="text-sm sm:text-base md:text-lg font-semibold">{item.day}</span>
-                                <span className="text-[10px] sm:text-xs text-white/60">{item.month}</span>
-                              </div>
-                            )}
-                          </button>
-                        )
-                      })}
+                      <option value="">All Departments</option>
+                      {DEPARTMENT_OPTIONS.map(dep => (
+                        <option key={dep.value} value={dep.value}>{dep.label}</option>
+                      ))}
+                    </select>
+                    <div className="absolute right-3 top-[18px] -translate-y-1/2 pointer-events-none text-black">
+                      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 6L8 10L12 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
                     </div>
-
-                    <button
-                      onClick={handleNextDay}
-                      className="w-8 h-8 sm:w-10 sm:h-10  bg-[var(--dark-blue)] flex items-center justify-center shadow-sm  transition-colors flex-shrink-0"
-                      aria-label="Next day"
-                    >
-                      <img
-                        src="https://cdn.kalingauniversity.ac.in/common/arrow.png"
-                        alt="Next"
-                        className="sm:w-10 sm:h-10 object-contain rotate-180"
-                      />
-                    </button>
                   </div>
 
-                  {/* Events list */}
-                  <div className="overflow-y-auto events-scrollbar-hide max-h-[280px] space-y-4">
+                  {/* Events list, newest first */}
+                  <div className="overflow-y-auto events-scrollbar-hide flex-1 min-h-0 space-y-3">
                     {filteredEvents.length > 0 ? (
                       filteredEvents.map((event) => (
                         <Link href={`/news-and-events/${event.slug}`} key={event.id} className="flex items-start gap-3 group">
-                          <div className="relative w-22 h-22 rounded-lg overflow-hidden flex-shrink-0" style={{ borderRadius: '10px' }}>
+                          <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0" style={{ borderRadius: '10px' }}>
                             <Image
                               src={event.image}
                               alt={event.title}
                               fill
+                              sizes="64px"
                               className="object-cover transition-transform duration-300 group-hover:scale-105"
                             />
                           </div>
-                          <div className="flex-1 pt-1">
+                          <div className="flex-1 min-w-0">
                             <p className="text-xs text-white/70 font-semibold !text-[12px]">{event.date}</p>
-                            <p className="text-sm text-white !font-medium leading-relaxed group-hover:text-orange-300 transition-colors">{event.title}</p>
+                            <p className="text-sm text-white !font-medium leading-snug line-clamp-3 group-hover:text-orange-300 transition-colors">{event.title}</p>
                           </div>
                         </Link>
                       ))
                     ) : (
-                      <p className="text-center text-white/50 py-4">No events found for this date.</p>
+                      <p className="text-center text-white/50 py-4">{loading ? 'Loading events...' : activeYear === 'both' ? 'No events found.' : `No ${activeYear} events found.`}</p>
                     )}
+                  </div>
+
+                  <div className="pt-3 flex justify-center flex-shrink-0">
+                    <Link href="/news-and-events#events-activities">
+                      <GlobalArrowButton
+                        as="span"
+                        className="w-fit !bg-white !text-black"
+                        arrowClassName="!bg-[var(--button-red)]"
+                        arrowIconClassName="!text-white"
+                        textClassName="!text-black !font-semibold"
+                      >
+                        Know More
+                      </GlobalArrowButton>
+                    </Link>
                   </div>
                 </div>
               </div>

@@ -18,7 +18,16 @@ const Breadcrumb = () => {
   const pageData = pageDataMap[pathname];
 
   // Detect pages that use HeroSectionTwo (don't show the duplicate blue banner)
-  const isCustomHeroPage = ['/corporate-training-and-consultancy-division', '/kalsee', '/kalmat'].includes(pathname);
+  // Sustainability policy pages render their own plain title header (no photo
+  // banner, per the SDG Cell's request), so they get the breadcrumb-only strip too.
+  const isCustomHeroPage =
+    [
+      '/corporate-training-and-consultancy-division',
+      '/kalsee',
+      '/kalmat',
+      '/sustainability/emotional-wellness-and-mental-health-policy',
+    ].includes(pathname) ||
+    pathname.startsWith('/sustainability/policies/');
 
   // Default fallbacks if data is missing
   const title = pageData?.title || formatSlugToTitle(pathname.split('/').pop() || '');
@@ -95,12 +104,13 @@ const Breadcrumb = () => {
           </div>
 
           {/* Breadcrumb Navigation */}
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-start md:justify-start h-auto min-h-[40px] md:min-h-[50px] gap-x-1 gap-y-2 md:pl-0 md:mb-0 w-[95%] md:w-auto">
+          {/* Mobile: crumbs flow as inline text so a long title wraps right after "Home »"; md+: flex row */}
+          <nav aria-label="Breadcrumb" className="block md:flex md:flex-nowrap md:items-baseline md:justify-start h-auto md:min-h-[50px] md:gap-x-1 md:pl-0 md:mb-0 w-[95%] md:w-auto md:min-w-[240px] md:max-w-[360px] text-left leading-relaxed">
             {breadcrumbs.map((crumb, index) => {
               const isLast = index === breadcrumbs.length - 1;
 
               return (
-                <div key={crumb.href} className="flex items-center">
+                <span key={crumb.href} className={`inline md:flex md:items-baseline ${isLast ? 'md:min-w-0' : 'md:shrink-0'}`}>
                   {index > 0 && (
                     <span className="text-[var(--dark-gray)] mx-2 text-[11px] md:text-sm flex-shrink-0">»</span>
                   )}
@@ -116,7 +126,7 @@ const Breadcrumb = () => {
                       {crumb.label}
                     </Link>
                   )}
-                </div>
+                </span>
               );
             })}
           </nav>
