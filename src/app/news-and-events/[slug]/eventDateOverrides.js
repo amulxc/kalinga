@@ -9,7 +9,20 @@
  */
 export const EVENT_DATE_OVERRIDES = {
     "ideathon-6-0": "23.11.2026 - 24.11.2026",
-    "icsdgf-2026": "31.03.2026 - 01.04.2026",
+    "ideathon-6-0-successful-completion": "23.11.2026 - 24.11.2026",
+    "global-conference-on-ai-and-legal-governance": "20.11.2026 - 21.11.2026",
+    "dice-programme-2026": "September - December 2026",
+    "fdp-on-nanotechnology-2026": "27.07.2026 - 01.08.2026",
+    "kalingaconf-2026": "24.07.2026 - 26.07.2026",
+    "fdp-on-research-reimagined-2026": "20.07.2026 - 25.07.2026",
+    "surana-and-surana-judex-4-0-inaugural-ceremony": "10.07.2026 - 11.07.2026",
+    "icdiacs-2026-conference": "27.10.2026 - 28.10.2026",
+    "wildlife-week-2026-competitions-and-awards-ceremony": "07.10.2026 - 08.10.2026",
+    "wildlife-week-2026": "03.10.2026 - 08.10.2026",
+    "nature-walk-and-bioblitz-at-mohrenga-nature-safari": "02.10.2026 - 08.10.2026",
+    "conference-on-frontiers-in-pharmaceutical-and-allied-sciences": "17.03.2026 - 18.03.2026",
+    "icssa-2026": "12.03.2026 - 13.03.2026",
+    "icsdgf-2026":"31.03.2026 - 01.04.2026",
     "workshop-on-practical-ai-tools-for-modern-educators": "23.03.2026 - 30.03.2026",
 };
 
