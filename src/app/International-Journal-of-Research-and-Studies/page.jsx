@@ -20,7 +20,7 @@ const UnivistaJournalPage = () => {
     const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
     const [selectedMember, setSelectedMember] = useState(null);
 
-    // Archives tabs: Volume 1 Issue 1 / Issue 2
+    // Archives tabs: Volume 1 Issue 1 / Issue 2 / Issue 3
     const [activeArchiveTab, setActiveArchiveTab] = useState("issue1");
 
     const handleExploreMember = (member) => {
@@ -2688,12 +2688,126 @@ const UnivistaJournalPage = () => {
         },
     ];
 
+    // Volume 1, Issue 3
+    const archivesIssue3Data = [
+        {
+            id: 1,
+            shortName: "Women, Work And Aviation Industry: Legal Challenges Faced By Cabin Crew",
+            title: "Pranjal Bal",
+            duration: "July - September 2026",
+            level: "VOL 1",
+            slug: "/univista/vol-1-issue-3/FOAH-45-Pranjal-Bal.pdf"
+        },
+        {
+            id: 2,
+            shortName: "Arabic Language Learning Motivation And Students’ Proficiency In Arabic Among Secondary School Students In Oyo State, Nigeria",
+            title: "Opara Moses Chibueze",
+            duration: "July - September 2026",
+            level: "VOL 1",
+            slug: "/univista/vol-1-issue-3/FOE-1-Opara-Moses-Chibueze.pdf"
+        },
+        {
+            id: 3,
+            shortName: "Influence Of Digital Innovation Competence On Classroom Instructional Practices Among Early Childhood Caregivers In Yola South, Adamawa State, Nigeria",
+            title: "Dr. Abdulwahab Rafiu",
+            duration: "July - September 2026",
+            level: "VOL 1",
+            slug: "/univista/vol-1-issue-3/FOE-3-Abdulwahab-Rafiu.pdf"
+        },
+        {
+            id: 4,
+            shortName: "From Colonial Codes To The New Sanhitas: Analyzing Pre-Trial Vulnerabilities And Institutional Gaps In India’s Criminal Justice System",
+            title: "Vikas",
+            duration: "July - September 2026",
+            level: "VOL 1",
+            slug: "/univista/vol-1-issue-3/FOL-5-Vikas.pdf"
+        },
+        {
+            id: 5,
+            shortName: "Evaluation Of Antibiotic Patterns In The Treatment Of Salmonella Typhi",
+            title: "Abba Abdullahi Tunau",
+            duration: "July - September 2026",
+            level: "VOL 1",
+            slug: "/univista/vol-1-issue-3/FOP-101-Abba-Abdullahi-Tunau.pdf"
+        },
+        {
+            id: 6,
+            shortName: "Phyllosphere Mycobiome Dynamics In Healthy And Diseased Almond (Prunus Dulcis) Leaves: Metabarcoding, Multi-Omics And Prospects For Sustainable Disease Management",
+            title: "Joel Nsabiyumva",
+            duration: "July - September 2026",
+            level: "VOL 1",
+            slug: "/univista/vol-1-issue-3/FOS-179-Joel-Nsabiyumva.pdf"
+        },
+        {
+            id: 7,
+            shortName: "Sex Estimation From Mandibular Measurements Using Panoramic Dental Radiographs (OPGS): A Morphometric, Discriminant Function, And Roc-Based Analysis",
+            title: "Sanghamitra Mahakud",
+            duration: "July - September 2026",
+            level: "VOL 1",
+            slug: "/univista/vol-1-issue-3/FOS-180-Sanghamitra-Mahakud.pdf"
+        },
+        {
+            id: 8,
+            shortName: "Plant-Derived Bioplastics: Feedstock Valorization, Sustainability Challenges And Circular Bioeconomy",
+            title: "Vishal Jamuni",
+            duration: "July - September 2026",
+            level: "VOL 1",
+            slug: "/univista/vol-1-issue-3/FOS-181-Vishal-Jamuni.pdf"
+        },
+        {
+            id: 9,
+            shortName: "Efficacy Of Herbal Formulation And Their Antioxidant Potential - A Review",
+            title: "Mr. Bhupendra",
+            duration: "July - September 2026",
+            level: "VOL 1",
+            slug: "/univista/vol-1-issue-3/FOS-182-Bhupendra.pdf"
+        },
+        {
+            id: 10,
+            shortName: "Natural Surfactants From Plant And Microbial Sources: Properties, Production And Application In Personal Care Products",
+            title: "Indrajeet",
+            duration: "July - September 2026",
+            level: "VOL 1",
+            slug: "/univista/vol-1-issue-3/FOS-183-Indrajeet.pdf"
+        },
+        {
+            id: 11,
+            shortName: "Panchmahabhuta-Based Interior Design For An Ayurvedic Wellness Centre In Bhilai, Chhattisgarh",
+            title: "Sejal Vaishnav",
+            duration: "July - September 2026",
+            level: "VOL 1",
+            slug: "/univista/vol-1-issue-3/FOS-184-Sejal-Vaishnav.pdf"
+        },
+        {
+            id: 12,
+            shortName: "Clitoria Ternatea-Mediated Metal And Metal Oxide Nanoparticles: Green Synthesis, Characterization, Environmental Remediation And Toxicological Challenges",
+            title: "Amaresh Chandra Pradhan",
+            duration: "July - September 2026",
+            level: "VOL 1",
+            slug: "/univista/vol-1-issue-3/FOS-185-Amaresh-Chandra-Pradhan.pdf"
+        },
+        {
+            id: 13,
+            shortName: "Experimental Investigation Of Sulfur Modified Asphalt For Enhanced Pavement Performance",
+            title: "Dhaneshwar Sahu",
+            duration: "July - September 2026",
+            level: "VOL 1",
+            slug: "/univista/vol-1-issue-3/FOT-30-Dhaneshwar-Sahu.pdf"
+        },
+    ];
+
     // Derived values based on the selected archives tab
     const archiveTabs = [
         { key: "issue1", label: "Vol. 1, Issue 1" },
-        { key: "issue2", label: "Vol. 1, Issue 2" }
+        { key: "issue2", label: "Vol. 1, Issue 2" },
+        { key: "issue3", label: "Vol. 1, Issue 3" }
     ];
-    const activeArchivePrograms = activeArchiveTab === "issue1" ? archivesData : archivesIssue2Data;
+    const archivesByTab = {
+        issue1: archivesData,
+        issue2: archivesIssue2Data,
+        issue3: archivesIssue3Data,
+    };
+    const activeArchivePrograms = archivesByTab[activeArchiveTab] ?? archivesData;
 
     const callForPapersData = [
         {
