@@ -9,14 +9,16 @@ Live page: `/International-Journal-of-Research-and-Studies`
 
 ## Data model
 
-Two arrays in `page.jsx` back the two archive tabs:
+Three arrays in `page.jsx` back the archive tabs:
 
 | Array | Tab | Notes |
 | --- | --- | --- |
 | `archivesData` | Vol. 1, Issue 1 | Papers hosted on the Kalinga CDN |
 | `archivesIssue2Data` | Vol. 1, Issue 2 | Mixed: early papers on the CDN, later batches served from `public/` |
+| `archivesIssue3Data` | Vol. 1, Issue 3 | July - September 2026; PDFs in `public/univista/vol-1-issue-3/` |
 
-`activeArchiveTab` selects between them, and the result is handed to the shared
+`activeArchiveTab` picks one through `archivesByTab` (add a key there and in
+`archiveTabs` for a new issue), and the result is handed to the shared
 `ProgramsOffered` component. Each entry looks like:
 
 ```js
@@ -41,7 +43,9 @@ as a course slug and gets a `/courses/` prefix. Always use a leading `/` for
 locally hosted PDFs.
 
 PDFs added from Issue 2 onward live in `public/univista/vol-1-issue-2/` and are
-named `<PDF No.>-<Author-Name>.pdf`.
+named `<PDF No.>-<Author-Name>.pdf`. Issue 3 keeps the faculty prefix from the
+Drive name, since numbers clash across faculties: `FOS_0184.pdf` becomes
+`FOS-184-Sejal-Vaishnav.pdf`.
 
 ### `id` uniqueness
 
@@ -97,6 +101,9 @@ Gotchas seen on later batches:
 - No Ghostscript on this machine: compress with PyMuPDF
   (`rewrite_images(dpi_target=150, quality=75)` then
   `save(garbage=4, deflate=True)`) and keep the original if it is smaller.
+  Recent batches arrive already optimised, so that pass saves nothing; for
+  files over 1 MB use `dpi_target=100, quality=50` and render a figure page
+  to confirm labels are still legible.
 
 The sheet is authoritative for the displayed title and author — Drive filenames
 have contained misspellings that the sheet gets right. `gen_entries.py` lifts
