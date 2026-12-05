@@ -24,6 +24,13 @@ export const EVENT_DATE_OVERRIDES = {
     "icssa-2026": "12.03.2026 - 13.03.2026",
     "icsdgf-2026":"31.03.2026 - 01.04.2026",
     "workshop-on-practical-ai-tools-for-modern-educators": "23.03.2026 - 30.03.2026",
+    "national-conference-on-sustainable-futures": "20.02.2026 - 21.02.2026",
+    "ku-hackathon-2026": "17.02.2026 - 18.02.2026",
+    "fdp-on-21st-century-education-under-nep-2020": "16.02.2026 - 23.02.2026",
+    "8th-annual-sports-fest-2026": "04.02.2026 - 06.02.2026",
+    "aapda-mitra-training-program": "02.02.2026 - 08.02.2026",
+    "boot-camp-on-data-empowerment-for-local-innovation": "27.01.2026 - 31.01.2026",
+    "viksit-bharat-young-leader-dialogue-2026": "09.01.2026 - 12.01.2026",
 };
 
 /**

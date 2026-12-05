@@ -6,7 +6,7 @@
  * event detail pages, department/course "Events and Activities" sliders, the
  * IQAC page, etc.) picks them up without any changes of its own.
  *
- * Source: "Events Sheet - Website" (sheets 20.11.2026 to 02.12.2026) and the
+ * Source: "Events Sheet - Website" (sheets 20.11.2026 to 04.12.2026) and the
  * "Events - Website - 2026" doc; photos from the matching Drive folders, stored under
  * /public/news-and-events/2026-events/<slug>/.
  *
@@ -24,6 +24,7 @@ const DEPT = {
   law: { id: 7, name: "Faculty of Law" },
   technology: { id: 8, name: "Faculty of Technology" },
   education: { id: 9, name: "Faculty of Education" },
+  artsHumanities: { id: 11, name: "Faculty of Arts & Humanities" },
 };
 
 const EVENTS_CATEGORY = { id: 2, name: "Events" };
@@ -76,6 +77,336 @@ const lawSeminarClosing =
   "Senior judicial officers, including Family Court Judges, Special Judges, Additional Sessions Judges, and Civil Judges, graced the seminar.";
 
 export const LOCAL_NEWS_EVENTS = [
+  // ---- Sheet 04.12.2026 ----
+  record({
+    id: 900060,
+    slug: "world-pharmacists-day-2026",
+    date: "25 Sep, 2026",
+    heading: "World Pharmacists Day 2026 Celebration",
+    shortPara: "We celebrated World Pharmacists Day 2026 through various academic, creative, and awareness-based activities.",
+    dept: DEPT.pharmacy,
+    photoCount: 8,
+    content: `<p>We celebrated World Pharmacists Day 2026 through various academic, creative, and awareness-based activities. This year&rsquo;s theme was &ldquo;For a Healthier Tomorrow &ndash; Safe &amp; Effective Medicines for All,&rdquo; with the campaign message &ldquo;Be Creative | Spread Awareness | Fight AMR (Anti-Microbial Resistance).&rdquo; The celebration featured six major events, namely Scitoons Competition, Poster Presentation, Pharma-Quiz Competition, Leaflet Preparation, Drama (Nukkad Natak), and Reel Making Competition. Students across Diploma, B.Pharm, M.Pharm, and Pharm.D programs participated in the event.</p>
+<h3>The winners were:</h3>
+<ul>
+  <li><strong>Scitoons Competition:</strong> Ms. Shreya Soni took First Prize, followed by Mr. Rudransh Chandrakar (Second Prize) and Ms. Nikita Kumar and Ms. Sonali Sahu (Third Prize).</li>
+  <li><strong>Pharma-Quiz Competition:</strong> The First Prize was awarded to the team of Mr. Sunil Sahu, Mr. Saket Agrawal, and Mr. Sameer Biswas. Second Prize went to Mr. Anil Kumar, Mr. Aayush Kumar, and Mr. Sandeep Kumar Maurya, while Prakash Kumar, Nikita Sahu, and Nayan Arya captured Third Prize.</li>
+  <li><strong>Leaflet Preparation:</strong> Anjana (Pharm.D 4th Year) was declared the overall winner.</li>
+  <li><strong>Drama (Nukkad Natak):</strong> The winning group comprised Prakash Kumar, Sabita Gupta, Nayan Kumar, Md. Sharique, Nikita Kumari, Kajal Baidya, and Riya.</li>
+  <li><strong>Reel Making Competition:</strong> The winning video, Reel 1: &ldquo;International Patient Safety Goals&rdquo;, was created by Prakash Kumar and Nayan Kumar.</li>
+</ul>
+<p>The program was successfully conducted under the guidance of Dr. Sandip Prasad Tiwari, Principal, Faculty of Pharmacy &amp; Dr. L Srikanth, Principal, Institute of Pharmacy, Kalinga University.</p>`,
+  }),
+  record({
+    id: 900061,
+    slug: "suryakant-tripathi-nirala-remembered",
+    date: "21 Feb, 2026",
+    heading: "Great Hindi Poet Suryakant Tripathi Nirala Remembered with Devotion and Reverence",
+    shortPara: "The Department of Hindi organised a memorial seminar to commemorate the birth anniversary of the great poet Suryakant Tripathi Nirala and highlighted his contribution to Hindi literature.",
+    dept: DEPT.artsHumanities,
+    unit: "DSW",
+    photoCount: 3,
+    content: `<p>The Department of Hindi organised a memorial seminar to commemorate the birth anniversary of the great poet Suryakant Tripathi Nirala. Dr. Shilpi Bhattacharya, Dean of the Faculty of Arts and Humanities, began the ceremony by lighting the lamp in front of the portraits of Goddess Saraswati and poet Suryakant Tripathi Nirala.</p>
+<p>Dr. Mohammad Shakeel, Head of the Department of Social Work, highlighted that despite the hardships, his writings stood out, reflecting strength, sensitivity, and humanity. His poems teach us to find meaning in pain and stand against injustice. Dr. Ajay Shukla, Head of the Hindi Department, said that he played an important role in Hindi literature by giving a new direction to poetry. His writings reflect the beauty of nature and the importance of social values. The event ended with a recitation of his famous poem &ldquo;Var De Veena Vadini Var De&hellip;&rdquo;.</p>`,
+  }),
+  record({
+    id: 900062,
+    slug: "hindi-feature-film-aranya-production-completed",
+    date: "10 Feb, 2026",
+    heading: "Successful Completion of Hindi Feature Film &ldquo;Aranya&rdquo;",
+    shortPara: "The Filmmaking Department of Kalinga University completed the production work of the Hindi feature film &ldquo;Aranya&rdquo;.",
+    dept: DEPT.artsHumanities,
+    photoCount: 3,
+    content: `<p>The Filmmaking Department of Kalinga University completed the production work of the Hindi feature film &ldquo;Aranya&rdquo;. The Filmmaking Department not only supported students with the technical resources but also provided complete guidance and support. Aranya is produced under the banner of N Mahi Films Production and NIIRA Educom, and will be released on the N Mahi Films OTT App. The film showcases some serious issues like encroachment of forests in the name of development, misuse of administrative permissions, and displacement of tribal society with sensitivity and realism.</p>
+<p>Director Nitesh Jha said, &ldquo;The film brings out the struggle of the forest and the tribal society, which is often ignored in the glare of development. The basic idea of the film is how some contractors take away the water, forest, and land of the tribals by misusing the permissions given by the administration, and it has a deep negative impact on their lives.&rdquo; Students and instructors were provided with the camera equipment, location support, and post-production facility.</p>
+<p>The Cinematography Director of the film is Sahil Kumar. The story of the film is written by Nitesh Jha, the screenplay by Garv Sharma, and the dialogues by Anisha Mohanty.</p>
+<p><strong>Artists and technical team:</strong> The film stars Anisha Mohanty, Yuvraj Singh, Alok Mishra, Abhishek Sharma, Anmol Pandey, Ghar Sharma, Sudhanshu Singh, Nitesh Jha, Shushant Sharma, Geeta Sharma, Dr. Sandeep Gandhi, Yashpal Besra, Yashu Devangan, Eric Malik, and Abdul Munaf. The music director is Babla Bagchi, the art director is Yuvraj Sahu, the editing is done by Nitesh Jha, the co-editing is done by Ish Mishra, the production manager is Sudhanshu Singh, the line producer is Alok Mishra, and the costumes and make-up are done by Muskan Vishwakarma. The audio dubbing and colour grading are done by Archid Motion Picture, while the VFX work is done by Omkar Sahu, Yashu Devangan, and Abdul Munaf.</p>`,
+  }),
+  record({
+    id: 900063,
+    slug: "webinar-on-tips-to-excel-in-boards",
+    date: "04 Feb, 2026",
+    heading: "A Webinar on - Tips to Excel in Boards (For Class 12th Appearing Students)",
+    shortPara: "We organised an informative webinar for Class 12th students who will appear for board examinations in 2026.",
+    unit: "CCRC",
+    photoCount: 1,
+    content: `<p>We organised a webinar on the topic - &ldquo;Tips to Excel in Boards&rdquo; for Class 12th students who will appear for board examinations in 2026. Around 500 students from across India participated, during which they were informed about the tips and tricks to improve their academic performance. The session covered topics such as smart study planning, revision techniques, answer-writing strategies, time management during exams, stress management, and last-minute preparation tips, helping them perform well in their board examinations in a structured manner.</p>
+<p>The session was conducted by Mr. Sameer Ratnaparkhi, Manager of Career &amp; Corporate Resource Centre, Kalinga University, who shared valuable insights into past academic and professional experiences. He also emphasised the importance of consistency, concept clarity, and mental well-being. The webinar concluded with an interactive Q&amp;A session where students actively engaged and asked exam-related questions.</p>`,
+  }),
+  record({
+    id: 900064,
+    slug: "aapda-mitra-training-program",
+    date: "02 Feb, 2026",
+    heading: "Aapda Mitra Training Program",
+    shortPara: "A total of 27 students from Kalinga University completed the 7-Day Aapda Mitra Training Program.",
+    unit: "NSS",
+    photoCount: 3,
+    content: `<p>A total of 27 students from Kalinga University completed the 7-Day Aapda Mitra Training Program, which was organised by the Disaster Management Department. The training was conducted at the Central Training Institute, Nagar Sena, Raipur, under the guidance of Assistant Professor and NSS Program Officer Dr. Harsha Sharma. Students were provided with practical training in disaster management, search and rescue operations, first aid, fire safety, and mock drills.</p>
+<p>Mr. Upendra Kindo, Deputy Collector (Sub-Divisional Magistrate), Raipur, awarded certificates to the students. Mr. Ajit Kumar Todekar, Assistant, Disaster Management Department, was also present, while the officials appreciated the students for their participation and discipline. Dr. Harsha Sharma stated that such training programs develop a sense of service, leadership, and social responsibility among students during times of disaster.</p>`,
+  }),
+  record({
+    id: 900065,
+    slug: "world-wetlands-day-2026",
+    date: "02 Feb, 2026",
+    heading: "World Wetlands Day Celebration",
+    shortPara: "A World Wetlands Day on the theme - &ldquo;Wetlands and Traditional Knowledge: Celebrating Cultural Heritage&rdquo; was organised by the Leaf &amp; Life Club of the Department of Botany.",
+    dept: DEPT.science,
+    photoCount: 5,
+    content: `<p>The Leaf &amp; Life Club of the Department of Botany at Kalinga University, in association with the Chhattisgarh State Wetlands Authority, celebrated World Wetlands Day on the theme - &ldquo;Wetlands and Traditional Knowledge: Celebrating Cultural Heritage&rdquo;. The gathering brought together University students, students from Government Higher Secondary School, Parsada, naturalists and bird enthusiasts.</p>
+<p>The Chief Guest for the event was Shri AMK Bharos, who stressed the need for prioritising tangible, on-ground conservation efforts, efficient allocation and utilisation of funds, and strict accountability mechanisms that extend far beyond mere conferral of Ramsar site status. The Guest of Honour, Dr. Neetu Harmukh, Scientist at the Chhattisgarh State Wetlands Authority, emphasised how local participation ensures long-term success. Dr. R. Shridhar, Vice-Chancellor of Kalinga University, discussed the traditional conservation practices.</p>
+<p>A birdwatching expedition was organised for participants at Sendh Lake, where they observed various species and learned their behaviour, habitats, and nesting patterns from experienced ornithologists. The Wetland Mitra oath was administered by the Deputy Dean, Academic Affairs &amp; In-Charge Dean, Faculty of Science, Dr. Bendi Anjaneyulu, in which 200 participants pledged to devote themselves to wetland protection. The initiative aligned with the Sustainable Development Goals (SDGs) 4, 13, and 14, promoting environmental awareness, climate action, and biodiversity conservation.</p>`,
+  }),
+  record({
+    id: 900066,
+    slug: "sarathi-diwas-2026",
+    date: "30 Jan, 2026",
+    heading: "Celebration of &ldquo;Sarathi Diwas&rdquo;",
+    shortPara: "A grand celebration of &ldquo;Sarathi Diwas&rdquo; was organised at the University to honour the invaluable contribution of our drivers.",
+    photoCount: 4,
+    content: `<p>A grand celebration of &ldquo;Sarathi Diwas&rdquo; was organised at the University to honour the invaluable contribution of our drivers for performing their duty and maintaining the discipline, safety, and smooth operation of the transport services. On this occasion, all the drivers and bus helpers were felicitated for their dedication, loyalty, and honesty. Dr. R. Shridhar, Vice-Chancellor of Kalinga University, addressed that drivers play an important role in the University and encouraged them to continue working with the same dedication and efforts.</p>
+<p>This program was initiated by Dr. A. Vijayanand, Chief Proctor, Mr. Manish Singh, Admin Manager, Dr. D. M. Sahu, Transport In-Charge, and Mr. Shubham Pramod, Deputy Dean of Student Welfare (DSW). The event not only boosts the morale of drivers but also respectfully acknowledges and appreciates their services.</p>`,
+  }),
+  record({
+    id: 900067,
+    slug: "boot-camp-on-data-empowerment-for-local-innovation",
+    date: "27 Jan, 2026",
+    heading: "Five-Day Boot Camp on &ldquo;Data Empowerment for Local Innovation and Entrepreneurship&rdquo;",
+    shortPara: "A five-day boot camp aimed to strengthen innovation culture and develop an entrepreneurial mindset and practical problem-solving skills.",
+    unit: "IQAC",
+    photoCount: 5,
+    content: `<p>The Internal Quality Assurance Cell (IQAC) successfully organised a Five-Day Boot Camp on &ldquo;Data Empowerment for Local Innovation and Entrepreneurship.&rdquo; The Boot Camp was sponsored by Unnat Bharat Abhiyan (UBA) and IIIT Hyderabad and organised in association with the Institution&rsquo;s Innovation Council (IIC). Dr. R. Shridhar, Vice-Chancellor of Kalinga University, performed the inauguration and highlighted the importance of data-driven innovation and entrepreneurship towards sustainable development and nation-building. Dr. Vijayalaxmi, Director of IQAC, stated that the Boot Camp aims to strengthen innovation culture and develop an entrepreneurial mindset and practical problem-solving skills.</p>
+<p>The Boot Camp featured expert sessions delivered by experienced academicians and professionals of the University. It covered topics like data literacy, data collection and analysis, digital payments, government e-services, digital identity verification, financial inclusion, business model canvas, innovation frameworks, sustainable entrepreneurship, assessment, feedback mechanisms, and issuance of participation and assessment certificates. A total of 80 participants registered for the program, and they were actively engaged in interactive sessions, hands-on activities, assessments, and feedback processes.</p>`,
+  }),
+  record({
+    id: 900068,
+    slug: "77th-republic-day-celebration",
+    date: "26 Jan, 2026",
+    heading: "77th Republic Day Celebration",
+    shortPara: "Kalinga University celebrated the 77th Republic Day of India with great enthusiasm and pride.",
+    unit: "DSW",
+    photoCount: 4,
+    content: `<p>Kalinga University celebrated the 77th Republic Day of India with great pride. The ceremony began with the unfurling of the National Flag, followed by the National Anthem in the presence of faculty members, staff, and students. The celebration reflected the importance of constitutional values followed by the spirit of unity, discipline, democracy, and justice.</p>
+<p>Dr. R. Shridhar, Vice-Chancellor of Kalinga University, addressed the gathering about taking responsibility towards uplifting the nation. The celebration included cultural performances by students, which showcased India&rsquo;s rich cultural heritage and diversity.</p>`,
+  }),
+  record({
+    id: 900069,
+    slug: "saraswati-puja-on-vasant-panchami-2026",
+    date: "23 Jan, 2026",
+    heading: "Saraswati Puja Held on the Occasion of Vasant Panchami",
+    shortPara: "On the auspicious occasion of Vasant Panchami, faculty members, staff, and students gathered to worship Goddess Saraswati, the deity of knowledge, wisdom, and learning.",
+    unit: "DSW",
+    photoCount: 5,
+    content: `<p>On the special occasion of Vasant Panchami, faculty members, staff, and students gathered to worship Goddess Saraswati. It started at 07:15 AM and continued till 09:00 AM. The idol was decorated with flowers, banana leaves, and traditional items, symbolising purity and the arrival of spring. The ceremony began with the Shankhnaad, and the Puja and Hawan were performed, followed by the distribution of sweets.</p>
+<p>Participants were dressed in traditional yellow attire, and a Tilak was applied on their forehead along with the holy threads, which were tied on their wrists. Dr. R. Shridhar, Vice-Chancellor, Kalinga University, highlighted the significance of knowledge, discipline, and cultural values in students&rsquo; lives. The event was well-coordinated by Mr. Shubham Pramod, Deputy DSW, and his team.</p>`,
+  }),
+  record({
+    id: 900070,
+    slug: "media-startup-workshop",
+    date: "22 Jan, 2026",
+    heading: "Media Startup Workshop",
+    shortPara: "A Media Startup Workshop was organised to provide students with knowledge about digital media startups, content creation, and online income generation.",
+    dept: DEPT.artsHumanities,
+    photoCount: 5,
+    content: `<p>The Department of Journalism and Mass Communication organised a Media Startup Workshop under the Media Fest, aimed to provide students with knowledge about digital media startups, content creation, and online income generation. Mr. Devesh Tiwari, founder of CG Box, and Mr. Yashwant Sahu, founder of Bhilai Times, who are popular YouTubers, delivered practical training sessions for students and shared key insights.</p>
+<p>Mr. Devesh Tiwari described that competition on digital platforms is a major challenge and creators should bring unique ideas that stand out. He said that earnings may initially be low, but by posting content regularly and monitoring it through analytical tools, they can achieve good results. Mr. Yashwant Sahu advised students to focus on content quality and building trust instead of just focusing on views and earnings. During the event, students actively asked questions related to various digital platforms, and tools and techniques.</p>
+<p>Dr. Yogesh Vaishnaw, Head of the Department of Journalism, honoured them with a memento, a diary, and a sapling. Podcasts of both experts were also recorded in the University&rsquo;s Podcast Studio, and the recording was used as a live demonstration.</p>`,
+  }),
+  record({
+    id: 900071,
+    slug: "viksit-bharat-young-leader-dialogue-2026",
+    date: "09 Jan, 2026",
+    heading: "Kalinga University Students Represented Chhattisgarh at Viksit Bharat Young Leader Dialogue 2026",
+    shortPara: "Ms. Alisha Yadav, an MBA student, and Ms. Asna Jabi, a BBA LLB student, of our University represented Chhattisgarh at the Viksit Bharat Young Leader Dialogue (VBYLD) 2026.",
+    dept: DEPT.commerceManagement,
+    photoCount: 3,
+    content: `<p>Ms. Alisha Yadav, an MBA student and Ms. Asna Jabi, a BBA LLB student, of our University represented Chhattisgarh at the Viksit Bharat Young Leader Dialogue (VBYLD) 2026. They appeared for the quiz round, essay evaluation, PPT presentation, and a final leadership assessment interview, securing a seat in the finale, held at the iconic Bharat Mandapam, New Delhi. Key themes of the dialogue were innovation, culture, and sustainability.</p>
+<p>Ms. Alisha Yadav presented her ideas on &ldquo;Building a Future-Ready Workforce for Viksit Bharat,&rdquo; focusing on skill development, employability, and preparing youth for global challenges. Ms. Asna Jabi shared her perspective on &ldquo;Women-Led Development: The Key to Viksit Bharat,&rdquo; highlighting the importance of women&rsquo;s empowerment, inclusive governance, and equal opportunities for all genders.</p>`,
+  }),
+  // ---- Sheet 03.12.2026 ----
+  record({
+    id: 900045,
+    slug: "ai-masterclass-for-business-professionals",
+    date: "28 Nov, 2026",
+    heading: "AI Masterclass for Business Professionals",
+    shortPara: "The Career and Corporate Resource Centre organised a one-day AI Masterclass for business professionals.",
+    unit: "CCRC",
+    photoCount: 4,
+    content: `<p>The Career and Corporate Resource Centre (CCRC) of Kalinga University organised a one-day AI Masterclass titled &ldquo;From AI Tools to AI-Powered Work&rdquo; in which more than 150 participants from 20+ organisations participated. The technical sessions were conducted by Mr. Nandkumar S. Pandhe, AI &amp; Automation Specialist and Promoter, Step Up Consultancy Services, Pune.</p>
+<p>The masterclass offered a hands-on learning experience to business professionals as they learnt AI-powered workspaces and productivity features, prompt writing, prompt looping, ChatGPT, Claude Projects, Skills and Artefacts, as well as the application of Microsoft Copilot in Excel for formulas, data transformation, analysis, dashboard creation and automation. Participants were also introduced to Copilot in PowerPoint and the use of AI in Microsoft Outlook and Teams, Copilot Agents, problem-solving approaches, AI-assisted webpage and code creation, and responsible use of AI.</p>
+<p>The masterclass covered technical learning sessions, practical demonstrations, participant interaction, and a concluding valedictory ceremony featuring certificate distribution and a vote of thanks.</p>`,
+  }),
+  record({
+    id: 900046,
+    slug: "constitution-day-2026",
+    date: "26 Nov, 2026",
+    heading: "Constitution Day 2026 Celebration Under the Theme &ldquo;Samvidhan Hamara Swabhiman&rdquo;",
+    shortPara: "The Faculty of Law celebrated Constitution Day 2026 with great enthusiasm and patriotic spirit.",
+    dept: DEPT.law,
+    photoCount: 3,
+    content: `<p>The Faculty of Law celebrated Constitution Day 2026 with great enthusiasm and patriotic spirit under the theme &ldquo;Samvidhan Hamara Swabhiman&rdquo; (Our Constitution, Our Pride). The program was organised in association with the Legal Aid Cell and NSS, in collaboration with CampusOn, and aimed to promote constitutional awareness among students and faculty members. The chief guest was Hon&rsquo;ble Justice Shri Deepak Kumar Tiwari, Former Judge, High Court of Chhattisgarh, and the welcome address was delivered by Mr. Sourabh Shendre, Assistant Professor, Faculty of Law.</p>
+<p>A significant highlight of the celebration was the collective reading of the Preamble to the Constitution of India by the Chief Guest, university dignitaries, Deans, Heads of Departments, faculty members, staff and students. Hon&rsquo;ble Justice Shri Deepak Kumar Tiwari highlighted the significance of constitutional morality, the rule of law, democratic governance and responsible citizenship. Our student Mr. Harsh Rai from LLB 3rd semester highlighted the role of youth in protecting constitutional rights and duties. The program concluded with a vote of thanks delivered by Ms. Ekta Chandrakar, HOD (In-Charge), Faculty of Law.</p>`,
+  }),
+  record({
+    id: 900047,
+    slug: "mou-with-new-gurukul-education-society",
+    date: "27 Feb, 2026",
+    heading: "Kalinga University Signed an MoU with New Gurukul Education Society",
+    shortPara: "We signed a Memorandum of Understanding (MoU) with New Gurukul Education Society (NGES) to offer skill development training programs.",
+    photoCount: 2,
+    content: `<p>We signed a Memorandum of Understanding (MoU) with New Gurukul Education Society (NGES) to offer skill development training programs under the PM Surya Ghar: Muft Bijli Yojana and other government schemes. The MoU aims to enhance employability skills among youth by providing structured training aligned with national renewable energy and livelihood initiatives.</p>
+<p>The MoU was formally signed by Dr. Sandeep Gandhi, Registrar, Kalinga University, and Er. Ujjwal Kumar, Project Head, New Gurukul Education Society, in the presence of the University and organisational representatives. The initiative is led by Dr. Vijayalaxmi, Director of IQAC, along with other IQAC team members. From New Gurukul Education Society, dignitaries present included Mr. Dinesh Khatana, Director, Mr. Vikas Raj Ray, Training Treasurer, and other team members.</p>`,
+  }),
+  record({
+    id: 900048,
+    slug: "blood-donation-camp-2026",
+    date: "26 Feb, 2026",
+    heading: "Blood Donation Camp",
+    shortPara: "We organised a Blood Donation Camp at the university campus in collaboration with Shivnath Blood Centre, Raipur.",
+    unit: "DSW",
+    photoCount: 4,
+    content: `<p>We organised a Blood Donation Camp at the university campus in collaboration with Shivnath Blood Centre, Raipur. The camp was organised by the Office of the Chief Proctor and the Department of Sports. During the camp, a total of 180 donors voluntarily donated blood, contributing to a life-saving cause. Shivnath Blood Centre encouraged the donors by providing certificates and ear pods as a token of appreciation.</p>
+<p>The camp was inaugurated in the gracious presence of Dr. R. Shridhar, Vice-Chancellor, Dr. Lincy Roy (Head HR &amp; Deputy Registrar), and Dr. Rahul Mishra (Dean Academic Affairs &amp; Controller of Examination). The event was successfully conducted under the supervision of Dr. A. Vijayanand (Chief Proctor), D. Kalidoss (Director Sports), and Dr. Sanjeev Yadav (Sports Officer).</p>`,
+  }),
+  record({
+    id: 900049,
+    slug: "guest-lecture-on-body-beyond-body",
+    date: "25 Feb, 2026",
+    heading: "A Guest Lecture on &ldquo;Body Beyond Body&rdquo;",
+    shortPara: "The Department of Yoga and Young Indians, in association with &lsquo;Shri Ganesh Vinayak Eye Hospital&rsquo;, organised a guest lecture.",
+    dept: DEPT.science,
+    photoCount: 10,
+    content: `<p>The Department of Yoga under the Faculty of Science and Young Indians, in association with Shri Ganesh Vinayak Eye Hospital, successfully organised a guest lecture on &ldquo;Body Beyond Body&rdquo;. The session was led by Dr. Anil K. Gupta, Director of Shri Ganesh Vinayak Eye Hospital, along with Dr. Smriti Singh and Mr. Ankit Goyal, the Health Chair of Young Indians. They were warmly welcomed by Dr. Anjanelu Bendi, Dean, Faculty of Science, Kalinga University.</p>
+<p>Dr. Gupta explained that mental health is a part of Vedic Science and is essential for progress in life, emphasising its importance in personal growth. He also said how individuals overlook their unique qualities while trying to imitate others. The expert conducted a power check session with the students and demonstrated how external elements influence the body&rsquo;s bio-electromagnetic field and physical strength. The event was successfully organised with active participation from students and faculty members.</p>`,
+  }),
+  record({
+    id: 900050,
+    slug: "seminar-on-digital-evidence-ambagarh-chowki",
+    date: "23 Feb, 2026",
+    heading: "Seminar on Digital Evidence &amp; its Admissibility at Session Court, Ambagarh Chowki",
+    shortPara: "We organised a Seminar on &ldquo;Digital Evidence &amp; its Admissibility&rdquo; at the Session Court, Ambagarh Chowki.",
+    dept: DEPT.law,
+    photoCount: 1,
+    content: `<p>We organised a Seminar on &ldquo;Digital Evidence &amp; its Admissibility&rdquo; at the Session Court, Ambagarh Chowki. The seminar witnessed active participation from a large number of advocates and was graced by Adv. M. B. Milind (President), Adv. Manoj Yadav (Vice President), Adv. Nikhil Kumar Jha (Secretary), Adv. Dhananjay Pandey, and Adv. Rafique Khan.</p>
+<p>The session was addressed by Ms. Kritika Sahu, Assistant Professor, Faculty of Law, who discussed digital offences, regulatory mechanisms, and the evidentiary significance of electronic records. A detailed discussion was held on the legal framework governing cybercrimes and the admissibility of digital evidence. ${lawSeminarClosing}</p>`,
+  }),
+  record({
+    id: 900051,
+    slug: "national-conference-on-sustainable-futures",
+    date: "20 Feb, 2026",
+    heading: "A National Conference on Sustainable Futures: Culture, Society and Governance in Transition",
+    shortPara: "A two-day National Conference was organised on &ldquo;Sustainable Futures&rdquo;, in which participants from across India and abroad discussed sustainability, governance, and cultural balance.",
+    dept: DEPT.artsHumanities,
+    photoCount: 6,
+    content: `<p>The Faculty of Arts and Humanities organised a two-day National Conference on &ldquo;Sustainable Futures: Culture, Society and Governance in Transition&rdquo; in a hybrid mode in alignment with SDG 1, 2, 3, 4, 5, 6, 8, 10, 11, 12, 13, 15, 16, and 17.</p>
+<p>The Chief Guest of the event was Dr. Santosh Kumar Devangan, Commissioner of the Higher Education Department, Government of Chhattisgarh. He addressed the importance of protecting nature and explained it through an example about Chhattisgarh&rsquo;s tribal traditions, where communities live in harmony with nature. He also highlighted the role of state initiatives in providing education and scholarships in remote areas and measures that improved women&rsquo;s health. Further, he appreciated how e-office systems, online services, and digital platforms are increasing transparency in governance. He stressed that the curriculum must focus on environmental protection, renewable energy, water conservation, and social justice. Dr. Alok Dev emphasised that a nation&rsquo;s strength lies in its inclusivity and stated that a sustainable future offers opportunities for value-based leadership and cultural balance while encouraging environmental conservation.</p>
+<p>A total of 498 research papers were registered for presentation, and the Best Research Paper Awards were presented to Pinky Pradhan, Abhijit Sarkar, Dhiti Sharma, Neelu Farat, and Shamita Singh. Papers were also presented from Dubai and Germany. Scholars and faculty members from 24 other universities also participated in the conference. In the Valedictory Session, Chief Guest Dr. Shirish Chandra Mishra remarked that society, culture, and administration must prevent the exploitation of resources.</p>`,
+  }),
+  record({
+    id: 900052,
+    slug: "seminar-on-digital-evidence-balod",
+    date: "20 Feb, 2026",
+    heading: "&ldquo;From Cyber Trails to Courtroom Truths&rdquo; - A Seminar on Digital Evidence &amp; its Admissibility at District Court, Balod",
+    shortPara: "We organised a Seminar on Digital Evidence &amp; its Admissibility at the District Court, Balod, in collaboration with the Advocates Association, Balod, Chhattisgarh.",
+    dept: DEPT.law,
+    photoCount: 3,
+    content: `<p>We organised a Seminar on &ldquo;From Cyber Trails to Courtroom Truths: Digital Evidence &amp; its Admissibility&rdquo; at the District Court, Balod, in collaboration with the Advocates Association, Balod, Chhattisgarh. The seminar witnessed active participation from a large number of practising advocates and was graced by Adv. Shyam Lal Navratan (Principal District Judge), Adv. Sanjay Kumar Soni (Chief Judicial Magistrate), and Adv. Kiran Kumar Jangale.</p>
+<p>The session was delivered by Ms. Chitika Malhotra, Assistant Professor, Faculty of Law, who focused on digital offences, cyber regulations, and the evidentiary value of electronic records. A detailed discussion was held on the legal framework governing cybercrimes and the admissibility of digital evidence. ${lawSeminarClosing}</p>`,
+  }),
+  record({
+    id: 900053,
+    slug: "seminar-on-cyber-law-and-digital-evidence-bhilai",
+    date: "19 Feb, 2026",
+    heading: "A Seminar on &ldquo;Cyber Law and Digital Evidence: Admissibility in Courts&rdquo; in collaboration with the Advocates Association, Bhilai-3, Family Court, Chhattisgarh",
+    shortPara: "We conducted a seminar on &lsquo;Cyber Law and Digital Evidence: Admissibility in Courts&rsquo; in collaboration with the Advocates Association, Bhilai-3, Chhattisgarh.",
+    dept: DEPT.law,
+    photoCount: 2,
+    content: `<p>We conducted a seminar on &ldquo;Cyber Law and Digital Evidence: Admissibility in Courts&rdquo; in collaboration with the Advocates Association, Bhilai-3, Chhattisgarh. The seminar saw active participation from a large number of practising advocates and was graced by Adv. Sheikh Arsaf, 1st Additional District Judge, with Adv. Bhupesh Kumar Basant, Chief Judicial Magistrate and Adv. Abhinav Dahariya, 1st Class Magistrate.</p>
+<p>The session was delivered by Ms. Harleen Kaur, Assistant Professor, Faculty of Law, who discussed Cyber Law, with strong emphasis on digital offences, cyber regulations, and the evidentiary value of electronic records. She also highlighted statutory compliance, procedural safeguards, and judicial standards applicable to electronic evidence. Senior judicial officers, including Family Court Judges, Special Judges, Additional Sessions Judges, and Civil Judges, graced the event.</p>`,
+  }),
+  record({
+    id: 900054,
+    slug: "ku-hackathon-2026",
+    date: "17 Feb, 2026",
+    heading: "KU Hackathon 2026",
+    shortPara: "A 24-hour non-stop Hackathon competition was organised by the Department of Computer Science and the Faculty of Information Technology.",
+    dept: DEPT.informationTechnology,
+    photoCount: 8,
+    content: `<p>The Department of Computer Science and the Faculty of Information Technology successfully organised Hackathon-2026, a 24-hour non-stop innovation challenge. Aiming to promote creativity, teamwork, and real-world problem-solving skills among students, it was based on four major domains - FinTech, Gaming &amp; Gamification, Cybersecurity, and Waste Management. The competition was conducted in three rounds, where different teams presented their ideas, prototypes, and final implementations to the judges.</p>
+<p>The convenor of the event was Dr. Omprakash Dewangan, Head of the Department, Faculty of CS &amp; IT, and the event was coordinated by Dr. Kamlesh Kumar Yadav, Assistant Professor, Faculty of CS &amp; IT. The Chief Guest for the inaugural day was Mr. Suman Kumar Gupta, Director and Head of Bureau of Indian Standards, and on the Valedictory day, the Chief Guest was Dr. M. R. Khan, Principal of Government Engineering College.</p>
+<h3>The winners of the KU Hackathon 2026 were:</h3>
+<ul>
+  <li><strong>1st Prize:</strong> INR 25,000/- awarded to Team IAM from Gita Autonomous Colleges, Bhubaneswar</li>
+  <li><strong>2nd Prize:</strong> INR 15,000/- awarded to Team Revenue Minds from Woolf University</li>
+  <li><strong>3rd Prize:</strong> INR 10,000/- awarded to Team Creative Works from LNCT University, Bhopal</li>
+  <li><strong>4th Prize:</strong> INR 7,500/- awarded to Team Peryton from Kalinga University</li>
+</ul>
+<h3>Four consolation prizes of INR 5,000/- each were awarded to:</h3>
+<ul>
+  <li>Team UNFAZED from Shri Shankaracharya Institute of Professional Management &amp; Technology (SSIPMT), Raipur</li>
+  <li>Team Q2Devs from Gandhi Engineering College (GEC), Bhubaneswar</li>
+  <li>Team MD and Team Syntax Error from Kalinga University</li>
+</ul>`,
+  }),
+  record({
+    id: 900055,
+    slug: "seminar-on-ipr-arbitration-and-mediation-raipur",
+    date: "17 Feb, 2026",
+    heading: "A Seminar on IPR, Arbitration, and Mediation at District Court, Raipur",
+    shortPara: "We organised a seminar on IPR, Arbitration, and Mediation at the District Court, Raipur, in coordination with the Advocates Association.",
+    dept: DEPT.law,
+    photoCount: 3,
+    content: `<p>We organised a seminar on IPR, Arbitration, and Mediation at the District Court, Raipur, in coordination with the Advocates Association. Practising advocates actively participated, and it was graced by the presence of Adv. Hitendra Tiwari, President. A total of 16 members of the Bar Council/Advocates Association were present during the program.</p>
+<p>The session focused on strengthening legal understanding of Intellectual Property Rights (IPR), arbitration procedures, and mediation mechanisms under the framework of Alternative Dispute Resolution (ADR). Considering the increasing commercial disputes and intellectual property conflicts, emphasis was laid on structured dispute resolution mechanisms. The expert session was delivered by Dr. Azim Khan, Dean, Faculty of Law, along with Ms. Saloni Tyagi, In-charge HoD, Faculty of Law, who discussed statutory provisions governing intellectual property laws, arbitration frameworks, mediation processes, drafting of arbitration clauses, enforceability of arbitral awards, and recent judicial developments. Senior judicial officers, including the Principal District &amp; Sessions Judge, Family Court Judges, Special Judges, Additional Sessions Judges, and Civil Judges of the district, graced the occasion.</p>`,
+  }),
+  record({
+    id: 900056,
+    slug: "fdp-on-21st-century-education-under-nep-2020",
+    date: "16 Feb, 2026",
+    heading: "7-Day Online FDP on 21st Century Education under NEP 2020",
+    shortPara: "The Faculty of Education, Kalinga University, in collaboration with Columbia College, Raipur, successfully conducted a 7-Day Online Faculty Development Program.",
+    dept: DEPT.education,
+    photoCount: 3,
+    content: `<p>The Faculty of Education, Kalinga University, in collaboration with Columbia College, Raipur, successfully conducted a 7-Day Online Faculty Development Program (FDP) on &ldquo;21st Century Education under NEP 2020: Innovation, Inclusivity and Digital Futures.&rdquo;</p>
+<p>Under the guidance of Prof. Dr. Shraddha Verma, Professor &amp; Dean, Faculty of Education, Kalinga University, and Dr. Arun Kumar Dubey, Principal, Columbia College, the FDP program offered lectures on NEP 2020, digital learning, assessment, AI, and holistic education. The program was smoothly coordinated by Prof. Dr. Lubhawani Tripathi and Dr. Abha Dubey.</p>`,
+  }),
+  record({
+    id: 900057,
+    slug: "seminar-on-cyber-law-rajnandgaon",
+    date: "12 Feb, 2026",
+    heading: "High-Impact Seminar on Cyber Law at District Court, Rajnandgaon",
+    shortPara: "We organised a High-Impact Seminar on Cyber Law at the District Court, Rajnandgaon, in which more than 160 advocates, along with the 16 Hon&rsquo;ble Judges, participated.",
+    dept: DEPT.law,
+    photoCount: 2,
+    content: `<p>We organised a High-Impact Seminar on Cyber Law at the District Court, Rajnandgaon, in which more than 160 advocates, along with the 16 Hon&rsquo;ble Judges, participated. The seminar focused on strengthening legal understanding of digital evidence, cybercrime laws, and the evolving jurisprudence surrounding electronic records in the justice delivery system. The program was graced by Hon&rsquo;ble Shri Vijay Kumar Hota, Principal District &amp; Sessions Judge, Rajnandgaon, along with senior judicial officers, including Family Court Judges, Special Judges, Additional Sessions Judges, and Civil Judges of the district.</p>
+<p>The session was delivered by Dr. Azim Khan, Dean, Faculty of Law, and Dr. Palak Sharma, Assistant Professor, Faculty of Law, Kalinga University, who discussed statutory provisions, landmark judicial precedents, admissibility standards under electronic evidence law, and practical challenges faced in trial courts. Participants gained clarity on procedural safeguards, evidentiary requirements, and contemporary cyber legal issues. The event was well-coordinated by the university&rsquo;s Faculty of Law team.</p>`,
+  }),
+  record({
+    id: 900058,
+    slug: "hindi-feature-film-aranya-released",
+    date: "10 Feb, 2026",
+    heading: "Hindi Feature Film &lsquo;Aranya&rsquo; Released",
+    shortPara: "Hindi Feature Film &lsquo;Aranya&rsquo;, produced in association with Kalinga University, is officially released on February 10.",
+    dept: DEPT.artsHumanities,
+    photoCount: 1,
+    content: `<p>Hindi Feature Film &lsquo;Aranya&rsquo;, produced in association with Kalinga University, was officially released on February 10 on the N Mahi Films OTT App. Directed by Mr. Nitesh Jha, the film is already drawing attention for its strong social message on serious issues, such as forest encroachment in the name of development, the misuse of administrative permissions, and the displacement of tribal communities from their traditional lands.</p>
+<p>Mr. Sahil Kumar&rsquo;s cinematography beautifully captured the natural essence of the forests. The film features a talented ensemble cast, including Ms. Anisha Mohanty, Mr. Yuvraj Singh, Mr. Alok Mishra, Mr. Abhishek Sharma, Mr. Anmol Pandey, Mr. Sudhanshu Singh, Mr. Nitesh Jha, and others. Music is composed by Mr. Babla Bagchi, with art direction by Mr. Yuvraj Sahu.</p>`,
+  }),
+  record({
+    id: 900059,
+    slug: "8th-annual-sports-fest-2026",
+    date: "04 Feb, 2026",
+    heading: "8th Annual Sports Fest 2026",
+    shortPara: "The Department of Sports, in association with the Dean of Students Welfare, successfully organised the 8th Annual Sports Fest 2026.",
+    unit: "Sports",
+    photoCount: 7,
+    content: `<p>The Department of Sports, in association with the Dean of Students Welfare, successfully organised the 8th Annual Sports Fest 2026, in which students, faculty, and staff actively participated. During the inaugural program, students from different departments, along with their sports coordinator, performed a March-Past followed by an inspiring speech by the Guest of Honour, Dr. Rajeev Kumar, Chairman of Kalinga University.</p>
+<ul>
+  <li><strong>Day One (04-02-2026):</strong> Athletics (track and field), featuring six track events - 100 m, 200 m, 400 m, 800 m, 1500 m, and 4&times;100 m relay, along with five field events for both boys and girls.</li>
+  <li><strong>Day Two (05-02-2026):</strong> Outdoor team games, including Cricket (Boys &amp; Girls), Football (Boys), Kho-Kho (Boys &amp; Girls), and Tug of War (Men &amp; Women).</li>
+  <li><strong>Day Three (06-02-2026):</strong> Basketball (Men &amp; Women), Volleyball (Men &amp; Women), and Kabaddi (Men &amp; Women).</li>
+</ul>
+<p>The closing ceremony commenced at 4:00 p.m., where the Chief Guest, Mr. Rajesh Chouhan, a former Indian cricketer, congratulated all the winners and participants with his inspiring words. Winners were awarded medals and certificates by the dignitaries. The event concluded with the National Anthem and a vote of thanks from Dr. Sandeep Gandhi, Registrar of Kalinga University.</p>`,
+  }),
   // ---- Sheet 01.12.2026 ----
   record({
     id: 900015,

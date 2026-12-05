@@ -16,7 +16,9 @@ import StudentActivities from "@/app/components/department/student_activities";
 import { getLocalEventActivities } from "@/app/lib/localNewsEvents";
 
 const ccrcEvents = getLocalEventActivities([
+  "ai-masterclass-for-business-professionals",
   "training-session-on-group-discussion-and-personal-interview",
+  "webinar-on-tips-to-excel-in-boards",
 ]);
 const cards = [
   {
