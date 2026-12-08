@@ -15,6 +15,7 @@ export default function SustainabilitySectionPicker({
     sections = [],
     activeId,
     onSelect,
+    ariaLabel = "Sustainability sections",
 }) {
     const [isOpen, setIsOpen] = useState(false);
 
@@ -27,7 +28,7 @@ export default function SustainabilitySectionPicker({
     };
 
     return (
-        <nav aria-label="Sustainability sections">
+        <nav aria-label={ariaLabel}>
             <button
                 type="button"
                 onClick={() => setIsOpen((previous) => !previous)}

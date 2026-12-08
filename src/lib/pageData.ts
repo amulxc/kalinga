@@ -417,6 +417,12 @@ export const pageDataMap: Record<string, PageData> = {
         title: "News & Events",
         banner: "https://cdn.kalingauniversity.ac.in/news-and-events/news-and-event.jpg",
     },
+    "/news-and-events/research-to-publication-excellence-2027": {
+        slug: "/news-and-events/research-to-publication-excellence-2027",
+        title: "Research to Publication Excellence (RPE) 2027",
+        breadcrumbLabel: "Research to Publication Excellence (RPE)",
+        banner: "/news-and-events/2026-events/research-to-publication-excellence-2027/1.webp",
+    },
     "/news-and-events/[slug]": {
         slug: "/news-and-events/[slug]",
         title: "News & Events",
