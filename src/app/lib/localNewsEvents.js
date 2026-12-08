@@ -6,7 +6,7 @@
  * event detail pages, department/course "Events and Activities" sliders, the
  * IQAC page, etc.) picks them up without any changes of its own.
  *
- * Source: "Events Sheet - Website" (sheets 20.11.2026 to 04.12.2026) and the
+ * Source: "Events Sheet - Website" (sheets 20.11.2026 to 08.12.2026) and the
  * "Events - Website - 2026" doc; photos from the matching Drive folders, stored under
  * /public/news-and-events/2026-events/<slug>/.
  *
@@ -77,6 +77,202 @@ const lawSeminarClosing =
   "Senior judicial officers, including Family Court Judges, Special Judges, Additional Sessions Judges, and Civil Judges, graced the seminar.";
 
 export const LOCAL_NEWS_EVENTS = [
+  // ---- Upcoming (registrations open) ----
+  // Has its own page at /news-and-events/research-to-publication-excellence-2027,
+  // which takes over this slug's detail route. Dated to its opening workshop.
+  record({
+    id: 900082,
+    slug: "research-to-publication-excellence-2027",
+    date: "18 Jan, 2027",
+    heading: "Research to Publication Excellence (RPE): From Research Foundations to Scholarly Impact",
+    shortPara: "A six-month hybrid programme (January &ndash; June 2027) by the Knowledge Resource Centre and Hive Mind: The Research Club on research methodology, data analytics and scholarly publishing. Early-bird registration closes on 31st December 2026.",
+    photoCount: 1,
+    content: `<p>The Research to Publication Excellence (RPE) is a six-month hybrid programme (January 2027 &ndash; June 2027) designed to strengthen research methodology, digital research skills, data analytics and scholarly publishing competencies. Through expert-led workshops, hands-on training and live demonstrations, participants will gain practical experience with Python, SPSS, AI research tools, OpenRefine, PRISMA, VOSviewer, Biblioshiny and Zotero.</p>`,
+  }),
+  // ---- Sheet 08.12.2026 ----
+  record({
+    id: 900083,
+    slug: "bioinnovate-2026-start-ups-in-biotechnology",
+    date: "25 Aug, 2026",
+    heading: "Bioinnovate 2026: Start-ups in Biotechnology",
+    shortPara: "The event aimed to highlight the emerging opportunities in the Biotechnology sector.",
+    dept: DEPT.science,
+    photoCount: 4,
+    content: `<p>The Department of Biotechnology conducted an Institution&rsquo;s Innovation Council (IIC) activity titled &ldquo;BioInnovate 2026: Start-Ups in Biotechnology&rdquo;, aimed to highlight the emerging opportunities in the Biotechnology sector.</p>
+<h3>Key Dignitaries &amp; Participants</h3>
+<ul>
+  <li><strong>Dr. Amit Dubey</strong> - Scientist D, Chhattisgarh Council of Science and Technology (CGCOST), Distinguished Resource Person</li>
+  <li><strong>Dr. Sandeep Gandhi</strong> - Registrar, Kalinga University</li>
+  <li><strong>Dr. Bendi Anjaneyulu</strong> - Deputy DAA &amp; In-charge Dean, Faculty of Science, Kalinga University</li>
+  <li><strong>Dr. Sushma Dubey</strong> - Head, Department of Biotechnology, Kalinga University</li>
+  <li><strong>Faculty Members</strong> - Department of Biotechnology (Kalinga University) and Mata Karma College (Mahasamund)</li>
+  <li><strong>Students</strong> - 190+ students from Kalinga University and Mata Karma College, Mahasamund, Chhattisgarh</li>
+</ul>
+<p>Students actively participated in the interactive session by Dr. Amit Dubey, which helped students understand the journey from idea generation and research innovation to start-up development and commercialisation.</p>
+<p>Dr. Arpita Shrivastava, Assistant Professor, Department of Biotechnology, served as the event coordinator, supported by the dedicated Organising Committee.</p>`,
+  }),
+  record({
+    id: 900084,
+    slug: "mega-tree-plantation-drive-2026",
+    date: "22 Aug, 2026",
+    heading: "Mega Tree Plantation Drive",
+    shortPara: "We organised a Mega Tree Plantation Drive at the University&rsquo;s Campus to promote environmental conservation and sustainability.",
+    unit: "DSW",
+    photoCount: 11,
+    content: `<p>We organised a Mega Tree Plantation Drive at the University&rsquo;s Campus to promote environmental conservation and sustainability. The initiative was led by Dr. Lincy Roy, Deputy Registrar, Kalinga University, in association with the Dean of Students&rsquo; Welfare (DSW) Admin Department and Team.</p>
+<p>The drive saw enthusiastic participation from the University&rsquo;s non-teaching faculty members, and more than 300 saplings were planted across the campus. The Mega Tree Plantation Drive reflects our commitment towards developing a greener, cleaner, healthier, and sustainable campus.</p>`,
+  }),
+  record({
+    id: 900085,
+    slug: "fdp-on-innovation-ai-and-research-in-higher-education",
+    date: "17 Aug, 2026",
+    heading: "FDP on &ldquo;Innovation, AI, and Research in Higher Education&rdquo;",
+    shortPara: "It aimed to strengthen the knowledge of faculty members in innovation, artificial intelligence, research, and emerging trends in higher education.",
+    dept: DEPT.education,
+    photoCount: 3,
+    content: `<p>The Faculty of Education organised a 7-Day Faculty Development Programme (FDP) on &ldquo;Innovation, AI, and Research in Higher Education&rdquo; in online mode. It aimed to strengthen the knowledge of faculty members in innovation, artificial intelligence, research, and emerging trends in higher education. It was organised in academic collaboration with Mahatma Gandhi Balika Vidyalaya (P.G.) College, Firozabad; St. Thomas College, Bhilai Nagar; and ASMA Institute of Management, Pune.</p>
+<p>The programme featured sessions by Dr. Emmanuel Hans, Dr. Sandhya Dwivedi, Dr. Dipti Santosh, Prof. Prashant Shrivastava, Dr. Ganesh Tannu, Dr. Bijender Singh, Dr. Vikash Bhardwaj, and Dr. Vishal Goswami. They covered topics such as Artificial Intelligence and Research; Social Media, Mental Health and Anger Management; Innovative Teaching Approaches; Innovation in Higher Education; Hypothesis Development and Testing Tools; AI-enabled innovation in higher education; emerging trends; and academic excellence.</p>
+<p>Their sessions offered practical insights into research practices, innovative pedagogy, responsible use of AI, technology-enabled teaching and learning, and contemporary challenges in higher education.</p>`,
+  }),
+  record({
+    id: 900086,
+    slug: "10-crore-drug-free-pledges-mega-campaign-2026",
+    date: "13 Aug, 2026",
+    heading: "10 Crore Drug-Free Pledges Mega Campaign 2026",
+    shortPara: "It aimed to spread awareness among students about the importance of a healthy, positive, and substance-free lifestyle.",
+    unit: "NSS",
+    photoCount: 5,
+    content: `<p>Aligned with Prime Minister Shri Narendra Modi&rsquo;s vision of a Nasha Mukt Bharat, we organised the &ldquo;10 Crore Drug-Free Pledges Mega Campaign&rdquo; under the aegis of the Nasha Mukt Bharat Abhiyaan and Mission SPANDAN. It aimed to spread awareness among students about the importance of a healthy, positive, and substance-free lifestyle.</p>
+<p>The programme was graced by the presence of Vice-Chancellor Dr. R. Shridhar, Pro-Vice-Chancellor Dr. Monika Sethi Sharma, and esteemed Brahma Kumari Ruchika Didi and Brahma Kumari Monika Didi from Shanti Niketan.</p>
+<p>Brahma Kumaris delivered an inspiring session on Nasha Mukti (freedom from addiction) and guided them to overcome negative thoughts and emotional challenges and have a positive outlook towards life. Brahma Kumari Monika Didi led the students and participants in taking the Nasha Mukt Bharat Pledge.</p>
+<p>NCC cadets and Youth India (YI) students actively participated, and the programme was seamlessly coordinated by Dr. Harsha Sharma, NSS Programme Officer, with the active support of the Dean of Students Welfare (DSW) Team, faculty members, and university staff.</p>`,
+  }),
+  // ---- Sheet 07.12.2026 ----
+  record({
+    id: 900072,
+    slug: "dice-programme-field-visit-and-idea-creation",
+    date: "28 Sep, 2026",
+    heading: "DICE Programme 2nd Activity - Field Visit &amp; Idea Creation",
+    shortPara: "It aimed to provide practical exposure in academics, research, innovation, and the technological ecosystem.",
+    photoCount: 5,
+    content: `<p>We organised the 2nd Activity &ndash; &ldquo;Field Visit and Idea Creation (Invitation of Ideas from Students)&rdquo; under the Developing Innovation Culture and Entrepreneurship (DICE) Programme for the allotted school, PM SHRI Kendriya Vidyalaya, Naya Raipur, at the University campus. It aimed to provide practical exposure in academics, research, innovation, and the technological ecosystem, encouraging them to explore advanced technologies. Mr. Rupesh Kumar Mahobe, TGT (Work Experience), PM SHRI Kendriya Vidyalaya, encouraged students to identify real-world problems and develop innovative solutions. A dedicated session on Innovation was conducted by Dr. Vijayalaxmi, Director, IQAC. The students visited our Centres of Excellence (CoEs), where they learned about different technologies and their industrial applications.</p>
+<ul>
+  <li>At the CoE BDS lab, they explored Artificial Intelligence (AI), Robotics, and Drone Technology.</li>
+  <li>In the Electric Vehicle training centre, they learned about the components, working principles, and practical applications of EVs.</li>
+  <li>At the CoE of IIOT and C.I.F. (Central Instrumentation Facility), students were introduced to advanced laboratory instruments and research-related technological applications.</li>
+  <li>At the CoE of Ultratech, students understood different raw materials, cement properties, and the various components involved in the manufacturing process.</li>
+</ul>
+<p>The initiative enabled students to explore new technologies and develop innovative thinking and an entrepreneurial mindset.</p>`,
+  }),
+  // No photos in the Drive folder yet: the cards fall back to the default image.
+  record({
+    id: 900073,
+    slug: "education-sculptor-award-2026",
+    date: "26 Sep, 2026",
+    heading: "State-Level Seminar-cum-Felicitation Ceremony - &ldquo;Education Sculptor Award 2026&rdquo;",
+    shortPara: "MD Education Society, Saraipali, organised the State-Level Seminar-cum-Felicitation Ceremony &ldquo;Education Sculptor Award - 2026&rdquo;.",
+    photoCount: 0,
+    content: `<p>MD Education Society, Saraipali, as part of the Chhattisgarh Silver Jubilee Celebrations, organised the State-Level Seminar-cum-Felicitation Ceremony &ldquo;Education Sculptor Award - 2026&rdquo; at the University auditorium.</p>
+<p>The event brought together distinguished personalities from 33 districts of Chhattisgarh. Chief Guest Hon&rsquo;ble Shri Sudhir Gautam, Chairman of the Chhattisgarh State Education Commission, addressed the outstanding teachers and added that identifying and encouraging the exceptional work of teachers is a truly inspiring endeavour. Shri Pramod Dehari, key representative of Bhumi Buildcon &amp; Developers, was also present as a Special Guest.</p>
+<p>A total of 125 popular teachers from across the state were honoured on stage. A major highlight of the conference was the release of a souvenir highlighting new dimensions of teachers&rsquo; innovations and the importance of traditional wisdom.</p>`,
+  }),
+  record({
+    id: 900074,
+    slug: "atal-vaani-seminar-on-green-energy-and-climate-solutions",
+    date: "24 Sep, 2026",
+    heading: "ATAL VAANI National Seminar on Green Energy and Climate Solutions",
+    shortPara: "The bilingual seminar (English and Bengali) centred on the theme &ldquo;Green Energy and Climate Solutions: Strategies for a Sustainable Nation.&rdquo;",
+    dept: DEPT.science,
+    photoCount: 4,
+    content: `<p>The Department of Botany &amp; Microbiology, Faculty of Science &amp; Faculty of Technology, successfully concluded the two-day AICTE-sponsored ATAL Vibrant Advocacy for Advancement and Nurturing of Indian Languages (VAANI) Seminar. The bilingual seminar (English and Bengali) centred on the theme &ldquo;Green Energy and Climate Solutions: Strategies for a Sustainable Nation.&rdquo; It aimed to promote multilingual academic communication and scientific research through Indian languages.</p>
+<p>The chief guest of the seminar was Mr B. Ananda Babu, Retired Principal Chief Forest Conservator of Forests (2024-25), and Director, Chhattisgarh Forest Development Corporation &amp; Chhattisgarh State Forest Research Institute. It brought together more than 70 participants from 13 institutions nationwide, including scientists, researchers, environmental experts, academicians, faculty members, research scholars, and students.</p>
+<p>The seminar was organised under the guidance of Dr. Bendi Anjaneyulu, Dean (In-charge), Faculty of Science, &amp; Deputy Dean of Academic Affairs, in the presence of Dr. R. Shridhar, Vice-Chancellor, Dr. Vijayalaxmi Biradar, Director, IQAC, and Deans and Heads of the Departments from the Faculty of Science. It was coordinated by Dr. Deepa Biswas, Head, Department of Botany &amp; Dr. Priyambada Singh, Head, Department of Microbiology.</p>
+<p>The dignitaries highlighted the evolving role of Green technology, climate change, and nanotechnology in addressing societal challenges through research, innovation, and sustainable technological advancements. All technical sessions were delivered in both English and Bengali languages for effective dissemination of scientific concepts among participants.</p>
+<p>Distinguished experts delivered lectures on a wide range of topics, including agroforestry and minor forest products, sustainable natural fibre technologies, climate-resilient crop development, circular waste management, green technologies for bioenergy and biofertilizer production, climate mitigation strategies, AI and IoT applications in disaster management, advanced wastewater nanotechnology, wildlife conservation, and circular economy and resource conservation.</p>
+<p>The seminar concluded with a collective commitment to promote sustainable research, innovation, and environmental awareness while strengthening the role of Indian languages, particularly English and Bengali.</p>`,
+  }),
+  record({
+    id: 900075,
+    slug: "workshop-on-home-remedy-preparations-for-common-ailments",
+    date: "23 Sep, 2026",
+    heading: "Workshop on Home Remedy Preparations For Common Ailments",
+    shortPara: "The event brought together more than 200 students and faculty members from Kalinga University and Mata Karma College, Mahasamund.",
+    dept: DEPT.science,
+    photoCount: 4,
+    content: `<p>The Faculty of Science, through its Department of Biotechnology and Department of Yoga, organised a workshop titled &ldquo;Home Remedy Preparations for Common Ailments,&rdquo; which aimed to educate participants about traditional wellness practices. Organised in collaboration with BioVision and Campus On, the event brought together more than 200 students and faculty members from Kalinga University and Mata Karma College, Mahasamund.</p>
+<p>Dr. Rajesh Kumar Manik, Head of the Department of Yoga, demonstrated the preparation and application of natural ingredients, hygiene, and the scientific limitations of home-based solutions.</p>
+<p>The event concluded with a Q&amp;A session followed by a valedictory address by Dr. Monika Sethi Sharma, Pro-Vice-Chancellor, Kalinga University, and Dr. Bendi Anjaneyulu, Deputy DAA &amp; In-charge Dean, Faculty of Science.</p>`,
+  }),
+  record({
+    id: 900076,
+    slug: "national-pharmacovigilance-awareness-week-2026",
+    date: "18 Sep, 2026",
+    heading: "6<sup>th</sup> &ldquo;National Pharmacovigilance Awareness Week Celebration&rdquo;",
+    shortPara: "It aimed to create awareness among students about pharmacovigilance, ADR reporting, and the importance of safe and rational use of medicines.",
+    dept: DEPT.pharmacy,
+    photoCount: 5,
+    content: `<p>The Faculty of Pharmacy in association with AIIMS Raipur, Chhattisgarh, celebrated the 6th National Pharmacovigilance Awareness Week, organised on the theme &ldquo;Promoting Rational Use of Medicines through Pharmacovigilance: A Step towards Safer Healthcare.&rdquo; It aimed to create awareness among students about pharmacovigilance, adverse drug reaction (ADR) reporting, and the importance of safe and rational use of medicines. More than 100 students from M. Pharm, B. Pharm, D. Pharm, and Pharm. D attended the event.</p>
+<p>A guest lecture was organised under the guidance of Dr. Sandip Prasad Tiwari, Principal, Faculty of Pharmacy, Kalinga University, and Dr. L. Shrikanth, Principal, Institute of Pharmacy. Students were familiarised with the Pharmacovigilance Programme of India (PvPI), the Materiovigilance Programme of India (MvPI), and the rational use of medicines. They also received information about World Patient Safety Day, observed on 17th September each year to create awareness about patient safety and develop action plans. The different types of ADRs and methods of ADR reporting were also introduced.</p>
+<p>A poster-making and presentation competition was organised in which 20 students participated and presented creative and informative posters.</p>
+<h3>The winners were:</h3>
+<ul>
+  <li><strong>First prize</strong> - Ms. Shreya Soni, D. Pharm, Second Year</li>
+  <li><strong>Second prize</strong> - Ms. Samiksha Gupta, B. Pharm, Seventh Semester</li>
+  <li><strong>Third prize</strong> - Mr. Prakash Kumar, B. Pharm, Seventh Semester</li>
+</ul>`,
+  }),
+  record({
+    id: 900077,
+    slug: "tlm-competition-2026",
+    date: "12 Jan, 2026",
+    heading: "Teaching Learning Material (TLM) Competition",
+    shortPara: "We organised a Teaching Learning Material (TLM) Competition and Exhibition, in which B.Ed. students actively participated.",
+    dept: DEPT.education,
+    photoCount: 4,
+    content: `<p>The Faculty of Education organised a Teaching Learning Material (TLM) Competition and Exhibition, in which B.Ed. students actively participated and showcased innovative and effective classroom-oriented teaching aids. Participants explained the objectives, methodology, and practical application of their TLMs to the jury. Dr. Shilpi Shrivastava, Head, Department of Chemistry, appreciated the originality and relevance of students&rsquo; materials. Dr. Shraddha Verma, Dean &amp; Professor, Faculty of Education, highlighted the importance of innovative teaching aids in enhancing student engagement. Ms. Aruna Singh (B.Ed. Semester I) secured the First Prize, while Ms. Vaibhavi Sahu (B.Ed. Semester I) secured the Second Prize. Certificates of participation were distributed to all participants.</p>`,
+  }),
+  record({
+    id: 900078,
+    slug: "best-school-teachers-awards-2025",
+    date: "10 Jan, 2026",
+    heading: "Best School Teachers&rsquo; Awards 2025",
+    shortPara: "To honour the guiding lights of our society and to recognise their dedication to shaping young minds, we proudly hosted the Best School Teachers&rsquo; Awards 2025.",
+    unit: "DSW",
+    photoCount: 6,
+    content: `<p>To honour the guiding lights of our society and to recognise their dedication to shaping young minds, we proudly hosted the Best School Teachers&rsquo; Awards 2025. Organised under the guidance of Dr. R. Shridhar, Vice-Chancellor, educators, institutional leaders, and policymakers were present from different institutions. The guest of honour was Mr. A. N. Banjara, Deputy Director &ndash; School Education, Government of Chhattisgarh. Jury members were Dr. Rahul Mishra, Dean &ndash; Academic Affairs, and Dr. Shraddha Verma, Dean &ndash; Education. Registrar, Dr. Sandeep Gandhi, highlighted the vision of the University and the objective of the program.</p>
+<p>The <strong>Role Model Award</strong>, carrying prize money of <strong>INR 15,000/-</strong>, was conferred upon Mr. Sushil Kumar Patel of Government Higher Secondary School, Mitthu Nawagaon. The <strong>Academic Leader Award</strong>, carrying prize money of <strong>INR 12,000/-</strong>, was presented to Mr. Yogesh Popat, Principal, Delhi World Public School, Bhatapara. The <strong>Emerging Teacher Award</strong>, carrying prize money of <strong>INR 10,000/-</strong>, was awarded to Mr. Aman Mandhre (26) of Shivam Educational Academy, Raipura. The <strong>Subject-specific Excellence Award</strong> and the <strong>Rising Star Award</strong> were also presented with <strong>INR 5,000/-</strong> each.</p>`,
+  }),
+  record({
+    id: 900079,
+    slug: "national-conference-on-bhartiya-bhasha-pariwar",
+    date: "09 Jan, 2026",
+    heading: "Two-Day National Conference on Bhartiya Bhasha Pariwar: New Horizons, New Visions, and the Future of Linguistic Unity",
+    shortPara: "A two-day National Conference was organised in collaboration with Bharatiya Bhasha Samiti (Ministry of Education, Government of India).",
+    photoCount: 4,
+    content: `<p>A two-day National Conference on the theme &ldquo;Indian Language Family: New Horizons, New Perspectives and the Future of Linguistic Unity&rdquo; was organised in collaboration with Bharatiya Bhasha Samiti (Ministry of Education, Government of India). Over 21 Speakers and 179 participants emphasised the need to respect all Indian languages and promote Hindi as the connecting language of the nation. The Bharatiya Bhasha Parivar booklet was released during the conference.</p>
+<p>The chief guest of the event was Shri Alok Dev, Additional Director, Department of Public Relations, who highlighted that languages are not means of communication but the backbone of our civilisation. Dr. Anuradha Dubey, Public Relations Officer of the Tourism Department, mentioned linguistic awareness, Professor Varaprasad of Amity University highlighted the importance of Hindi as a mother tongue, Ms. Ruchi Sharma, Joint Collector, stated that Indian languages have rich scientific and philosophical significance, and Dr. Subhash Mishra, a senior journalist, highlighted the equal representation of all languages. The program concluded with a vote of thanks by the Convenor, Dr. A. Rajshekhar.</p>`,
+  }),
+  record({
+    id: 900080,
+    slug: "mou-with-young-indians-cii-2026",
+    date: "06 Jan, 2026",
+    heading: "Kalinga University Joins Hands with Young Indians (CII)",
+    shortPara: "We have signed an MoU with Young Indians (Yi), an integral initiative of the Confederation of Indian Industry (CII), for a further period of three years.",
+    photoCount: 2,
+    content: `<p>We have signed an MoU with Young Indians (Yi), an integral initiative of the Confederation of Indian Industry (CII), for a further period of three years. It aims to strengthen student engagement, leadership development, and nation-building activities in the university. The MoU was signed by Dr. Sandeep Gandhi, Registrar and Ms. Priyanka Gwalani, Chair, Young Indians. Dr. Sandeep Gandhi stated that the MoU reflects the university&rsquo;s commitment to holistic education beyond classrooms, and Ms. Priyanka Gwalani emphasised that Yi aims to empower young minds to become change-makers and responsible citizens. Through this partnership, students will participate in Yi chapter-level and national-level initiatives, summits, and cross-functional activities.</p>`,
+  }),
+  record({
+    id: 900081,
+    slug: "fdp-on-advanced-functional-materials-for-societal-applications",
+    date: "05 Jan, 2026",
+    heading: "AICTE-ATAL Sponsored Six Days Faculty Development Program on - &ldquo;Advanced Functional Materials for Societal Applications&rdquo;",
+    shortPara: "Sponsored by AICTE Training and Learning (ATAL) Academy, we successfully organised a Six-Day Faculty Development Programme.",
+    unit: "IQAC",
+    photoCount: 4,
+    content: `<p>We successfully organised a Six-Day Faculty Development Programme (FDP) on Advanced Functional Materials for Societal Applications. The programme was sponsored by AICTE Training and Learning (ATAL) Academy and conducted in association with the IEEE Education Society, Madhya Pradesh Chapter. The Chief Guest of the program was Dr. Celia Shahnaz, IEEE Fellow and 2023&ndash;2024 Chair of the IEEE Women in Engineering (WIE) Committee, and Professor, Department of Electrical and Electronics Engineering, Bangladesh University of Engineering and Technology. Prof. (Dr.) G. S. Tomar, Chairperson, IEEE Madhya Pradesh Section, joined as the Guest of Honour. Dr. R. Shridhar, Vice-Chancellor, Kalinga University, highlighted that faculty members, researchers, and industry professionals should continuously upgrade their knowledge and research competencies.</p>
+<p>A total of 164 participants registered for the programme, including faculty members and researchers from various disciplines. Dr. Sandeep Gandhi, Registrar, highlighted that advanced functional materials integrate science, engineering, and technology to drive innovation, and Dr. Vijayalaxmi Biradar, Director, IQAC, emphasised the importance of training programs. The FDP expert sessions were delivered by academicians, scientists, and researchers from both India and abroad.</p>
+<p>The FDP covered topics like fundamentals of advanced functional materials, modern synthesis and characterisation techniques, polymer-based functional materials, smart and responsive materials, nanomaterials, biomaterials for healthcare, sensors and actuators, and more. On the final day of the programme, following three online technical sessions, participants successfully submitted their online assessments and feedback through the AICTE ATAL portal.</p>`,
+  }),
   // ---- Sheet 04.12.2026 ----
   record({
     id: 900060,
