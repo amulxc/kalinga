@@ -10,12 +10,41 @@ import GlobalArrowButton from "../general/global-arrow_button";
 import { parseHtmlToText, fetchLatestNewsEvents } from "../../lib/api";
 import { MONTHS, DEPARTMENT_OPTIONS, matchesDepartment, parseEventDate, eventYear, sortNewestFirst, yearTabsFor } from "../../lib/eventFilters";
 
+// Page buttons like the blogs page: first, last, and the pages around the
+// current one, with "…" for the gaps (e.g. 1 2 [3] 4 … 182).
+function pageItems(current, total) {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  const pages = new Set([1, total, current - 1, current, current + 1]);
+  if (current <= 3) [2, 3, 4].forEach((p) => pages.add(p));
+  if (current >= total - 2) [total - 3, total - 2, total - 1].forEach((p) => pages.add(p));
+  const sorted = [...pages].filter((p) => p >= 1 && p <= total).sort((a, b) => a - b);
+  const items = [];
+  sorted.forEach((p, i) => {
+    if (i > 0 && p - sorted[i - 1] > 1) items.push("…");
+    items.push(p);
+  });
+  return items;
+}
 
-export default function EventCalendar({ items = [], showNews = true, categories = [], hideNewsCategory = false }) {
+function DoubleChevron({ direction }) {
+  const d = direction === "left" ? "M10 4L6 8L10 12" : "M6 4L10 8L6 12";
+  return (
+    <div className="flex items-center -space-x-[10px]" aria-hidden="true">
+      {[0, 1].map((i) => (
+        <svg key={i} width="20" height="20" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d={d} stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
+// pinnedNews: events shown at the top of the Latest News sidebar, each with a Read More link
+export default function EventCalendar({ items = [], showNews = true, categories = [], hideNewsCategory = false, defaultCategory = "", pinnedNews = [] }) {
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedYear, setSelectedYear] = useState(null); // null = latest year with events
   const [selectedDate, setSelectedDate] = useState(null); // event date timestamp, null = whole year
-  const [selectedCategory, setSelectedCategory] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState(defaultCategory);
   const [selectedDepartment, setSelectedDepartment] = useState("");
   const [latestNewsEvents, setLatestNewsEvents] = useState([]);
 
@@ -43,7 +72,16 @@ export default function EventCalendar({ items = [], showNews = true, categories 
   // 1. Year tabs (2026, 2025, Both) and the date strip for the active year:
   // one entry per event date, latest first.
   const yearTabs = useMemo(() => yearTabsFor(items), [items]);
-  const activeYear = selectedYear ?? yearTabs[0];
+  // Until a year is picked, open on the latest year that has an event in the
+  // default category, so the first view isn't an empty year.
+  const latestYearFor = (categoryId) => {
+    const cat = categoryId && categories.find(c => String(c.id) === String(categoryId));
+    const pool = cat ? items.filter(cat.match ?? (item => String(item.category) === String(cat.id))) : items;
+    const years = pool.map(eventYear).filter(Boolean);
+    return years.length ? Math.max(...years) : yearTabs[0];
+  };
+  const defaultYear = latestYearFor(defaultCategory);
+  const activeYear = selectedYear ?? defaultYear;
   const showBoth = activeYear === "both";
 
   const dates = useMemo(() => {
@@ -108,6 +146,12 @@ export default function EventCalendar({ items = [], showNews = true, categories 
   const totalPages = Math.ceil(filteredEvents.length / eventsPerPage);
   const startIndex = (currentPage - 1) * eventsPerPage;
   const currentEvents = filteredEvents.slice(startIndex, startIndex + eventsPerPage);
+
+  // Change page and bring the top of the list back into view
+  const goToPage = (page) => {
+    setCurrentPage(page);
+    document.getElementById("events-activities")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const handleYearSelect = (year) => {
     setSelectedYear(year);
@@ -237,7 +281,21 @@ export default function EventCalendar({ items = [], showNews = true, categories 
               <div className="relative w-full sm:w-auto">
                 <select
                   value={selectedCategory}
-                  onChange={(e) => { setSelectedCategory(e.target.value); setCurrentPage(1); }}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    setSelectedCategory(value);
+                    setCurrentPage(1);
+                    // Jump to a year that has events in the chosen category (e.g.
+                    // upcoming events in next year) instead of showing an empty list.
+                    if (value && activeYear !== "both") {
+                      const cat = filteredCategories.find(c => String(c.id) === String(value));
+                      const match = cat?.match ?? (item => String(item.category) === String(value));
+                      if (!items.some(item => match(item) && eventYear(item) === activeYear)) {
+                        setSelectedYear(latestYearFor(value));
+                        setSelectedDate(null);
+                      }
+                    }
+                  }}
                   className="bg-[var(--light-gray)] px-3 py-2 rounded-lg text-xs sm:text-sm appearance-none pr-8 focus:outline-none cursor-pointer w-full sm:w-[250px]"
                 >
                   {filteredCategories.map(cat => (
@@ -336,47 +394,53 @@ export default function EventCalendar({ items = [], showNews = true, categories 
 
               {/* Pagination */}
               {totalPages > 1 && (
-                <div className="flex items-center justify-between flex-wrap gap-2 mt-8">
-                  <div className="flex items-center gap-2">
-                    {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
-                      // Simple logic to show first 5 pages or so. 
-                      // For full complex pagination, we'd need more logic. 
-                      // Keeping it simple as per original
-                      const p = i + 1;
-                      return (
+                <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 mt-8">
+                  <div className="flex justify-start">
+                    {currentPage > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => goToPage(currentPage - 1)}
+                        className="px-3 sm:px-5 py-2 rounded-lg bg-[var(--button-red)] text-white hover:opacity-90 transition-opacity flex items-center justify-center gap-2 sm:gap-4"
+                      >
+                        <DoubleChevron direction="left" />
+                        <span className="font-semibold hidden sm:inline">Previous</span>
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-1.5 sm:gap-2">
+                    {pageItems(currentPage, totalPages).map((p, i) =>
+                      p === "…" ? (
+                        <span key={`gap-${i}`} className="px-1 text-gray-500">…</span>
+                      ) : (
                         <button
                           key={p}
-                          onClick={() => setCurrentPage(p)}
-                          className={`w-10 h-10 rounded-lg transition-colors font-semibold ${currentPage === p
-                            ? "bg-[var(--button-red)] text-white"
+                          type="button"
+                          onClick={() => goToPage(p)}
+                          aria-current={currentPage === p ? "page" : undefined}
+                          className={`min-w-8 h-8 sm:min-w-10 sm:h-10 px-2 rounded-lg transition-colors text-sm sm:text-base ${currentPage === p
+                            ? "bg-[var(--button-red)] text-white font-semibold"
                             : "bg-[var(--light-gray)] text-gray-600 hover:bg-gray-300"
                             }`}
                         >
                           {p}
                         </button>
-                      );
-                    })}
+                      )
+                    )}
                   </div>
-                  <button
-                    onClick={() => {
-                      if (currentPage < totalPages) setCurrentPage(c => c + 1);
-                    }}
-                    disabled={currentPage >= totalPages}
-                    className={`px-5 py-2 rounded-lg transition-opacity flex items-center justify-center gap-4 ${currentPage >= totalPages
-                      ? "bg-gray-400 text-white cursor-not-allowed"
-                      : "bg-[var(--button-red)] text-white hover:opacity-90"
-                      }`}
-                  >
-                    <span className="font-semibold">Next</span>
-                    <div className="flex items-center -space-x-[10px]">
-                      <svg width="20" height="20" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M6 4L10 8L6 12" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                      <svg width="20" height="20" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M6 4L10 8L6 12" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </div>
-                  </button>
+
+                  <div className="flex justify-end">
+                    {currentPage < totalPages && (
+                      <button
+                        type="button"
+                        onClick={() => goToPage(currentPage + 1)}
+                        className="px-3 sm:px-5 py-2 rounded-lg bg-[var(--button-red)] text-white hover:opacity-90 transition-opacity flex items-center justify-center gap-2 sm:gap-4"
+                      >
+                        <span className="font-semibold hidden sm:inline">Next</span>
+                        <DoubleChevron direction="right" />
+                      </button>
+                    )}
+                  </div>
                 </div>
               )}
             </div>
@@ -390,6 +454,21 @@ export default function EventCalendar({ items = [], showNews = true, categories 
                   </div>
 
                   <div className="space-y-4 mb-6 flex-grow overflow-y-auto pr-2 custom-scrollbar">
+                    {pinnedNews.map((item) => (
+                      <div key={`pinned-${item.id ?? item.slug}`} className="flex flex-col gap-1 pb-4 border-b border-white/20">
+                        {item.date && <p className="text-[var(--dark-orange-red-light)] text-xs mb-1 font-semibold">{item.date}</p>}
+                        <h3 className="text-white text-xl leading-snug line-clamp-3 font-medium">
+                          {parseHtmlToText(item.heading)}
+                        </h3>
+                        <Link
+                          href={`/news-and-events/${item.slug}`}
+                          className="mt-2 w-fit inline-flex items-center gap-2 text-sm font-semibold text-white bg-[var(--button-red)] hover:opacity-90 transition-opacity px-3 py-1.5 rounded-md"
+                        >
+                          Read More
+                          <DoubleChevron direction="right" />
+                        </Link>
+                      </div>
+                    ))}
                     {latestNewsEvents.map((news, index) => (
                       <a href={news.link} key={news.id || index} target="_blank" rel="noopener noreferrer" className="block group">
                         <div className={`flex flex-col gap-1 pb-4 ${index !== latestNewsEvents.length - 1 ? 'border-b border-white/20' : ''}`}>
@@ -402,7 +481,7 @@ export default function EventCalendar({ items = [], showNews = true, categories 
                         </div>
                       </a>
                     ))}
-                    {latestNewsEvents.length === 0 && (
+                    {latestNewsEvents.length === 0 && pinnedNews.length === 0 && (
                       <div className="text-white/60 text-sm text-center py-4 italic">
                         No recent news or events
                       </div>
