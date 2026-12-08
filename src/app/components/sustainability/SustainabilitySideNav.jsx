@@ -13,10 +13,11 @@ export default function SustainabilitySideNav({
     activeId,
     onSelect,
     className = "",
+    ariaLabel = "Sustainability sections",
 }) {
     return (
         <nav
-            aria-label="Sustainability sections"
+            aria-label={ariaLabel}
             className={`h-full ${className}`}
         >
             <div className="sticky top-28">

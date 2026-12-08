@@ -26,6 +26,8 @@ const Breadcrumb = () => {
       '/kalsee',
       '/kalmat',
       '/sustainability/emotional-wellness-and-mental-health-policy',
+      // Event page with its own hero
+      '/news-and-events/research-to-publication-excellence-2027',
     ].includes(pathname) ||
     pathname.startsWith('/sustainability/policies/');
 

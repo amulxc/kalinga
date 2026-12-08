@@ -37,7 +37,7 @@ const CALENDAR_CATEGORIES = [
   },
   {
     id: 'registrations-close',
-    name: 'Upcoming Events (Registrations Close)',
+    name: 'Past Events (Registrations Close)',
     match: (item) => isUpcomingEvent(item) && REGISTRATION_CLOSED_SLUGS.has(item.slug),
   },
   {
@@ -248,6 +248,12 @@ function NewsAndEvents() {
     [newsItems]
   );
 
+  // Upcoming Events (Registrations Open) also go at the top of the Latest News sidebar
+  const registrationsOpenItems = useMemo(() => {
+    const open = CALENDAR_CATEGORIES.find(c => c.id === 'registrations-open');
+    return calendarItems.filter(open.match);
+  }, [calendarItems]);
+
   // 2. Newly Adds (This Week) - For Bottom Section
   const newlyAdds = useMemo(() => {
     const oneWeekAgo = new Date(today);
@@ -430,7 +436,13 @@ function NewsAndEvents() {
 
 
       {/* 1. Main Filters & List */}
-      <EventCalendar items={calendarItems} departments={departments} categories={CALENDAR_CATEGORIES} />
+      <EventCalendar
+        items={calendarItems}
+        departments={departments}
+        categories={CALENDAR_CATEGORIES}
+        defaultCategory="event-highlights"
+        pinnedNews={registrationsOpenItems}
+      />
 
       {/* 3. Newly Adds (This Week) */}
       {newlyAdds.length > 0 && (
