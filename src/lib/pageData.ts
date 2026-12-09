@@ -722,7 +722,7 @@ export const pageDataMap: Record<string, PageData> = {
     },
     "/International-Journal-of-Enterprise-Commerce-and-Management-Research": {
         slug: "/International-Journal-of-Enterprise-Commerce-and-Management-Research",
-        title: "International Journal of Enterprise, Commerce and Management Research (IJECMR)",
+        title: "International Journal of Enterprise, Commerce and Management Research",
         banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
     },
     "/courses/bca-in-game-development-with-ai": {

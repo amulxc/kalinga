@@ -8,7 +8,7 @@ import OurPrograms from '../components/admissions/our_programs';
 import MentorIntro from '../components/department/dept_head_intro';
 import SectionHeading from "../components/general/SectionHeading";
 
-const JOURNAL_NAME = "International Journal of Enterprise, Commerce and Management Research (IJECMR)";
+const JOURNAL_NAME = "International Journal of Enterprise, Commerce and Management Research";
 const JOURNAL_EMAIL = "ijecmr@kalingauniversity.ac.in";
 
 const IMAGES = {
@@ -231,7 +231,7 @@ const guidelineFAQItems = [
         answer: `
             <div class="space-y-4">
                 <p><strong>Originality and Exclusivity:</strong> Submissions must be the original, unpublished work of the author(s) and should not be under consideration elsewhere. Any manuscript found to contain plagiarized material or infringing copyright laws will be immediately disqualified from publication.</p>
-                <p><strong>Copyright and Licensing:</strong> By submitting their manuscript to the IJECMR, the author(s) grant exclusive copyright to Kalinga University. The University reserves the right to publish, reproduce, and distribute the content in any format or medium, in full or in part, with due credit to the author(s), and in accordance with the provisions of fair use under the Copyright Act.</p>
+                <p><strong>Copyright and Licensing:</strong> By submitting their manuscript to the International Journal of Enterprise, Commerce and Management Research, the author(s) grant exclusive copyright to Kalinga University. The University reserves the right to publish, reproduce, and distribute the content in any format or medium, in full or in part, with due credit to the author(s), and in accordance with the provisions of fair use under the Copyright Act.</p>
                 <p><strong>Editorial Discretion:</strong> The editorial team reserves the right to make editorial changes to submissions for clarity, formatting, and language—either partially or fully—without requiring prior approval or further notice to the author(s), while ensuring the core content remains intact.</p>
                 <p><strong>Peer Review Process:</strong> All submissions that clear the preliminary editorial screening will undergo a double-blind peer review, ensuring anonymity of both the author(s) and reviewers. Final decisions regarding publication will be based on the recommendations received through this rigorous review process.</p>
             </div>
@@ -246,13 +246,55 @@ const editors = [
 ];
 
 const advisoryBoard = [
-    { name: "Dr. Vasilios N. Katsikis", affiliation: "National and Kapodistrian University of Athens" },
-    { name: "Dr. Georgios Mamanis", affiliation: "International Hellenic University, Greece" },
-    { name: "Dr. Sagi Kunju Kunju Mathew", affiliation: "Curtin University, Australia" },
-    { name: "Dr. Sasikant Tripathy", affiliation: "University of Bahrain" },
-    { name: "Dr. Munshi Ram", affiliation: "Guru Ghasidas Vishwavidyalaya, Bilaspur, C.G." },
-    { name: "Dr. Amit Manglani", affiliation: "University of Allahabad, Prayagraj, U.P." },
-    { name: "Dr. Anudeep Arora", affiliation: "Symbiosis International University, Pune" },
+    {
+        name: "Dr. Vasilios N. Katsikis",
+        department: "Department of Economics,",
+        affiliation: "National and Kapodistrian University of Athens, Greece",
+        email: "vaskatsikis@econ.uoa.gr",
+        profile: "https://www.econ.uoa.gr/en/?p=11185",
+    },
+    {
+        name: "Dr. Georgios Mamanis",
+        department: "Department of Accounting and Information Systems,",
+        affiliation: "International Hellenic University, Greece",
+        email: "gmamanis@ihu.gr",
+        profile: "https://www.accis.ihu.gr/wp-content/uploads/2025/09/CV-Georgios-Mamanis-3-ΔΙΠΑΕ.pdf",
+    },
+    {
+        name: "Dr. Sagi Kunju Kunju Mathew",
+        department: "School of Management and Marketing, Faculty of Business and Law,",
+        affiliation: "Curtin University, Perth, Australia",
+        email: "Sagi.Kunjukunjumathew@curtin.edu.au",
+        profile: "https://research.curtin.edu.au/supervisor/dr-sagi-kunju-kunju-mathew/",
+    },
+    {
+        name: "Dr. Sasikanta Tripathy",
+        department: "Department of Economics and Finance, College of Business Administration,",
+        affiliation: "University of Bahrain, Kingdom of Bahrain",
+        email: "stripathy@uob.edu.bh",
+        profile: "https://cob.uob.edu.bh/our-departments/economics-finance/",
+    },
+    {
+        name: "Dr. Munshi Ram",
+        department: "Department of Commerce,",
+        affiliation: "Guru Ghasidas Vishwavidyalaya (A Central University), Koni, Bilaspur, Chhattisgarh, India 495009",
+        email: "munshibhu@ggu.ac.in",
+        profile: "https://new.ggu.ac.in/attachments/attachments/staff/Dr._MUNSHI_RAM.pdf",
+    },
+    {
+        name: "Dr. Amit Manglani",
+        department: "Department of Commerce and Business Administration,",
+        affiliation: "University of Allahabad, Prayagraj, Uttar Pradesh, India",
+        email: "amit.manglani@allduniv.ac.in",
+        profile: "https://allduniv.ac.in/faculties/commerce",
+    },
+    {
+        name: "Dr. Anudeep Arora",
+        department: "Symbiosis Institute of International Business (SIIB),",
+        affiliation: "Symbiosis International (Deemed University), Pune, Maharashtra, India",
+        email: "anudeep.arora@siib.ac.in",
+        profile: "https://siib.ac.in/faculty/dr-anudeep-arora/",
+    },
 ];
 
 const contactInfo = {
@@ -302,9 +344,9 @@ export default function IJECMRJournalPage() {
                 title={JOURNAL_NAME}
                 subtitle="About the Journal"
                 description={[
-                    "The International Journal of Enterprise, Commerce and Management Research (IJECMR) is a multidisciplinary, peer-reviewed academic journal dedicated to promoting high-quality research, scholarly discussion, and knowledge dissemination in the fields of commerce, management, business administration, entrepreneurship, economics, finance, marketing, and related disciplines.",
+                    "The International Journal of Enterprise, Commerce and Management Research is a multidisciplinary, peer-reviewed academic journal dedicated to promoting high-quality research, scholarly discussion, and knowledge dissemination in the fields of commerce, management, business administration, entrepreneurship, economics, finance, marketing, and related disciplines.",
                     "The journal provides an interdisciplinary platform for academicians, researchers, industry professionals, policymakers, research scholars, and practitioners to publish original research articles, empirical studies, conceptual papers, case studies, and review articles that contribute to the advancement of business knowledge and management practices.",
-                    "IJECMR seeks to bridge the gap between academic research and practical business applications by encouraging innovative, evidence-based, and theoretically grounded studies addressing contemporary challenges in enterprises, markets, financial systems, organizations, and the global business environment.",
+                    "The International Journal of Enterprise, Commerce and Management Research seeks to bridge the gap between academic research and practical business applications by encouraging innovative, evidence-based, and theoretically grounded studies addressing contemporary challenges in enterprises, markets, financial systems, organizations, and the global business environment.",
                     "With a focus on emerging trends, technological advancements, sustainable business practices, entrepreneurial development, and organizational transformation, the journal aims to contribute to the development of responsible, inclusive, and future-ready business ecosystems. It welcomes contributions employing diverse research methodologies, including quantitative, qualitative, mixed-method, analytical, and interdisciplinary approaches.",
                     "The journal aspires to serve as a valuable scholarly resource for advancing knowledge, encouraging intellectual exchange, and supporting informed decision-making in commerce, enterprise, and management.",
                 ]}
@@ -318,7 +360,7 @@ export default function IJECMRJournalPage() {
                 items={objectives}
                 imageSrc={IMAGES.aims}
                 title="Aims and Objectives"
-                description="The primary aim of IJECMR is to encourage the creation and dissemination of original, rigorous, and relevant research in commerce, enterprise, and management. The key objectives of the journal are to:"
+                description="The primary aim of the International Journal of Enterprise, Commerce and Management Research is to encourage the creation and dissemination of original, rigorous, and relevant research in commerce, enterprise, and management. The key objectives of the journal are to:"
             />
 
             {/* Spacing keeps Scope visually separate from the Aims and Objectives block above (both are dark-blue cards). */}
@@ -328,7 +370,7 @@ export default function IJECMRJournalPage() {
                     hideSearchFilter={true}
                     customTitle="Scope of the Journal"
                     customSubtitle="Areas of Research"
-                    customDescription="IJECMR welcomes original and unpublished scholarly contributions covering a broad range of subjects related to commerce, enterprise, management, and associated fields. The scope includes, but is not limited to, the following areas."
+                    customDescription="The International Journal of Enterprise, Commerce and Management Research welcomes original and unpublished scholarly contributions covering a broad range of subjects related to commerce, enterprise, management, and associated fields. The scope includes, but is not limited to, the following areas."
                     programCardTitleClassName="!text-xl"
                     backgroundColor="bg-gray-50"
                     onExploreProgramClick={setSelectedArea}
@@ -339,7 +381,7 @@ export default function IJECMRJournalPage() {
                 items={submissionItems}
                 imageSrc={IMAGES.submission}
                 title="Submission Guidelines, Format & Publication Policy"
-                description="IJECMR welcomes submissions in the following formats: research articles, research papers, review papers, and case studies. Authors are requested to adhere to the following word limits for each submission type:"
+                description="The International Journal of Enterprise, Commerce and Management Research welcomes submissions in the following formats: research articles, research papers, review papers, and case studies. Authors are requested to adhere to the following word limits for each submission type:"
                 className="!bg-white"
                 textClassName="text-gray-700"
                 titleTextColor="text-[var(--foreground)]"
@@ -374,9 +416,18 @@ export default function IJECMRJournalPage() {
                     />
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto mt-10">
                         {advisoryBoard.map((member) => (
-                            <div key={member.name} className="bg-white border border-gray-100 shadow-sm rounded-xl p-6">
+                            <div key={member.name} className="bg-white border border-gray-100 shadow-sm rounded-xl p-6 flex flex-col">
                                 <h3 className="text-lg font-bold font-plus-jakarta-sans text-[var(--dark-blue)]">{member.name}</h3>
-                                <p className="mt-2 text-gray-700">{member.affiliation}</p>
+                                <p className="mt-2 text-gray-700">{member.department}</p>
+                                <p className="text-gray-700">{member.affiliation}</p>
+                                <div className="mt-auto pt-4 space-y-1 text-sm">
+                                    <a href={`mailto:${member.email}`} className="block break-all text-[var(--button-red)] hover:underline">
+                                        {member.email}
+                                    </a>
+                                    <a href={member.profile} target="_blank" rel="noopener noreferrer" className="inline-block font-semibold text-[var(--dark-blue)] hover:underline">
+                                        View Profile →
+                                    </a>
+                                </div>
                             </div>
                         ))}
                     </div>
