@@ -85,7 +85,7 @@ export const LOCAL_NEWS_EVENTS = [
     slug: "research-to-publication-excellence-2027",
     date: "18 Jan, 2027",
     heading: "Research to Publication Excellence (RPE): From Research Foundations to Scholarly Impact",
-    shortPara: "A six-month hybrid programme (January &ndash; June 2027) by the Knowledge Resource Centre and Hive Mind: The Research Club on research methodology, data analytics and scholarly publishing. Early-bird registration closes on 31st December 2026.",
+    shortPara: "A six-month hybrid programme of expert-led workshops that takes you from research design and data analysis to a publication-ready manuscript.",
     photoCount: 1,
     content: `<p>The Research to Publication Excellence (RPE) is a six-month hybrid programme (January 2027 &ndash; June 2027) designed to strengthen research methodology, digital research skills, data analytics and scholarly publishing competencies. Through expert-led workshops, hands-on training and live demonstrations, participants will gain practical experience with Python, SPSS, AI research tools, OpenRefine, PRISMA, VOSviewer, Biblioshiny and Zotero.</p>`,
   }),
