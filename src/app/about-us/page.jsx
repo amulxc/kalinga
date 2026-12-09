@@ -171,8 +171,8 @@ const aboutAccreditations = [
 const aboutApproval = [
   { id: 3, name: "UGC Grant", logo: "https://cdn.kalingauniversity.ac.in/Home/ugc.webp" },
   { id: 10, name: "NCTE", logo: "https://cdn.kalingauniversity.ac.in/about/accerdation/Group+1000002978.png" },
-  { id: 12, name: "PCI", logo: "https://cdn.kalingauniversity.ac.in/about/accerdation/Group+1000002980.png" },
-  { id: 12, name: "BCI", logo: "https://cdn.kalingauniversity.ac.in/about/accerdation/bci.webp" },
+  { id: 12, name: "PCI", logo: "https://cdn.kalingauniversity.ac.in/about/accerdation/Group+1000002980.png", caption: "Pharmacy Council of India (PCI)" },
+  { id: 12, name: "BCI", logo: "https://cdn.kalingauniversity.ac.in/about/accerdation/bci.webp", caption: "Bar Council of India (BCI)" },
   { id: 12, name: "ACITE", logo: "https://cdn.kalingauniversity.ac.in/about/accerdation/acite.webp" },
   { id: 12, name: "CGG", logo: "https://cdn.kalingauniversity.ac.in/about/accerdation/cg-government.webp" },
 ]

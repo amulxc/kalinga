@@ -17,8 +17,8 @@ const AccreditationRanking = ({
     { id: 4, name: 'UGC Grant', logo: 'https://cdn.kalingauniversity.ac.in/Home/ugc.webp' },
     { id: 5, name: 'AICTE', logo: 'https://cdn.kalingauniversity.ac.in/about/accerdation/acite.webp' },
     { id: 6, name: 'NCTE', logo: 'https://cdn.kalingauniversity.ac.in/about/accerdation/Group+1000002978.png' },
-    { id: 7, name: 'BCI', logo: 'https://cdn.kalingauniversity.ac.in/about/accerdation/bci.webp' },
-    { id: 8, name: 'PCI', logo: 'https://cdn.kalingauniversity.ac.in/about/accerdation/Group+1000002980.png' },
+    { id: 7, name: 'BCI', logo: 'https://cdn.kalingauniversity.ac.in/about/accerdation/bci.webp', caption: 'Bar Council of India (BCI)' },
+    { id: 8, name: 'PCI', logo: 'https://cdn.kalingauniversity.ac.in/about/accerdation/Group+1000002980.png', caption: 'Pharmacy Council of India (PCI)' },
     { id: 9, name: 'CG Government', logo: 'https://cdn.kalingauniversity.ac.in/about/accerdation/cg-government.webp' },
 
 
@@ -43,7 +43,8 @@ const AccreditationRanking = ({
   const logoLoopItems = accreditationsList.map(accred => ({
     src: accred.logo,
     alt: accred.name,
-    title: accred.name
+    title: accred.name,
+    caption: accred.caption
   }))
 
   return (
@@ -79,7 +80,7 @@ const AccreditationRanking = ({
               pauseOnHover={true}
               ariaLabel="Accreditation and ranking logos"
               renderItem={(item, key) => (
-                <div className="flex-shrink-0 bg-[var(--light-gray)] rounded-[15px] sm:rounded-[20px] w-[180px] h-[140px] sm:w-[200px] sm:h-[160px] md:w-[231px] md:h-[181px] flex items-center justify-center shadow-sm overflow-hidden">
+                <div className="flex-shrink-0 bg-[var(--light-gray)] rounded-[15px] sm:rounded-[20px] w-[180px] h-[140px] sm:w-[200px] sm:h-[160px] md:w-[231px] md:h-[181px] flex flex-col items-center justify-center shadow-sm overflow-hidden">
                   <div className="relative bg-white mx-5 rounded-xl">
                     <img
                       src={item.src}
@@ -90,6 +91,11 @@ const AccreditationRanking = ({
                       draggable={false}
                     />
                   </div>
+                  {item.caption && (
+                    <p className="mt-2 px-3 text-center text-xs sm:text-sm font-bold leading-snug text-[var(--foreground)]">
+                      {item.caption}
+                    </p>
+                  )}
                 </div>
               )}
             />
