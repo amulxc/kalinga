@@ -36,13 +36,6 @@ export const OVERVIEW =
 export const RESOURCE_PERSONS =
   "The intensive workshop will feature eminent subject experts, distinguished academicians, experienced researchers, and renowned professionals from leading institutions across India. Each session will be delivered by carefully selected resource persons with proven expertise in their respective domains, ensuring high-quality, practical, and research-oriented learning experiences.";
 
-export const HIGHLIGHTS = [
-  { value: "6", label: "Months", detail: "January – June 2027" },
-  { value: "6", label: "Workshops", detail: "One opening week + 5 follow-ups" },
-  { value: "17", label: "Expert Sessions", detail: "Hands-on & live demos" },
-  { value: "7", label: "Certificates", detail: "Per workshop + series completion" },
-];
-
 export const TOOLS = ["Python", "SPSS", "AI Research Tools", "OpenRefine", "PRISMA", "VOSviewer", "Biblioshiny", "Zotero"];
 
 export const OBJECTIVES = [

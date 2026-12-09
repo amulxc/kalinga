@@ -23,7 +23,9 @@ export default function UpcomingConference({
   showDate = true,
   imageWidth = 40,
   imageHeight = 400,
-  imageContainerClass = "object-cover",
+  // Extra classes for the image. Kept empty by default: an "object-cover"
+  // default fought the "object-contain" below and cropped event posters.
+  imageContainerClass = "",
   href = null,
   categoryText = "Upcoming Conferences",
 
@@ -198,7 +200,7 @@ export default function UpcomingConference({
               >
                 {displayConferences.map((conf) => (
                   <SwiperSlide key={conf.id}>
-                    <div className={`${backgroundColorcard} rounded-2xl shadow-sm flex flex-col md:flex-row justify-center items-center`}>
+                    <div className={`${backgroundColorcard} rounded-2xl shadow-sm flex flex-col md:flex-row justify-center items-center md:gap-8 md:p-5`}>
                       <Image
                         src={conf.image}
                         alt={parseHtmlToText(conf.title)}
@@ -212,7 +214,7 @@ export default function UpcomingConference({
                         unoptimized
                       />
 
-                      <div className="w-full md:w-3/5 flex flex-col gap-6 md:px-0 px-5 h-full justify-around pb-5">
+                      <div className="w-full md:w-3/5 flex flex-col gap-6 md:pl-0 md:pr-4 px-5 h-full justify-around pb-5 md:pb-0">
                         {(showDate || showCategory) && (
                           <div className="flex md:justify-end justify-start gap-5 items-center mr-4 flex-wrap">
                             {showDate && conf.date && (

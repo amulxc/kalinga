@@ -7,7 +7,7 @@ import SustainabilitySectionPicker from "../../components/sustainability/Sustain
 import SectionBlock from "../../components/sustainability/SectionBlock";
 import useScrollSpy from "../../components/sustainability/useScrollSpy";
 import {
-  RPE_ASSETS, REGISTRATION_URL, RPE_SECTIONS, OVERVIEW, RESOURCE_PERSONS, HIGHLIGHTS, TOOLS,
+  RPE_ASSETS, REGISTRATION_URL, RPE_SECTIONS, OVERVIEW, RESOURCE_PERSONS, TOOLS,
   OBJECTIVES, WORKSHOPS, FEES, GUIDELINES, LOGISTICS, CERTIFICATION_INTRO, CERTIFICATES,
   BANK_DETAILS, COMMITTEE,
 } from "./rpeData";
@@ -37,6 +37,14 @@ const CheckIcon = () => (
     <path d="M6 10.5L8.5 13L14 7.5" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
+
+/** Renders the ordinal suffix of dates as superscript: "18th" -> 18<sup>th</sup>. */
+function withOrdinals(text) {
+  return text.split(/(\d+(?:st|nd|rd|th)\b)/).map((part, i) => {
+    const match = part.match(/^(\d+)(st|nd|rd|th)$/);
+    return match ? <span key={i}>{match[1]}<sup>{match[2]}</sup></span> : part;
+  });
+}
 
 function PrimaryButton({ href, children, external = false, download = false, variant = "red" }) {
   const styles = {
@@ -113,7 +121,7 @@ function Hero({ onJump }) {
               ))}
               <div className="rounded-xl bg-[var(--dark-orange-red-light)] px-4 py-3 text-black font-plus-jakarta-sans">
                 <p className="text-xs font-bold uppercase tracking-wide">Early-bird fee</p>
-                <p className="text-sm md:text-base"><strong>INR 1,500</strong> for registrations on or before <strong>31st December 2026</strong></p>
+                <p className="text-sm md:text-base"><strong>INR 1,500</strong> for registrations on or before <strong>31<sup>st</sup> December 2026</strong></p>
               </div>
             </dl>
           </div>
@@ -130,7 +138,7 @@ function Hero({ onJump }) {
                   className="w-full px-4 py-4 text-left hover:bg-white/10 transition-colors"
                 >
                   <span className="block text-[11px] uppercase tracking-wider text-[var(--dark-orange-red-light)] font-bold">{w.month} 2027</span>
-                  <span className="block text-white text-sm font-semibold font-plus-jakarta-sans">{w.dates.replace(/ 2027$/, "")}</span>
+                  <span className="block text-white text-sm font-semibold font-plus-jakarta-sans">{withOrdinals(w.dates.replace(/ 2027$/, ""))}</span>
                 </button>
               </li>
             ))}
@@ -145,15 +153,6 @@ function OverviewSection() {
   return (
     <SectionBlock id="overview" title="Programme Overview">
       <p>{OVERVIEW}</p>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-2">
-        {HIGHLIGHTS.map((h) => (
-          <div key={h.label} className="rounded-xl bg-[var(--card-sandal)] p-4 text-center">
-            <p className="font-stix !text-4xl text-[var(--button-red)] leading-none">{h.value}</p>
-            <p className="mt-2 font-semibold text-[var(--foreground)]">{h.label}</p>
-            <p className="mt-1 text-xs">{h.detail}</p>
-          </div>
-        ))}
-      </div>
       <div className="pt-2">
         <p className="font-semibold text-[var(--foreground)] mb-3">Tools you will work with</p>
         <ul className="flex flex-wrap gap-2">
@@ -181,7 +180,7 @@ function ObjectivesSection() {
             <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-[var(--dark-blue)] text-white text-sm font-bold">
               {i + 1}
             </span>
-            <span>{objective.replace(/^To /, "")}</span>
+            <span>{objective.replace(/^To (\w)/, (_, first) => first.toUpperCase())}</span>
           </li>
         ))}
       </ol>
@@ -202,7 +201,7 @@ function ScheduleSection() {
 
             <div className="rounded-2xl border border-gray-200 bg-white p-4 md:p-5 shadow-sm">
               <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                <span className="rounded-full bg-[var(--card-sandal)] px-3 py-1 text-[var(--button-red)]">{w.dates}</span>
+                <span className="rounded-full bg-[var(--card-sandal)] px-3 py-1 text-[var(--button-red)]">{withOrdinals(w.dates)}</span>
                 <span className="rounded-full bg-[var(--card-gray)] px-3 py-1 text-[var(--dark-gray)]">{w.duration}</span>
                 <span className="rounded-full bg-[var(--dark-blue)]/5 px-3 py-1 text-[var(--dark-blue)]">Fee: {w.fee}</span>
               </div>
@@ -212,7 +211,7 @@ function ScheduleSection() {
                 <div className="mt-4 grid grid-cols-1 xl:grid-cols-2 gap-3">
                   {w.days.map((day) => (
                     <div key={day.date} className="rounded-xl bg-[var(--card-gray)] p-3 md:p-4">
-                      <p className="font-bold text-[var(--dark-blue)] text-sm mb-2">{day.date}</p>
+                      <p className="font-bold text-[var(--dark-blue)] text-sm mb-2">{withOrdinals(day.date)}</p>
                       <ul className="space-y-2">
                         {day.sessions.map((session, s) => (
                           <li key={session} className="flex flex-col sm:flex-row gap-1 sm:gap-2 text-sm">
@@ -254,10 +253,10 @@ function FeeSection() {
                 Ends 31 Dec 2026
               </span>
             )}
-            <p className={`text-xs uppercase tracking-wider ${fee.highlight ? "text-white/70" : "text-[var(--light-text-gray)]"}`}>{fee.note}</p>
+            <p className={`text-xs uppercase tracking-wider ${fee.highlight ? "text-white/70" : "text-[var(--light-text-gray)]"}`}>{withOrdinals(fee.note)}</p>
             <p className={`mt-1 font-semibold ${fee.highlight ? "text-white" : "text-[var(--foreground)]"}`}>{fee.category}</p>
             <p className={`mt-3 font-stix !text-3xl ${fee.highlight ? "text-[var(--dark-orange-red-light)]" : "text-[var(--button-red)]"}`}>{fee.amount}</p>
-            <p className={`mt-2 text-sm ${fee.highlight ? "text-white/80" : ""}`}>{fee.detail}</p>
+            <p className={`mt-2 text-sm ${fee.highlight ? "text-white/80" : ""}`}>{withOrdinals(fee.detail)}</p>
           </div>
         ))}
       </div>
