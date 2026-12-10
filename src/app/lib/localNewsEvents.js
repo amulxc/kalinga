@@ -6,7 +6,7 @@
  * event detail pages, department/course "Events and Activities" sliders, the
  * IQAC page, etc.) picks them up without any changes of its own.
  *
- * Source: "Events Sheet - Website" (sheets 20.11.2026 to 08.12.2026) and the
+ * Source: "Events Sheet - Website" (sheets 20.11.2026 to 10.12.2026) and the
  * "Events - Website - 2026" doc; photos from the matching Drive folders, stored under
  * /public/news-and-events/2026-events/<slug>/.
  *
@@ -88,6 +88,87 @@ export const LOCAL_NEWS_EVENTS = [
     shortPara: "A six-month hybrid programme of expert-led workshops that takes you from research design and data analysis to a publication-ready manuscript.",
     photoCount: 1,
     content: `<p>The Research to Publication Excellence (RPE) is a six-month hybrid programme (January 2027 &ndash; June 2027) designed to strengthen research methodology, digital research skills, data analytics and scholarly publishing competencies. Through expert-led workshops, hands-on training and live demonstrations, participants will gain practical experience with Python, SPSS, AI research tools, OpenRefine, PRISMA, VOSviewer, Biblioshiny and Zotero.</p>`,
+  }),
+  // ---- Sheet 10.12.2026 ----
+  record({
+    id: 900087,
+    slug: "letter-of-association-with-bisleri-bottles-for-change",
+    date: "08 Dec, 2026",
+    heading: "Kalinga University Signs Letter of Association with Bisleri International for &lsquo;Bottles for Change&rsquo; Initiative",
+    shortPara: "The initiative aims to promote sustainable plastic waste management across the university campus.",
+    photoCount: 1,
+    content: `<p>We signed a Letter of Association with Bisleri International Pvt. Ltd. under its Corporate Social Responsibility (CSR) initiative, &lsquo;Bottles for Change&rsquo;. The initiative aims to promote sustainable plastic waste management across the university campus through proper collection and segregation.</p>
+<p>Bisleri International Pvt. Ltd. will provide training and awareness support to the students, teaching and non-teaching staff, and housekeeping department with the assistance of student volunteers. The company will facilitate the collection of used plastic through its approved recycling partner, provide certificates, and share consolidated data on the quantity of plastic collected during the programme.</p>
+<p>Kalinga University will ensure the effective implementation of the programme throughout the year.</p>`,
+  }),
+  record({
+    id: 900088,
+    slug: "international-leos-day-celebration-and-movie-night",
+    date: "05 Dec, 2026",
+    heading: "International Leo&rsquo;s Day Celebration and Movie Night",
+    shortPara: "Lions Club International District 3233-C celebrated International Leo&rsquo;s Day with a special programme and movie night.",
+    photoCount: 4,
+    content: `<p>Lions Club International District 3233-C celebrated International Leo&rsquo;s Day with a special programme and movie night at the Auditorium of Kalinga University.</p>
+<p>The event was graced by Chief Guest District Governor PMJF Lion Ripudaman Singh Pusri and First Lady of the District PMJF Lion Papinder Kaur Pusri, Guest of Honour Cabinet Treasurer PMJF Lion Dilshreen Kaur, Additional Cabinet Secretary MJF Lion Sujata Agrawal, Leo Club Raipur Prerna advisor MJF Lion Dr. Sandeep Gandhi (Registrar, Kalinga University), Lion Sunil Shrivastava, Micro Chairperson Creative and Innovative &amp; advisor of Leo Club Raipur Greater and Lion Aaron Dogba-Yassah, club co-ordinator of Leo Club Raipur Prerna.</p>
+<p>Leo Oprah Roberts, Club Vice-President, highlighted the role of young people in promoting leadership and community service. The event also featured speeches on youth empowerment and social responsibility.</p>
+<p>Attendees enjoyed musical performances, a cake-cutting ceremony, a special dance, an interactive riddle session, and watched an inspirational film - The Pursuit of Happyness.</p>`,
+  }),
+  record({
+    id: 900089,
+    slug: "distinguished-jurists-lecture-series-2026",
+    date: "17 Sep, 2026",
+    heading: "Distinguished Jurists&rsquo; Lecture Series",
+    shortPara: "The Faculty of Law organised the Distinguished Jurists&rsquo; Lecture Series to provide Law students with exposure to the legal and judicial system.",
+    dept: DEPT.law,
+    photoCount: 3,
+    content: `<p>The Faculty of Law organised the Distinguished Jurists&rsquo; Lecture Series to provide Law students with exposure to the practical dimensions of the legal and judicial system. The distinguished lecture was delivered by Hon&rsquo;ble Justice T. P. Sharma, Former Judge, High Court of Chhattisgarh and Former Chief Lokayukta, Chhattisgarh Lok Ayog, Raipur (C.G.). Faculty members and students of Kalinga University and Hidayatullah National Law University (HNLU), Raipur, actively participated in the event.</p>
+<p>He elaborated on the functioning of the justice delivery system, judicial processes, legal reasoning, professional responsibilities, legal challenges, ethical considerations, and the importance of understanding law from a practical and experiential perspective. The session also highlighted the importance of judicial discipline, integrity, responsible conduct, and commitment to justice.</p>
+<p>The programme was graced by the presence of the senior leadership of Kalinga University, including Vice-Chancellor Dr. R. Shridhar, Pro-Vice-Chancellor Dr. Monika Sethi Sharma, and Dean and Professor, Faculty of Law, Dr. Azimkhan B. Pathan.</p>`,
+  }),
+  record({
+    id: 900090,
+    slug: "hindi-diwas-2026",
+    date: "15 Sep, 2026",
+    heading: "Hindi Diwas 2026",
+    shortPara: "We organised an inter-university writing and creative competition to mark &lsquo;Hindi Diwas&rsquo;.",
+    dept: DEPT.artsHumanities,
+    photoCount: 4,
+    content: `<p>We organised an inter-university writing and creative competition to mark &lsquo;Hindi Diwas&rsquo;. The event was conducted by Shaheed Veer Narayan Singh Research Chair under the Faculty of Arts and Humanities, in collaboration with the Government D.S.V. Postgraduate Sanskrit College, Raipur. The event saw students actively participating in research paper writing, debate, and Hindi poster-making competitions.</p>
+<p>The programme commenced with the lamp-lighting ceremony and an opening address by Dr. Ajay Kumar Shukla, Head of the Hindi Department and In-charge of the Shaheed Veer Narayan Singh Research Chair. He emphasised promoting the Hindi language to enhance students&rsquo; literary, creative, and research capabilities.</p>
+<p>The competitions included a debate on &ldquo;Artificial Intelligence (AI): A Boon for Education or a Challenge to Human Creativity?&rdquo; and a Hindi poster-making competition based on the themes of Hindi&rsquo;s relevance in India and its role in the digital age. Five research papers were also selected for the Best Research Paper category. All the top-performing participants were awarded trophies and certificates.</p>
+<h3>The winners were:</h3>
+<p><strong>Debate Competition - Proposition</strong></p>
+<ul>
+  <li>First prize - Ms. Asna Jabi, LLM, First Semester</li>
+  <li>Second prize - Mr. Krishna Pratap, B.A., First Year</li>
+  <li>Third prize - Ms. Sakshi Sinha, BTCS, Seventh Semester</li>
+</ul>
+<p><strong>Debate Competition - Opposition</strong></p>
+<ul>
+  <li>First prize - Mr. Masood Ahmed, Research Scholar, Department of Law</li>
+  <li>Second prize - Mr. Anees Gupta, M.Sc. Zoology, First Semester</li>
+  <li>Third prize - Mr. Devesh Kumar Minj, M.Sc. Zoology, First Semester</li>
+</ul>
+<p><strong>Hindi Poster-Making Competition</strong></p>
+<ul>
+  <li>First prize - Ms. Rishita Vasnikar, BA LLB, Seventh Semester</li>
+  <li>Second prize - Ms. Premlata Sahu, B.A., First Semester</li>
+  <li>Third prize - Mr. Devesh Kumar Minj, M.Sc. Zoology, First Semester</li>
+</ul>
+<p>Dr. A. Rajashekhar, Senior Professor, Faculty of Arts and Humanities, highlighted the Research Chair&rsquo;s contribution to promoting Hindi and developing students&rsquo; creative and research skills. Dr. Yogesh Vaishnav, Head, Department of Journalism and Mass Communication, and Dr. Abhishek Agarwal, Professor, Department of History, also addressed the participants.</p>
+<p>The programme concluded with a musical performance by Aditya Deepen and their colleagues from the university&rsquo;s &lsquo;Off-Campus Band&rsquo;.</p>`,
+  }),
+  record({
+    id: 900091,
+    slug: "teachers-day-celebration-2026",
+    date: "05 Sep, 2026",
+    heading: "Teachers&rsquo; Day Celebration",
+    shortPara: "We celebrated Teachers&rsquo; Day with enthusiasm and gratitude, recognising the contributions of our faculty members.",
+    photoCount: 5,
+    content: `<p>We celebrated Teachers&rsquo; Day with enthusiasm and gratitude, recognising the dedication and contributions of our faculty members. The celebration was jointly conducted by the HR Department and the Dean of Students&rsquo; Welfare, with sponsorship from Malabar Gold and Diamonds.</p>
+<p>Ms. Noby Varghese, Manager, Malabar Gold and Diamonds, felicitated the guests for their presence and support. The programme commenced with a ceremonial lamp-lighting, followed by a welcome gesture featuring potted plants. Students presented musical and dance performances as a tribute to their teachers.</p>
+<p>Vice-Chancellor Dr. R. Shridhar addressed the gathering and highlighted the role of educators in shaping students&rsquo; academic and personal growth.</p>
+<p>A special interactive session was also organised by Malabar Gold and Diamonds for faculty members, allowing them to spend time beyond their regular academic responsibilities. The celebrations continued with a special lucky draw, which made the event more enjoyable.</p>`,
   }),
   // ---- Sheet 08.12.2026 ----
   record({
