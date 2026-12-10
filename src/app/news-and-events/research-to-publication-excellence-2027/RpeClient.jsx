@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import SustainabilitySideNav from "../../components/sustainability/SustainabilitySideNav";
 import SustainabilitySectionPicker from "../../components/sustainability/SustainabilitySectionPicker";
@@ -70,7 +69,18 @@ function Hero({ onJump }) {
     { label: "Duration", value: "January 2027 – June 2027" },
     { label: "Mode", value: "Hybrid" },
     { label: "Organised by", value: "Knowledge Resource Centre (KRC) & Hive Mind: The Research Club" },
-    { label: "In collaboration with", value: "Campus On" },
+    {
+      label: "In collaboration with",
+      value: (
+        <Image
+          src={RPE_ASSETS.campusOnLogo}
+          alt="CampusOn"
+          width={1743}
+          height={485}
+          className="mt-1 h-10 md:h-12 w-auto rounded-md"
+        />
+      ),
+    },
   ];
 
   return (
@@ -88,11 +98,7 @@ function Hero({ onJump }) {
 
         <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 sm:p-10 lg:p-14">
           <div className="lg:col-span-7 flex flex-col justify-center">
-            <span className="inline-flex w-fit items-center gap-2 rounded-full bg-[var(--dark-orange-red-light)] px-3 py-1 text-xs font-bold uppercase tracking-wide text-black">
-              <span className="h-2 w-2 rounded-full bg-[var(--button-red)] animate-pulse" />
-              Registrations Open
-            </span>
-            <h1 className="mt-5 font-stix text-white !text-3xl sm:!text-4xl lg:!text-5xl !leading-tight">
+            <h1 className="font-stix text-white !text-3xl sm:!text-4xl lg:!text-5xl !leading-tight">
               Research to Publication Excellence (RPE)
             </h1>
             <p className="mt-3 font-plus-jakarta-sans text-lg md:text-xl text-[var(--dark-orange-red-light)]">
@@ -190,22 +196,12 @@ function ObjectivesSection() {
 
 function ScheduleSection() {
   return (
-    <SectionBlock id="schedule" title="Workshop Schedule" subtitle="Six workshops, January to June 2027">
-      <ol className="relative space-y-6 border-l-2 border-[var(--dark-blue)]/15 ml-3 md:ml-6">
-        {WORKSHOPS.map((w, index) => (
-          <li key={w.month} className="relative pl-7 md:pl-10">
-            <span className="absolute -left-[22px] md:-left-[26px] top-0 flex h-11 w-11 md:h-12 md:w-12 flex-col items-center justify-center rounded-full bg-[var(--dark-blue)] text-white ring-4 ring-white">
-              <span className="text-[10px] uppercase leading-none opacity-75">{String(index + 1).padStart(2, "0")}</span>
-              <span className="text-xs font-bold leading-none mt-0.5">{w.month}</span>
-            </span>
-
+    <SectionBlock id="schedule" title="Workshop Schedule">
+      <ol className="space-y-6">
+        {WORKSHOPS.map((w) => (
+          <li key={w.month}>
             <div className="rounded-2xl border border-gray-200 bg-white p-4 md:p-5 shadow-sm">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                <span className="rounded-full bg-[var(--card-sandal)] px-3 py-1 text-[var(--button-red)]">{withOrdinals(w.dates)}</span>
-                <span className="rounded-full bg-[var(--card-gray)] px-3 py-1 text-[var(--dark-gray)]">{w.duration}</span>
-                <span className="rounded-full bg-[var(--dark-blue)]/5 px-3 py-1 text-[var(--dark-blue)]">Fee: {w.fee}</span>
-              </div>
-              <h3 className="mt-3 font-stix !text-xl md:!text-2xl !leading-snug text-[var(--foreground)]">{w.title}</h3>
+              <h3 className="font-stix !text-xl md:!text-2xl !leading-snug text-[var(--foreground)]">{w.title}</h3>
 
               {w.days && (
                 <div className="mt-4 grid grid-cols-1 xl:grid-cols-2 gap-3">
@@ -236,7 +232,7 @@ function ScheduleSection() {
 
 function FeeSection() {
   return (
-    <SectionBlock id="fee" title="Programme Fee" subtitle="Instalment-based payment: pay only for the workshops you attend">
+    <SectionBlock id="fee" title="Programme Fee" subtitle="Instalment-based payment">
       <p>
         The Research to Publication Excellence (RPE) Programme follows a flexible, instalment-based payment structure, enabling participants to continue their learning journey according to their research interests and requirements.
       </p>
@@ -304,72 +300,40 @@ function CertificationSection() {
   );
 }
 
+/** Mirrors the brochure's "Register Yourself" block: both QR codes, the bank details and its payment note. */
 function RegisterSection() {
-  const [copied, setCopied] = useState(false);
-  const copyUpi = async () => {
-    try {
-      await navigator.clipboard.writeText("7024125549m2@pnb");
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Clipboard blocked: the UPI ID stays visible to copy by hand.
-    }
-  };
-
   return (
-    <SectionBlock id="register" title="Register & Pay" subtitle="Two steps: pay the fee, then fill in the registration form">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        {/* Step 1: pay */}
-        <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-          <p className="text-xs font-bold uppercase tracking-wider text-[var(--button-red)]">Step 1</p>
-          <h3 className="mt-1 font-stix !text-2xl text-[var(--foreground)]">Pay the Fee</h3>
-          <div className="mt-4">
-            <div className="flex flex-col items-center text-center">
-              <Image src={RPE_ASSETS.payQr} alt="Scan to pay - Kalinga University UPI QR code" width={231} height={171} className="w-48 h-auto rounded-lg border border-gray-200 p-2 bg-white" />
-              <p className="mt-2 text-xs font-semibold">Scan to Pay</p>
+    <SectionBlock id="register" title="Register & Pay">
+      <div className="rounded-2xl border border-gray-200 bg-white p-5 md:p-6 shadow-sm">
+        <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-6 md:gap-8 items-center">
+          <div className="flex justify-center gap-5">
+            <div className="text-center">
+              <p className="mb-2 text-xs font-semibold">Scan to Register</p>
+              <a href={REGISTRATION_URL} target="_blank" rel="noopener noreferrer">
+                <Image src={RPE_ASSETS.registerQr} alt="Scan to register - RPE registration form QR code" width={244} height={226} className="w-36 h-auto rounded-lg border border-gray-200 p-2 bg-white" />
+              </a>
             </div>
-            <dl className="mt-4 text-sm divide-y divide-gray-100">
-              {BANK_DETAILS.map((row) => (
-                <div key={row.label} className="grid grid-cols-[6rem_1fr] gap-3 py-2">
-                  <dt className="font-semibold text-[var(--foreground)]">{row.label}</dt>
-                  <dd className="break-words">
-                    {row.value}
-                    {row.label === "UPI ID" && (
-                      <button type="button" onClick={copyUpi} className="ml-2 rounded bg-[var(--card-gray)] px-2 py-0.5 text-xs font-semibold text-[var(--dark-blue)] hover:bg-gray-200">
-                        {copied ? "Copied" : "Copy"}
-                      </button>
-                    )}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <div className="text-center">
+              <p className="mb-2 text-xs font-semibold">Scan to Pay</p>
+              <Image src={RPE_ASSETS.payQr} alt="Scan to pay - Kalinga University UPI QR code" width={231} height={171} className="w-36 h-auto rounded-lg border border-gray-200 p-2 bg-white" />
+            </div>
           </div>
-          <p className="mt-4 rounded-lg bg-[var(--card-sandal)] p-3 text-xs text-[var(--dark-gray)]">
-            Payment can be made through online transfer mode only. Save a screenshot of the payment, renamed as &ldquo;Your Name&rdquo;, to upload in the registration form.
-          </p>
+          <dl className="text-sm divide-y divide-gray-100">
+            {BANK_DETAILS.map((row) => (
+              <div key={row.label} className="grid grid-cols-[6rem_1fr] gap-3 py-2">
+                <dt className="font-semibold text-[var(--foreground)]">{row.label}</dt>
+                <dd className="break-words">{row.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-
-        {/* Step 2: register */}
-        <div className="rounded-2xl bg-[var(--dark-blue)] p-5 text-white shadow-sm flex flex-col">
-          <p className="text-xs font-bold uppercase tracking-wider text-[var(--dark-orange-red-light)]">Step 2</p>
-          <h3 className="mt-1 font-stix !text-2xl text-white">Register Yourself</h3>
-          <p className="mt-2 text-sm text-white/85">
-            Fill in the registration form and upload your payment screenshot. You can also scan the QR code on your phone.
-          </p>
-          <div className="mt-5 flex flex-col items-center gap-5">
-            <div className="flex-shrink-0 text-center">
-              <Image src={RPE_ASSETS.registerQr} alt="Scan to register - RPE registration form QR code" width={244} height={226} className="w-40 h-auto rounded-lg bg-white p-2" />
-              <p className="mt-2 text-xs font-semibold text-white/80">Scan to Register</p>
-            </div>
-            <div className="flex flex-col gap-3 w-full max-w-sm">
-              <PrimaryButton href={REGISTRATION_URL} variant="light" external>
-                Open Registration Form <ArrowIcon />
-              </PrimaryButton>
-              <PrimaryButton href={RPE_ASSETS.brochure} variant="outline" external>
-                <DownloadIcon /> Brochure (PDF)
-              </PrimaryButton>
-            </div>
-          </div>
+        <p className="mt-5 rounded-lg bg-[var(--card-sandal)] p-3 text-sm text-[var(--dark-gray)]">
+          <strong>Note</strong> - ***Payment can be made through online transfer mode (only) to the account details given above. Please pay using the QR code above and upload the screenshot, renamed as &ldquo;Your Name&rdquo;.
+        </p>
+        <div className="mt-5">
+          <PrimaryButton href={REGISTRATION_URL} external>
+            Open Registration Form <ArrowIcon />
+          </PrimaryButton>
         </div>
       </div>
     </SectionBlock>
@@ -378,7 +342,7 @@ function RegisterSection() {
 
 function CommitteeSection() {
   return (
-    <SectionBlock id="committee" title="Organising Committee" subtitle="Knowledge Resource Centre, Kalinga University">
+    <SectionBlock id="committee" title="Organising Committee">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {COMMITTEE.map((person) => (
           <div key={person.name} className="rounded-2xl bg-[var(--card-gray)] p-5">

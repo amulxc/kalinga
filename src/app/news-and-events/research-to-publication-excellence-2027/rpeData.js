@@ -12,6 +12,7 @@ export const RPE_ASSETS = {
   brochure: `${ASSETS}/rpe-brochure.pdf`,
   payQr: `${ASSETS}/pay-qr.png`,
   registerQr: `${ASSETS}/register-qr.png`,
+  campusOnLogo: `${ASSETS}/campuson-logo.png`,
 };
 
 // The Google Form behind the brochure's "Scan to Register" QR code
@@ -162,7 +163,6 @@ export const BANK_DETAILS = [
   { label: "A/C Name", value: "Kalinga University Faculty of Science" },
   { label: "A/C No.", value: "1744100100003476" },
   { label: "IFSC Code", value: "PUNB0174410" },
-  { label: "UPI ID", value: "7024125549m2@pnb" },
   { label: "Branch", value: "Rakhi, Naya Raipur, Raipur, Chhattisgarh, India" },
 ];
 
