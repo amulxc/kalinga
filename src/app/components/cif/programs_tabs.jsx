@@ -127,6 +127,7 @@ export default function ProgramsTabs() {
   };
 
   // Detailed information for 6 Months programs (content from the Jan–June 2027 posters)
+  // Shared fee; a program's own `fee` (e.g. the MERN poster's INR 25,000) overrides it.
   const programs6MonthsFee = "INR 22,500/-";
   const programs6MonthsDetails = {
     "Ecozoology": {
@@ -234,21 +235,21 @@ export default function ProgramsTabs() {
         "Interested students from all academic backgrounds"
       ]
     },
-    "Artificial Intelligence and Machine Learning": {
-      about: "Explore Artificial Intelligence and Machine Learning through hands-on training in Python programming, data analysis and intelligent model development.",
+    "Full Stack Web Development With MERN": {
+      about: "Learn to build complete web applications by exploring user interfaces, server-side functionality, and database management, from development to deployment.",
       why: [
-        "Learn Python programming for AI and ML",
-        "Learn data analysis and visualisation",
-        "Develop skills in deep learning and NLP",
-        "Explore machine learning algorithms and predictive analytics",
-        "Work on a real-world AI & ML capstone project",
+        "Learn HTML, CSS, JavaScript and the fundamentals of web development",
+        "Explore the MERN Stack: MongoDB, Express.js, React.js, and Node.js",
+        "Understand front-end and back-end development",
+        "Gain practical knowledge of database management",
         "Receive a Certificate of Participation"
       ],
       who: [
-        "All UG, PG and PhD students of Computer Science",
+        "All UG, PG, and PhD students of Computer Science",
         "Research Scholars",
         "Interested students from all academic backgrounds"
-      ]
+      ],
+      fee: "INR 25,000/-"
     },
     "Forensic Science": {
       about: "Gain practical exposure to forensic science through hands-on training in crime scene investigation, forensic laboratory techniques, evidence examination, and digital forensics.",
@@ -352,7 +353,7 @@ export default function ProgramsTabs() {
     { title: "Botany", formId: "1FAIpQLSfzK5mpIfvn1pniZUXg-QSBJvWNutsP_QlCR9h3eo8JDYSUog" },
     { title: "Microbiology", formId: "1FAIpQLSfJTPbfLIF6sZen_50XNgggEsUA0ABqM2ZBFk-iSsPN5JX_qA" },
     { title: "Biotechnology", formId: "1FAIpQLSehIVtfSHwGzms02XvtDIivyoHTDB5chiATWaBUVDHWV8g9Aw" },
-    { title: "Artificial Intelligence and Machine Learning", formId: "1FAIpQLSe_FJo2wu9pDTln-NIAEax-GXHz2LwMjwx7pt5yT2aPdcjLBw" },
+    { title: "Full Stack Web Development With MERN", formId: "1FAIpQLSe_FJo2wu9pDTln-NIAEax-GXHz2LwMjwx7pt5yT2aPdcjLBw" },
     { title: "Forensic Science", formId: "1FAIpQLSe1UKrZy_Ka3iLK5HVdNzw6puI_D7v4gm9Ry9SiuUP3_GidOA" },
     { title: "Electric Vehicle (EV)", formId: "1FAIpQLSc_KmqNOOf0etWk53PiFg3vZnm7UpDZshUiAfboQ2k1cGj6Mg" },
     { title: "EV & Smart Energy Technologies", formId: "1FAIpQLSe9TdfGwVWHUqcckYPm2N8HVxSLJtwU85XpaYzDtV4Egi8qwQ" },
@@ -556,7 +557,7 @@ export default function ProgramsTabs() {
                           <h4 className="text-lg font-semibold text-[var(--button-red)] mb-3">
                             Registration Fees
                           </h4>
-                          <p className="text-gray-700">{programs6MonthsFee}</p>
+                          <p className="text-gray-700">{details.fee || programs6MonthsFee}</p>
                         </div>
 
                         <div className="text-gray-700 space-y-1">
