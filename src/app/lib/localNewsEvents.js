@@ -6,7 +6,7 @@
  * event detail pages, department/course "Events and Activities" sliders, the
  * IQAC page, etc.) picks them up without any changes of its own.
  *
- * Source: "Events Sheet - Website" (sheets 20.11.2026 to 10.12.2026) and the
+ * Source: "Events Sheet - Website" (sheets 20.11.2026 to 12.12.2026) and the
  * "Events - Website - 2026" doc; photos from the matching Drive folders, stored under
  * /public/news-and-events/2026-events/<slug>/.
  *
@@ -14,6 +14,7 @@
  */
 
 const IMG = "/news-and-events/2026-events";
+const IMG_2025 = "/news-and-events/2025-events";
 
 // CMS department ids (see /api/departments/)
 const DEPT = {
@@ -29,10 +30,10 @@ const DEPT = {
 
 const EVENTS_CATEGORY = { id: 2, name: "Events" };
 
-function images(slug, count, alt) {
+function images(slug, count, alt, dir = IMG) {
   return Array.from({ length: count }, (_, i) => ({
     id: `${slug}-${i + 1}`,
-    image: `${IMG}/${slug}/${i + 1}.webp`,
+    image: `${dir}/${slug}/${i + 1}.webp`,
     alt,
     caption: null,
     is_featured: i === 0,
@@ -41,8 +42,8 @@ function images(slug, count, alt) {
 
 // `unit` tags an event to a cell/committee in the Event Calendar's department
 // filter: "Sports", "NCC", "NSS", "DSW", "IQAC" or "CCRC".
-function record({ id, slug, date, heading, shortPara, content, dept = null, unit = null, photoCount }) {
-  const imgs = images(slug, photoCount, heading);
+function record({ id, slug, date, heading, shortPara, content, dept = null, unit = null, photoCount, imgDir = IMG }) {
+  const imgs = images(slug, photoCount, heading, imgDir);
   return {
     id,
     slug,
@@ -88,6 +89,19 @@ export const LOCAL_NEWS_EVENTS = [
     shortPara: "A six-month hybrid programme of expert-led workshops that takes you from research design and data analysis to a publication-ready manuscript.",
     photoCount: 1,
     content: `<p>The Research to Publication Excellence (RPE) is a six-month hybrid programme (January 2027 &ndash; June 2027) designed to strengthen research methodology, digital research skills, data analytics and scholarly publishing competencies. Through expert-led workshops, hands-on training and live demonstrations, participants will gain practical experience with Python, SPSS, AI research tools, OpenRefine, PRISMA, VOSviewer, Biblioshiny and Zotero.</p>`,
+  }),
+  // ---- Sheet 12.12.2026 ----
+  record({
+    id: 900161,
+    slug: "cleanliness-drive-swachhta-hi-seva-2026",
+    date: "08 Dec, 2026",
+    heading: "Cleanliness Drive &ndash; &lsquo;Swachhta Hi Seva&rsquo;",
+    shortPara: "In association with Bisleri International, we organised a cleanliness awareness program titled &lsquo;Swachhta Hi Seva&rsquo; at Sendh Lake, Naya Raipur.",
+    unit: "NSS",
+    photoCount: 4,
+    content: `<p>In association with Bisleri International, we organised a cleanliness awareness program titled &lsquo;Swachhta Hi Seva&rsquo; at Sendh Lake, Naya Raipur. Students from Kalinga University and National Service Scheme (NSS) volunteers actively participated in the drive. It aimed to promote the importance of collective efforts in maintaining clean and healthy public spaces and becoming a responsible citizen.</p>
+<p>The program was attended by Mr. Subramanyam Bala, Representative of Bisleri; Mr. Ajay Kashyap, Dean In-Charge of Students&rsquo; Welfare, Kalinga University; Mr. Kuldeep Singh, Staff Nurse; Mr. Omkar Sahu, Data Operator of Students&rsquo; Welfare; Ms. Aarti Gwala, Staff Nurse; Mr. Jitendra Sahu, Sarpanch; and Mr. Khelal Banjare, Deputy Sarpanch of Sendh Village.</p>
+<p>Students interacted with food stall operators and discussed proper waste segregation of dry and liquid waste and not discarding them in and around the lake. The &lsquo;Swachhta Hi Seva&rsquo; initiative developed a sense of civic responsibility among the participants.</p>`,
   }),
   // ---- Sheet 10.12.2026 ----
   record({
