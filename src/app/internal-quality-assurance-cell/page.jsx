@@ -117,6 +117,42 @@ const IQACPage = () => {
           name: "NABET-QCI D.Pharmacy Rating",
           width: 1200,
           height: 849
+        },
+        // Ranking Details 2026 (Drive doc), in the doc's order.
+        {
+          src: "/iqac/india-today-university-ranking-2026.webp",
+          alt: "India Today University Ranking Survey 2026 - 58th among Top General (Pvt.) Universities in India, 2nd in Chhattisgarh",
+          name: "India Today University Ranking 2026",
+          width: 1115,
+          height: 1370
+        },
+        {
+          src: "/iqac/csr-law-colleges-survey-2026.webp",
+          alt: "CSR Law Colleges Survey 2026 - 10th Top Leading Law School of Super Excellence in India, 1st Top Law School by State",
+          name: "CSR Law Colleges Survey 2026",
+          width: 900,
+          height: 1600
+        },
+        {
+          src: "/iqac/csr-engineering-colleges-survey-2026.webp",
+          alt: "CSR Engineering Colleges Survey 2026 - 18th Top Emerging Engineering College of Super Excellence in India, 2nd by State",
+          name: "CSR Engineering Colleges Survey 2026",
+          width: 900,
+          height: 1600
+        },
+        {
+          src: "/iqac/csr-b-school-survey-2026.webp",
+          alt: "CSR B-School Survey 2026 - 14th Top Leading B-School of Super Excellence in India, 1st in Chhattisgarh",
+          name: "CSR B-School Survey 2026",
+          width: 900,
+          height: 1600
+        },
+        {
+          src: "/iqac/the-week-hansa-b-school-survey-2026.webp",
+          alt: "The Week - Hansa University Ranking B-School Survey 2026",
+          name: "The Week Hansa B-School Survey 2026",
+          width: 1429,
+          height: 939
         }
       ],
       contentWrapperClassName: "lg:!pt-0",

@@ -239,6 +239,11 @@ const guidelineFAQItems = [
     },
 ];
 
+const journalDetails = [
+    { label: "Frequency of Publication", value: "Biannual (Two issues per year)" },
+    { label: "Language of Publication", value: "English" },
+];
+
 const editors = [
     { role: "Editor-in-Chief", name: "Dr. Shrikrishna Dhale", designation: "Dean, Faculty of Commerce & Management" },
     { role: "Associate Editor", name: "Dr. Deepti Patnaik", designation: "Assistant Professor, Department of Management" },
@@ -376,6 +381,23 @@ export default function IJECMRJournalPage() {
                     onExploreProgramClick={setSelectedArea}
                 />
             </div>
+
+            <section className="bg-white">
+                <div className="container mx-auto px-4 md:px-6 py-12">
+                    <SectionHeading
+                        title="Journal Details"
+                        titleClassName="text-center font-stix"
+                    />
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mt-10">
+                        {journalDetails.map((detail) => (
+                            <div key={detail.label} className="bg-card-sandal rounded-xl p-6 text-center">
+                                <p className="text-sm font-semibold uppercase tracking-wider text-[var(--button-red)]">{detail.label}</p>
+                                <p className="mt-3 text-xl font-bold font-plus-jakarta-sans text-[var(--dark-blue)]">{detail.value}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
 
             <ImageListItem
                 items={submissionItems}

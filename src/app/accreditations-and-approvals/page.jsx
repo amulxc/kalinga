@@ -96,6 +96,11 @@ function Accreditations() {
             text: "CSR Ranking Law 2025",
             href: "https://cdn.kalingauniversity.ac.in/accreditation/CSR-Ranking-Law-2025.pdf"
         },
+        {
+            id: 15,
+            text: "DSIR SIRO Registration Certificate 2026",
+            href: "/accreditation/DSIR-SIRO-Registration-2026.pdf"
+        },
 
     ];
 

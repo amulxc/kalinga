@@ -12,6 +12,7 @@ export const RPE_ASSETS = {
   brochure: `${ASSETS}/rpe-brochure.pdf`,
   payQr: `${ASSETS}/pay-qr.png`,
   registerQr: `${ASSETS}/register-qr.png`,
+  campusOnLogo: `${ASSETS}/campuson-logo.png`,
 };
 
 // The Google Form behind the brochure's "Scan to Register" QR code
@@ -97,35 +98,35 @@ export const WORKSHOPS = [
     month: "Feb",
     dates: "5th & 6th February 2027",
     title: "Python for Statistical Computing and Research Data Analytics",
-    duration: "12 hours (6 hours per day)",
+    duration: "12 Hours (6 Hours Per Day)",
     fee: "INR 1,000",
   },
   {
     month: "Mar",
     dates: "13th March 2027",
     title: "AI-Powered Scholarly Discovery and Responsible AI in Research",
-    duration: "6 hours",
+    duration: "6 Hours",
     fee: "INR 500",
   },
   {
     month: "Apr",
     dates: "10th April 2027",
     title: "Statistical Analysis and Interpretation for Academic Research Using SPSS",
-    duration: "6 hours",
+    duration: "6 Hours",
     fee: "INR 500",
   },
   {
     month: "May",
     dates: "8th May 2027",
     title: "Research Data Cleaning with OpenRefine",
-    duration: "6 hours",
+    duration: "6 Hours",
     fee: "INR 500",
   },
   {
     month: "Jun",
     dates: "10th June 2027",
     title: "Advanced Bibliometric Analysis, Science Mapping & Reference Management: Hands-on Training Using VOSviewer, Biblioshiny and Zotero",
-    duration: "6 hours",
+    duration: "6 Hours",
     fee: "INR 500",
   },
 ];
@@ -162,7 +163,6 @@ export const BANK_DETAILS = [
   { label: "A/C Name", value: "Kalinga University Faculty of Science" },
   { label: "A/C No.", value: "1744100100003476" },
   { label: "IFSC Code", value: "PUNB0174410" },
-  { label: "UPI ID", value: "7024125549m2@pnb" },
   { label: "Branch", value: "Rakhi, Naya Raipur, Raipur, Chhattisgarh, India" },
 ];
 
