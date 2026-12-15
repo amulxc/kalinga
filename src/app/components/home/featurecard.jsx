@@ -40,7 +40,7 @@ export default function FeatureCards({
     {
       id: 4,
       title: 'Wide Range of Programs',
-      body: 'Choose from 130+ industry-relevant programs across disciplines — from Computer Science to Pharmacy — and unlock limitless career opportunities.',
+      body: 'Choose from 115+ industry-relevant programs across disciplines — from Computer Science to Pharmacy — and unlock limitless career opportunities.',
       variant: 'amber',
       image: 'https://cdn.kalingauniversity.ac.in/icons/Wide+Range+of+Programs.svg'
     },

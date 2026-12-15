@@ -56,7 +56,7 @@ export default function Studentreportcards() {
         {
             title: "Academic Programs",
             description:
-                "Students can choose from 130 + academic programs from streams like Arts & Humanities, Commerce & Management, Education, Information Technology, Law, Pharmacy, Science, and Technology that are designed to provide industry-relevant knowledge to students and make them employable in their chosen field.",
+                "Students can choose from 115+ academic programs from streams like Arts & Humanities, Commerce & Management, Education, Information Technology, Law, Pharmacy, Science, and Technology that are designed to provide industry-relevant knowledge to students and make them employable in their chosen field.",
             imageSrc:
                 "https://cdn.kalingauniversity.ac.in/academics/education.webp",
             logoSrc: "",

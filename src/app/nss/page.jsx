@@ -204,8 +204,7 @@ export default function NSSPage() {
       <StudentActivities
         title="Events & Activities"
         subtitle="Experience Campus Life Beyond Academics"
-        categoryId={2}
-        fallbackToGlobal={true}
+        unit="NSS"
       />
       <Gallery
         title="Glimpses"

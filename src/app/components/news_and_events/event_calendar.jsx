@@ -126,7 +126,10 @@ export default function EventCalendar({ items = [], showNews = true, categories 
         : filtered.filter(item => String(item.category) === String(selectedCategory));
     }
 
-    return sortNewestFirst(filtered);
+    // A category can list its events soonest first (e.g. upcoming events)
+    const sorted = sortNewestFirst(filtered);
+    const activeCat = selectedCategory && filteredCategories.find(c => String(c.id) === String(selectedCategory));
+    return activeCat?.oldestFirst ? sorted.reverse() : sorted;
   }, [items, selectedDepartment, selectedCategory, activeYear, selectedDate, filteredCategories]);
 
 

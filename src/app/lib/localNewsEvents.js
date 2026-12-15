@@ -6,7 +6,7 @@
  * event detail pages, department/course "Events and Activities" sliders, the
  * IQAC page, etc.) picks them up without any changes of its own.
  *
- * Source: "Events Sheet - Website" (sheets 20.11.2026 to 12.12.2026) and the
+ * Source: "Events Sheet - Website" (sheets 20.11.2026 to 14.12.2026) and the
  * "Events - Website - 2026" doc; photos from the matching Drive folders, stored under
  * /public/news-and-events/2026-events/<slug>/.
  *
@@ -89,6 +89,63 @@ export const LOCAL_NEWS_EVENTS = [
     shortPara: "A six-month hybrid programme of expert-led workshops that takes you from research design and data analysis to a publication-ready manuscript.",
     photoCount: 1,
     content: `<p>The Research to Publication Excellence (RPE) is a six-month hybrid programme (January 2027 &ndash; June 2027) designed to strengthen research methodology, digital research skills, data analytics and scholarly publishing competencies. Through expert-led workshops, hands-on training and live demonstrations, participants will gain practical experience with Python, SPSS, AI research tools, OpenRefine, PRISMA, VOSviewer, Biblioshiny and Zotero.</p>`,
+  }),
+  // Has its own page at /news-and-events/six-month-internship-program-2026-27,
+  // which takes over this slug's detail route.
+  record({
+    id: 900164,
+    slug: "six-month-internship-program-2026-27",
+    date: "11 Jan, 2027",
+    heading: "6-Month Internship Program 2026&ndash;27",
+    shortPara: "Your degree is incomplete without real work experience! Hands-on training, research activities and project work in 12 fields, from 11th January 2027 at Kalinga University.",
+    photoCount: 1,
+    content: `<p>The internship programs are designed to bridge your classroom knowledge with practical experience through hands-on training, research activities, project work, and exposure to real-world applications.</p>`,
+  }),
+  // Has its own page at /news-and-events/hands-on-training-programs-2026-27,
+  // which takes over this slug's detail route. Dated to the first programme.
+  record({
+    id: 900166,
+    slug: "hands-on-training-programs-2026-27",
+    date: "22 Jan, 2027",
+    heading: "Hands-On Training Programs 2026&ndash;27",
+    shortPara: "The Central Instrumentation Facility (CIF) is organising a series of one-day Hands-On Training Programs in diverse disciplines, from January to April 2027.",
+    photoCount: 1,
+    content: `<p>The Central Instrumentation Facility (CIF) is organising a series of Hands-On Training Programs in diverse disciplines, enabling students to gain practical exposure to advanced instruments, emerging technologies, research methodologies, and industry-relevant tools. Through these programs, participants will understand the application of tools and techniques in academic, research, and professional settings.</p>`,
+  }),
+  // Has its own page at /news-and-events/ai-workshop-2027, which takes over
+  // this slug's detail route. Dated to the first faculty's day.
+  record({
+    id: 900165,
+    slug: "ai-workshop-2027",
+    date: "01 Feb, 2027",
+    heading: "AI Workshop 2027: One-Day Hands-On Workshop on AI Tools",
+    shortPara: "The Career and Corporate Resource Centre (CCRC) is organising a hands-on AI tools workshop for students of every faculty, from 1st to 17th February 2027.",
+    unit: "CCRC",
+    photoCount: 1,
+    content: `<p>The Career and Corporate Resource Centre (CCRC) is organising an AI tools workshop for students across all streams, helping them leverage AI tools to understand complex topics through visual content, create study notes, work on research projects, generate ideas, and improve their writing skills.</p>`,
+  }),
+  // Has its own page at /ku-hackathon-2027; /news-and-events/ku-hackathon-2027
+  // redirects there (redirects.json).
+  record({
+    id: 900162,
+    slug: "ku-hackathon-2027",
+    date: "18 Feb, 2027",
+    heading: "KU Hackathon 2027",
+    shortPara: "A 24-hour non-stop innovation challenge where school students from across India build software prototypes that solve real-world problems.",
+    dept: DEPT.informationTechnology,
+    photoCount: 1,
+    content: `<p>The Department of Computer Science and the Faculty of Information Technology are organizing Hackathon-2027, a 24-hour non-stop innovation challenge at Kalinga University. Students from schools across India work individually or in teams to solve real-world problems using technology and build software prototypes.</p>`,
+  }),
+  // ---- Sheet 14.12.2026 ----
+  record({
+    id: 900163,
+    slug: "mou-with-jd-college-of-engineering-and-management-nagpur",
+    date: "12 Dec, 2026",
+    heading: "MoU Signed with J D College of Engineering &amp; Management, Nagpur",
+    shortPara: "We signed a Memorandum of Understanding (MoU) with Jaidev Education Society&rsquo;s J D College of Engineering &amp; Management, Nagpur, Maharashtra.",
+    photoCount: 2,
+    content: `<p>We signed a Memorandum of Understanding (MoU) with Jaidev Education Society&rsquo;s J D College of Engineering &amp; Management, Nagpur, Maharashtra, to strengthen academic collaboration, research and innovation, and student development. It aims to promote joint conferences, seminars, workshops, Faculty Development Programs (FDPs), research activities, joint publications, internships, technical events, and faculty-student exchange programs.</p>
+<p>The MoU was signed by Dr. Sandeep Gandhi, Registrar, Kalinga University, and Dr. Pravin Kshirsagar, Professor and Head, J D College of Engineering &amp; Management. Dr. Manoj Kumar Nigam, Professor and Head, Department of Electrical Engineering, Kalinga University, and Prof. Avinash Ikhar, Assistant Professor, J D College of Engineering &amp; Management, were also associated with the collaboration.</p>`,
   }),
   // ---- Sheet 12.12.2026 ----
   record({
@@ -1301,10 +1358,15 @@ export const EVENT_CALENDAR_SLUGS = new Set([
 ]);
 
 /**
- * Upcoming events whose registrations have closed. Upcoming events not listed
- * here show under "Upcoming Events (Registrations Open)" in the Event Calendar.
+ * Events listed under "Past Events (Registrations Close)" in the Event
+ * Calendar, whatever their date. Upcoming events not listed here show under
+ * "Upcoming Events (Registrations Open)".
  */
-export const REGISTRATION_CLOSED_SLUGS = new Set([]);
+export const REGISTRATION_CLOSED_SLUGS = new Set([
+  // Moved here from the News & Events page's Upcoming Conferences section
+  "icdiacs-2026-conference",
+  "global-conference-on-ai-and-legal-governance",
+]);
 
 const MONTHS = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
 

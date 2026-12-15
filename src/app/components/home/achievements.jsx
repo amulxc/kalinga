@@ -31,7 +31,7 @@ const achievements = [
   {
     id: 4,
     title: 'Programs',
-    number: '130+',
+    number: '115+',
     description: 'Undergraduate, postgraduate, and doctoral',
   },
   {

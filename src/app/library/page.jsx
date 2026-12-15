@@ -11,7 +11,6 @@ import LibraryEAccess from '../components/library/library-login'
 import Gallery from '../components/campuslife/campusgallery';
 import AdmissionCareer from '../components/general/admission_cta'
 import RaipurVideoSection from '../components/about-raipur/raipurvideo';
-import StudentActivities from "@/app/components/department/student_activities";
 
 const page = () => {
 
@@ -51,12 +50,6 @@ const page = () => {
         alt="Video thumbnail"
         heightClass="h-[380px] sm:h-[420px] md:h-[520px]" // optional, keep default
         className="" // optional wrapper class
-      />
-      <StudentActivities
-        title="Events & Activities"
-        subtitle="Experience Campus Life Beyond Academics"
-        categoryId={2}
-        fallbackToGlobal={true}
       />
       <LibraryEAccess />
       {/* <Gallery /> */}

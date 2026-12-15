@@ -887,7 +887,13 @@ export default function DynamicCoursePage() {
         />
       )}
       <div id="activities" className="scroll-mt-24 md:scroll-mt-28">
-        <StudentActivities />
+        <StudentActivities
+          departmentId={
+            typeof courseData?.department === 'object'
+              ? courseData?.department?.id
+              : courseData?.department
+          }
+        />
       </div>
       <AdmissionCareer />
     </div>

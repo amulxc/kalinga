@@ -12,7 +12,6 @@ import AdmissionSteps from '../components/admissions/admission-steps';
 import AppreciationLetterLayout from '../components/international-students/appreciation_letter_layout';
 import OrganogramOfKalinga from '../components/about/organogram_of_kalinga';
 import MediaCardSlider from '../components/general/media-card-slider';
-import UpcomingConference from '../components/research/upcoming_conference';
 import Gallery from '../components/campuslife/campusgallery';
 import AdmissionCareer from '../components/general/admission_cta';
 import OpenPositions from '../components/careers/OpenPositions';
@@ -349,7 +348,7 @@ export default function InternationalStudents() {
         title="Where Dreams Across Borders Take Flight"
         subtitle="A Global Learning Hub"
         description={[
-          "Kalinga University, established in 2013, stands out as one of the leading private universities strategically located in the Smart City of New Raipur, Chhattisgarh. The University has consistently ranked among the top 101–150 universities in India under the NIRF Rankings 2025 for the fourth consecutive year. It has also received a NAAC B+ accreditation and NBA accreditation for the MBA Program, continuously shining on the horizons of high-quality education with equal opportunities to its international students.",
+          "Kalinga University, established in 2013, stands out as one of the leading private universities strategically located in the Smart City of New Raipur, Chhattisgarh. The University has consistently ranked among the top 101–150 universities in India under the NIRF Rankings 2025 for the fourth consecutive year. It has also received NAAC accreditation and NBA accreditation for the MBA Program, continuously shining on the horizons of high-quality education with equal opportunities to its international students.",
           "Our international collaborations are with different nationalities, including Afghanistan, Angola, Bangladesh, Burundi, Cameroon, Congo, Gambia, Ghana, Ivory Coast, Lesotho, Liberia, Malawi, Mozambique, Namibia, Nepal, Nigeria, PNG, Rwanda, Somalia, South Korea, South Sudan, Sudan, Swaziland, Syria, Tanzania, Zambia, Zimbabwe, ⁠Singapore, ⁠South Africa. We offer our global students a vibrant platform where they can all express their views and share their country's culture and values.",
           "From pre-arrival to post-arrival, we're here to support them at every step of their academic journey. We conduct one-on-one counselling sessions for every student, helping them select the programs of their interest. Our highly experienced faculty members provide unparalleled mentorship to our international students in academics and personal growth. Explore Diploma, UG, PG, and Doctorate programs designed to meet your academic aspirations.",
           "At Kalinga, you're not just another student but a part of a global community where IDEAS are nurtured, and DREAMS are fulfilled."
@@ -470,15 +469,6 @@ export default function InternationalStudents() {
         nameTextClass="text-[var(--button-red)]"
         descriptionTextClass=""
         swiperClassName="ccrc-video-slider"
-      />
-      <UpcomingConference
-        categoryIds={['']}
-        fallback="all"
-        limit={5}
-
-        title="News & Events"
-        backgroundColor="bg-[var(--light-gray)]"
-        backgroundColorcard="bg-white"
       />
       <Gallery
         title="Glimpses"

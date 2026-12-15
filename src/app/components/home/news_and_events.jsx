@@ -12,7 +12,7 @@ import { DEPARTMENT_OPTIONS, matchesDepartment, eventYear, sortNewestFirst, year
 
 const FALLBACK_IMAGE = 'https://cdn.kalingauniversity.ac.in/common/student.jpg'
 
-export default function NewsEvents({ categoryId, categoryIds, title, fallback = 'all', hideCalendar = false, titleClassName = '' }) {
+export default function NewsEvents({ categoryId, categoryIds, title, fallback = 'hide', hideCalendar = false, titleClassName = '' }) {
   const [newsItems, setNewsItems] = useState([])
   const [featuredNews, setFeaturedNews] = useState(null)
   const [calendarEvents, setCalendarEvents] = useState([])

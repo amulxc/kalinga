@@ -266,7 +266,7 @@ const IQACPage = () => {
       <SdgTabSection />
       <StudentActivities
         title="News & Events"
-        fallbackToGlobal={true}
+        unit="IQAC"
       />
       <Gallery title="Glimpses" />
       <ContactSection

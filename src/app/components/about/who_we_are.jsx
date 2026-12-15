@@ -5,7 +5,7 @@ const stats = [
   { number: "8,000+", label: "Students Enrolled" },
   { number: "650+", label: "International Students from 33+ Countries" },
   { number: "3 Cr+", label: "Scholarships Distributed" },
-  { number: "130+", label: "Programs Offered" },
+  { number: "115+", label: "Programs Offered" },
   { number: "400+", label: "Recruitment Partners" },
   { number: "5000+", label: "Research Publications" },
   { number: "565+", label: "Patents Filed" },

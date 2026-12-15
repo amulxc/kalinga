@@ -177,7 +177,7 @@ function Sportsandwellnesscentre() {
         <SportsFacilitiesTabs />
       </div>
       {/* Category ID 6 is Sports */}
-      <NewsEvents categoryId="6" title="Sports Achievers" titleClassName="text-center" hideCalendar={true} />
+      <NewsEvents categoryId="6" fallback="hide" title="Sports Achievers" titleClassName="text-center" hideCalendar={true} />
       <Gallery title='Glimpses' images={galleryItems} />
       <AdmissionCareer />
     </>

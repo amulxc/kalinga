@@ -10,6 +10,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import { useRef, useEffect, useMemo, useState } from "react";
 import { fetchNewsEvents, parseHtmlToText } from "@/app/lib/api";
+import { matchesDepartment, UNIT_PREFIX } from "@/app/lib/eventFilters";
 import Modal from "../general/Modal";
 import DataTable from "../general/data-table";
 
@@ -74,12 +75,11 @@ export default function StudentActivities({
   subtitle = "Experience Campus Life Beyond Academics",
   activities: providedActivities,
   departmentId,
-  categoryId,
+  unit,
   limit,
   paddingClassName = "py-16",
   cardHeightClass = "h-full w-full",
   showReadMore = true,
-  fallbackToGlobal = false,
   useModal = false,
   autoplay = true,
   stackedLayout = false,
@@ -116,27 +116,26 @@ export default function StudentActivities({
       return;
     }
 
+    // Only events that belong to this page: a faculty (departmentId) or a
+    // cell/committee (unit, e.g. "NCC"). Never fall back to every event on
+    // the site; with nothing to filter by, the section stays hidden.
+    if (!departmentId && !unit) {
+      setActivities([]);
+      setLoading(false);
+      return;
+    }
+
     const loadActivities = async () => {
       try {
         setLoading(true);
         const params = {};
         if (departmentId) params.department = departmentId;
-        if (categoryId) params.category = categoryId;
-
-        // If limit is provided, we might need to handle slice here 
-        // as the API might not support limit directly in list endpoint
-        // based on previous analysis of api.js
 
         const data = await fetchNewsEvents(params);
 
-        let results = data.results || [];
-
-        // If fallback enabled and no department results, fetch global results
-        if (fallbackToGlobal && departmentId && results.length === 0) {
-          const globalParams = { ...params };
-          delete globalParams.department;
-          const globalData = await fetchNewsEvents(globalParams);
-          results = globalData?.results || [];
+        let results = data?.results || [];
+        if (unit) {
+          results = results.filter(item => matchesDepartment(item, `${UNIT_PREFIX}${unit}`));
         }
 
         if (results.length > 0) {
@@ -173,7 +172,7 @@ export default function StudentActivities({
     };
 
     loadActivities();
-  }, [departmentId, categoryId, providedActivities, limit]);
+  }, [departmentId, unit, providedActivities, limit]);
 
   const showAsSlider = activities && activities.length > 3;
 

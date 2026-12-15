@@ -32,7 +32,7 @@ export default function UpcomingConference({
   // Props for Dynamic Data
   categoryId,
   categoryIds,
-  fallback = 'all', // 'all' or 'hide'
+  fallback = 'hide', // 'hide', or 'all' to show every event when none match
   limit,
   description,
   navigationType = "dots", // "dots" or "arrows"

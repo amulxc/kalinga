@@ -11,8 +11,8 @@ import { fetchNewsEvents, fetchAllDepartments, parseHtmlToText } from '../lib/ap
 import MediaCardSlider from "../components/general/media-card-slider";
 import StudentActivities from "../components/department/student_activities";
 import MomentsGallery from "../components/news_and_events/moments_gallery";
-import { getEventImage } from './[slug]/eventImageOverrides';
 import { EVENT_CALENDAR_SLUGS, REGISTRATION_CLOSED_SLUGS } from '../lib/localNewsEvents';
+import { sortNewestFirst } from '../lib/eventFilters';
 
 const MONTH_INDEX = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
 
@@ -34,11 +34,12 @@ const CALENDAR_CATEGORIES = [
     id: 'registrations-open',
     name: 'Upcoming Events (Registrations Open)',
     match: (item) => isUpcomingEvent(item) && !REGISTRATION_CLOSED_SLUGS.has(item.slug),
+    oldestFirst: true,
   },
   {
     id: 'registrations-close',
     name: 'Past Events (Registrations Close)',
-    match: (item) => isUpcomingEvent(item) && REGISTRATION_CLOSED_SLUGS.has(item.slug),
+    match: (item) => REGISTRATION_CLOSED_SLUGS.has(item.slug),
   },
   {
     id: 'event-highlights',
@@ -102,21 +103,6 @@ const customImages = [
 
 // Events surfaced in the "Upcoming Events" section instead of the Event Calendar list.
 const eventsHiddenFromCalendar = ["ideathon-6-0"];
-
-// Upcoming events that are not managed in the CMS.
-const staticUpcomingEvents = [
-  {
-    id: 'ku-hackathon-2027',
-    title: 'KU Hackathon 2027',
-    description: 'The Department of Computer Science and the Faculty of Information Technology are organizing Hackathon-2027, a 24-hour non-stop innovation challenge at Kalinga University. Students from schools across India work individually or in teams to solve real-world problems using technology and build software prototypes.',
-    date: '18th-19th February, 2027',
-    organisedBy: 'Department of Computer Science & Faculty of Information Technology',
-    imageSrc: '/news-and-events/ku-hackathon-2027.jpg',
-    imageAlt: 'KU Hackathon 2027',
-    buttonText: 'Read More',
-    link: '/ku-hackathon-2027',
-  }
-];
 
 function NewsAndEvents() {
   const [newsItems, setNewsItems] = useState([]);
@@ -203,12 +189,6 @@ function NewsAndEvents() {
     return d;
   }, []);
 
-  // Helper to ensure stable rendering for SSR
-  const isFutureEvent = (dateStr) => {
-    if (!mounted) return false;
-    return new Date(dateStr) > today;
-  };
-
   // Truncation helper for fallback content
   const getTruncatedContent = (content) => {
     if (!content) return "";
@@ -217,27 +197,6 @@ function NewsAndEvents() {
     if (words.length <= 18) return text;
     return words.slice(0, 18).join(" ") + " ....";
   };
-
-  // 1. Upcoming Events (Date > Today) - rendered below Upcoming Conferences
-  const upcomingEventItems = useMemo(() => {
-    const fromCms = newsItems.filter(item => {
-      if (!item.date) return false;
-      return isFutureEvent(item.date);
-    }).map(item => ({
-      id: item.id,
-      title: parseHtmlToText(item.heading),
-      description: item.short_para ? parseHtmlToText(item.short_para) : getTruncatedContent(item.content),
-      fullDescription: parseHtmlToText(item.content),
-      imageSrc: getEventImage(item.slug)?.image || item.primary_image?.image || item.images?.[0]?.image || 'https://cdn.kalingauniversity.ac.in/common/student.jpg',
-      imageAlt: getEventImage(item.slug)?.alt || item.primary_image?.alt || parseHtmlToText(item.heading),
-      date: item.date,
-      organisedBy: item.department_name || undefined,
-      buttonText: 'Read More',
-      slug: item.slug
-    }));
-
-    return [...fromCms, ...staticUpcomingEvents];
-  }, [newsItems]);
 
   // Event Calendar list: only the events from the events sheet, minus the
   // events promoted to the Upcoming Events section
@@ -251,7 +210,7 @@ function NewsAndEvents() {
   // Upcoming Events (Registrations Open) also go at the top of the Latest News sidebar
   const registrationsOpenItems = useMemo(() => {
     const open = CALENDAR_CATEGORIES.find(c => c.id === 'registrations-open');
-    return calendarItems.filter(open.match);
+    return sortNewestFirst(calendarItems.filter(open.match)).reverse();
   }, [calendarItems]);
 
   // 2. Newly Adds (This Week) - For Bottom Section
@@ -339,28 +298,6 @@ function NewsAndEvents() {
 
 
   const upcomingevents = [
-    {
-      id: 'icdiacs-26',
-      title: 'ICDIACS 2026',
-      description: 'The conference provides a platform for researchers, academicians, industry experts, and innovators to discuss advancements in AI, Cybersecurity, Digital Intelligence, IoT, Data Science, and Sustainable Digital Technologies.',
-      date: '27th-28th October, 2026',
-      organisedBy: 'Department of Computer Science & Faculty of Information Technology',
-      imageSrc: '/news-and-events/conferences/icdiacs-2026.webp',
-      imageAlt: '3rd International Conference on Digital Intelligence: AI, Cybersecurity and Computing for a Sustainable Future (ICDIACS 2026)',
-      buttonText: 'Read More',
-      link: "/icdiacs-26",
-    },
-    {
-      id: 'global-conference-law',
-      title: 'Two-Day Global Conference on Emerging Trends in Artificial Intelligence',
-      description: 'The conference provides a global platform for legal professionals, academicians, researchers, policymakers, and industry experts to discuss comparative legal and regulatory approaches to AI governance.',
-      date: '20th-21st November, 2026',
-      organisedBy: 'Faculty of Law',
-      imageSrc: '/news-and-events/conferences/legal-governance.webp',
-      imageAlt: 'Global Conference on Emerging Trends in Artificial Intelligence: Comparative Approaches of Legal Governance',
-      buttonText: 'Read More',
-      link: "https://kalingauniversity.ac.in/law-organize-two-days-conference",
-    },
     {
       id: 'ai-for-humanity-27',
       title: '3rd International Conference on AI For Humanity',
@@ -455,7 +392,6 @@ function NewsAndEvents() {
       )}
 
       {/* Static Sections */}
-      <ThreeCardSider />
       <StudentActivities
         id="upcoming-conferences"
         title="Upcoming Conferences"
@@ -466,17 +402,6 @@ function NewsAndEvents() {
         stackedLayout
         aboutLabel="About the Conference"
       />
-      {upcomingEventItems.length > 0 && (
-        <StudentActivities
-          id="upcoming-events"
-          title="Upcoming Events"
-          subtitle=""
-          activities={upcomingEventItems}
-          autoplay={false}
-          stackedLayout
-          aboutLabel="About the Event"
-        />
-      )}
       <MediaCardSlider
         title="Industrial Visits"
         imageItems={placementGalleryImages}
@@ -492,6 +417,7 @@ function NewsAndEvents() {
       />
       
       <MomentsGallery />
+      <ThreeCardSider />
       <Gallery images={customImages} />
       <AdmissionCareer />
 

@@ -696,7 +696,6 @@ export default function DynamicDepartmentPage() {
       )} */}
       <StudentActivities
         departmentId={departmentData?.id}
-        fallbackToGlobal={true}
       />
       .
       <Gallery title="Glimpses" images={galleryImages.length > 0 ? galleryImages : undefined} paddingClassName="py-0" />
