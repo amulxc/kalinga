@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import ProgramCard from "../general/program-card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../general/tab";
 import GlobalArrowButton from "../general/global-arrow_button";
@@ -10,6 +10,19 @@ export default function ProgramsTabs() {
   const [activeTab, setActiveTab] = useState("45Days");
   const [selectedProgram, setSelectedProgram] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  // /central-instrumentation-facility#six-month-internship (the "Know More"
+  // link on the internship event page) opens on the 6 Months tab
+  useEffect(() => {
+    const openSixMonth = () => {
+      if (window.location.hash !== "#six-month-internship") return;
+      setActiveTab("6Months");
+      document.getElementById("six-month-internship")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    openSixMonth();
+    window.addEventListener("hashchange", openSixMonth);
+    return () => window.removeEventListener("hashchange", openSixMonth);
+  }, []);
 
   // Detailed information for 45 Days programs
   const programs45DaysDetails = {
@@ -390,7 +403,7 @@ export default function ProgramsTabs() {
   };
 
   return (
-    <section className="bg-white">
+    <section id="six-month-internship" className="bg-white scroll-mt-24">
       <div className="px-2">
         {/* Tabs Container */}
         <div className="bg-[var(--dark-blue)] rounded-2xl py-16">

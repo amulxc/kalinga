@@ -2048,5 +2048,10 @@
         "source": "/sustainability/sdg-17-report",
         "destination": "/sustainability/sdg-17",
         "permanent": true
+    },
+    {
+        "source": "/news-and-events/ku-hackathon-2027",
+        "destination": "/ku-hackathon-2027",
+        "permanent": false
     }
 ]
