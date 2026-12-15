@@ -87,7 +87,7 @@ const ICDIACSConferencePage = () => {
         { id: 1, title: 'Students', value: '8000+', description: 'Learners across diverse disciplines.' },
         { id: 2, title: 'International Students', value: '600+', description: 'From 33 countries.' },
         { id: 3, title: 'Scholarships Distributed', value: 'INR 3 Cr+', description: 'Enabling access and excellence.' },
-        { id: 4, title: 'Programs', value: '130+', description: 'Undergraduate, postgraduate, and doctoral.' },
+        { id: 4, title: 'Programs', value: '115+', description: 'Undergraduate, postgraduate, and doctoral.' },
         { id: 5, title: 'Recruitment Partners', value: '400+', description: 'Leading organizations and firms.' },
         { id: 6, title: 'Research Publications', value: '7200+', description: 'Peer-reviewed contributions.' },
         { id: 7, title: 'Patents', value: '562+', description: 'Innovations protected.' },
@@ -590,7 +590,7 @@ const ICDIACSConferencePage = () => {
                 title="About Kalinga University"
                 subtitle=""
                 description={[
-                    "Kalinga University, established in 2013, stands out as one of the leading private universities strategically located in the Smart City of New Raipur, Chhattisgarh. The University has consistently ranked among the top 101–150 universities in India under the NIRF Rankings 2025 for the fourth consecutive year and has also received a NAAC B+ accreditation, continuously shining on the horizon of high-quality education."
+                    "Kalinga University, established in 2013, stands out as one of the leading private universities strategically located in the Smart City of New Raipur, Chhattisgarh. The University has consistently ranked among the top 101–150 universities in India under the NIRF Rankings 2025 for the fourth consecutive year and has also received NAAC accreditation, continuously shining on the horizon of high-quality education."
                 ]}
                 imageUrl="https://cdn.kalingauniversity.ac.in/Home/about-kalinga.webp"
                 imageAlt="Kalinga University Campus"

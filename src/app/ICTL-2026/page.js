@@ -3,7 +3,7 @@ import { useState, useEffect, useMemo } from "react";
 import MainIntro from "../components/about/main_intro";
 
 export default function ICTL2026() {
-    const thirdParagraph = "Kalinga University, established in 2013, stands out as one of the leading private institutions that has consistently ranked among the top 101–150 universities in India under the NIRF Rankings 2025 for the fourth consecutive year. It has also received a NAAC B+ accreditation, continuously shining on the horizons of high-quality education.";
+    const thirdParagraph = "Kalinga University, established in 2013, stands out as one of the leading private institutions that has consistently ranked among the top 101–150 universities in India under the NIRF Rankings 2025 for the fourth consecutive year. It has also received NAAC accreditation, continuously shining on the horizons of high-quality education.";
 
     return (
         <div>

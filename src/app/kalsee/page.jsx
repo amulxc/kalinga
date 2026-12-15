@@ -291,7 +291,7 @@ export default function KalseePage() {
       <HeroSectionTwo
         id="kalsee-application-form"
         backgroundImage="https://cdn.kalingauniversity.ac.in/kalsee/kalsee-banner-new.png"
-        title="One Entrance Exam Opens Door To 130+ Programs"
+        title="One Entrance Exam Opens Door To 115+ Programs"
         description="KALSEE (Kalinga University Entrance Examination) is the gateway to your academic journey at Kalinga University. This comprehensive entrance exam is designed to assess your knowledge, aptitude, and readiness for various undergraduate and postgraduate programs. Prepare yourself for success and take the first step towards a bright future."
         buttonText="Apply Now"
         buttonLink="/admissions"
@@ -302,7 +302,7 @@ export default function KalseePage() {
       <KalseeMilestone />
       <MainIntro
         title="Kalinga Scholastic Entrance Examination [KALSEE]"
-        description="KALSEE is your gateway to secure a seat in a selected program among 130+ academic programs at KU. With amazing scholarships and endless career options, it’s time to make your dreams come true with one of the top private university in Chhattisgarh. "
+        description="KALSEE is your gateway to secure a seat in a selected program among 115+ academic programs at KU. With amazing scholarships and endless career options, it’s time to make your dreams come true with one of the top private university in Chhattisgarh. "
         imageUrl="https://cdn.kalingauniversity.ac.in/kalsee/kalsee.webp"
         imageAlt="KALSEE"
       />

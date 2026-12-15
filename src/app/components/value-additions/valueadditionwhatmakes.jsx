@@ -43,7 +43,7 @@ function Valueadditionwhatmakes() {
             id: 5,
             title: "Endless Career Options",
             body:
-                "Choose from our 130+ Programs, designed to provide industry-relevant knowledge and make you job-ready.",
+                "Choose from our 115+ Programs, designed to provide industry-relevant knowledge and make you job-ready.",
             variant: "gray",
             image:
                 "https://cdn.kalingauniversity.ac.in/value-additions/careeroptions.svg", // Image - 28

@@ -348,7 +348,7 @@ const LawConferencePage = () => {
         {
             id: 4,
             title: 'Programs',
-            value: '130+',
+            value: '115+',
             description: 'Undergraduate, postgraduate, and doctoral',
         },
         {
@@ -736,7 +736,7 @@ const LawConferencePage = () => {
                 title="About Kalinga University"
                 subtitle=""
                 description={[
-                    "Kalinga University, established in 2013, stands out as one of the leading private universities strategically located in the Smart City of New Raipur, Chhattisgarh. The University has consistently ranked among the top 101–150 universities in India under the NIRF Rankings 2025 for the fourth consecutive year and has also received a NAAC B+ accreditation, continuously shining on the horizons of high-quality education.",
+                    "Kalinga University, established in 2013, stands out as one of the leading private universities strategically located in the Smart City of New Raipur, Chhattisgarh. The University has consistently ranked among the top 101–150 universities in India under the NIRF Rankings 2025 for the fourth consecutive year and has also received NAAC accreditation, continuously shining on the horizons of high-quality education.",
                     "Global Students - The University has students from across India and other countries, including Afghanistan, Angola, Bangladesh, Burundi, Cameroon, Congo, Gambia, Ghana, Ivory Coast, Lesotho, Liberia, Malawi, Mozambique, Namibia, Nepal, Nigeria, PNG, Rwanda, Somalia, South Korea, South Sudan, Sudan, Swaziland, Syria, Tanzania, Zambia, Zimbabwe, Singapore, South Africa.",
                     "Departments and Faculties - The faculties include Arts and Humanities, Commerce and Management, Education, Information Technology, Law, Pharmacy, Science, and Technology, offering Diploma, UG, PG, and Doctoral programs. We also offer Doctoral Research Programs in various subjects. The University has senior professors with excellent academic backgrounds and vast experience in teaching, publications, and research. Additionally, we provide hands-on training on New-Age Programs like Cinematography, Stock Market Trading, Advanced IoT Applications, Microsoft Power Business Intelligence (Power BI), and many more",
                     "Industry Orientation and Leadership - The University has developed excellent connections with the top industries by taking memberships in leading industrial associations like Confederation of Indian Industries, Indian Importers Chamber of Commerce and Industry, and many more. It also has an active chapter of Young Indians in which students can interact extensively with industry leaders and attend various corporate seminars and events. It has also entered into MoUs with leading companies like Subros Limited, IBM, Wanfeng, Godawari Electric Motors Pvt. Ltd., Infosys Limited, Bajaj Finserv, iNurture Education Solution, JustAuto Solutions Pvt. Ltd., Centre for Environment Education and Development, DADB India Private Limited, Ramakrishna CARE Hospitals, and more for trainings, internships, and recruitments.",
