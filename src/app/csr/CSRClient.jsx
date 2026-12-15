@@ -10,7 +10,6 @@ import SectionHeading from "@/app/components/general/SectionHeading";
 import WhyStudy from "@/app/components/department/why-study";
 import Gallery from "@/app/components/general/gallery";
 import GlobalArrowButton from "@/app/components/general/global-arrow_button";
-import StudentActivities from "@/app/components/department/student_activities";
 import AdmissionCareer from "@/app/components/general/admission_cta";
 import CsrForm from "../components/forms/csr-form";
 import Link from 'next/link';
@@ -117,11 +116,6 @@ const CSRClient = ({
                 items={FAQItems}
                 title=""
                 subtitle=""
-            />
-            <StudentActivities
-                title="Events and Activities"
-                subtitle="Experience Campus Life Beyond Academics"
-                fallbackToGlobal={true}
             />
             <CsrForm />
             <Gallery title=" Glimpses" paddingClassName="py-16" />

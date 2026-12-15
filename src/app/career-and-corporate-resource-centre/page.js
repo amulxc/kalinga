@@ -421,15 +421,6 @@ export default function CCRCPage() {
       heading="Clients We Served"
       accreditations={accreditations}
     /> */}
-    <UpcomingConferences
-      categoryIds={['']}
-      title="Conferences & Events"
-      fallback="all"
-      limit={5}
-      backgroundColor="bg-[var(--light-gray)]"
-      backgroundColorcard="bg-white"
-      href="/contact-us"
-    />
     <StudentActivities
       id="events-and-activities"
       title="Events and Activities"

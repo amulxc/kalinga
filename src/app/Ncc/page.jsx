@@ -133,8 +133,7 @@ const page = () => {
       <StudentActivities
         title="Events & Activities"
         subtitle="Experience Campus Life Beyond Academics"
-        categoryId={2}
-        fallbackToGlobal={true}
+        unit="NCC"
       />
       <Gallerys
         title="Glimpses"

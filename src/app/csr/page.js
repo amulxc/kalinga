@@ -8,7 +8,6 @@ import QuickLinks from "@/app/components/general/quick_links";
 import AdmissionSteps from "@/app/components/admissions/admission-steps";
 import OrganogramOfKalinga from "@/app/components/about/organogram_of_kalinga";
 import CenterOfExcellence from "@/app/components/about/center_of_excellence";
-import StudentActivities from "@/app/components/department/student_activities";
 import AdmissionCareer from "@/app/components/general/admission_cta";
 import MainIntro from "@/app/components/about/main_intro";
 import FAQ from "@/app/components/general/faq";
@@ -604,11 +603,6 @@ export default function CSRPage({
         items={FAQItems}
         title=""
         subtitle=""
-      />
-      <StudentActivities
-        title="Events and Activities"
-        subtitle="Experience Campus Life Beyond Academics"
-        fallbackToGlobal={true}
       />
       <CsrForm />
       {/* <CenterOfExcellence centres={centres} title="Startup Partners" description="Explore the spaces and partnerships that power the Kalinga Incubation Foundation." /> */}
