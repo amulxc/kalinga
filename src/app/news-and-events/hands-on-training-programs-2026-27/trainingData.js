@@ -87,5 +87,4 @@ export const PROGRAMS = HANDS_ON_PROGRAMS_2026_27
 export const FEE = {
   amount: "INR 1,200/-",
   per: "per training program",
-  includes: ["Participation Certificate", "Tea & Lunch", "Soft Copy of Handouts"],
 };

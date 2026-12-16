@@ -54,7 +54,7 @@ function PrimaryButton({ href, children, external = false, variant = "red", clas
 
 function Hero({ onJump }) {
   const facts = [
-    { label: "Dates", value: <>{withOrdinals("1st – 17th February 2027")} (one day per faculty)</> },
+    { label: "Dates", value: <>{withOrdinals("1st – 17th February 2027")}</> },
     { label: "Time", value: "10:00 A.M. – 3:30 P.M." },
     { label: "Venue & Mode", value: "Kalinga University Campus · Offline" },
     { label: "Organised by", value: "Career and Corporate Resource Centre (CCRC)" },
@@ -88,8 +88,9 @@ function Hero({ onJump }) {
             </p>
             <ul className="mt-5 flex flex-wrap items-center gap-3">
               {TOOLS.map((tool) => (
-                <li key={tool.name} className="flex h-11 items-center rounded-lg bg-white px-3">
-                  <Image src={tool.logo} alt={tool.name} width={tool.width} height={tool.height} className="h-6 w-auto" />
+                <li key={tool.name} className="flex h-14 items-center rounded-lg bg-white px-3">
+                  {/* Heights differ per logo: the square badges carry their name in small type, NotebookLM is a thin wordmark */}
+                  <Image src={tool.logo} alt={tool.name} width={tool.width} height={tool.height} className={`${tool.heroClass} w-auto`} />
                 </li>
               ))}
             </ul>
@@ -189,7 +190,7 @@ function ToolsSection() {
 
 function ScheduleSection() {
   return (
-    <SectionBlock id="schedule" title="Workshop Schedule" subtitle="One day per faculty · Tap a poster to view it in full">
+    <SectionBlock id="schedule" title="Workshop Schedule" subtitle="Tap a poster to view it in full">
       <ol className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
         {SCHEDULE.map((day, i) => (
           <li key={day.faculty} className="flex flex-col rounded-2xl border border-gray-200 bg-white p-3 shadow-sm">

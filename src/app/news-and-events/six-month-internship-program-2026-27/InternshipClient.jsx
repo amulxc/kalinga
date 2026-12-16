@@ -88,7 +88,7 @@ function Hero({ onJump }) {
               Your Degree is incomplete without Real Work Experience!
             </p>
             <p className="mt-4 max-w-2xl font-plus-jakarta-sans text-sm md:text-base text-white/85 leading-relaxed">
-              Hands-on training, research activities and project work in {FIELDS.length} fields, with a Certificate of Completion.
+              Build Industry-Ready Skills Through Hands-On Training and Real-World Projects!
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <PrimaryButton href={REGISTRATION_URL} external>
@@ -216,8 +216,7 @@ function FeeSection() {
   return (
     <SectionBlock id="fee" title="Registration Fee">
       <div className="rounded-2xl bg-[var(--dark-blue)] p-6 md:p-8 text-white shadow-lg">
-        <p className="text-xs uppercase tracking-wider text-white/70">Six-month internship, any field</p>
-        <p className="mt-2 font-stix !text-4xl md:!text-5xl text-[var(--dark-orange-red-light)]">{FEE.amount}</p>
+        <p className="font-stix !text-4xl md:!text-5xl text-[var(--dark-orange-red-light)]">{FEE.amount}</p>
         <p className="mt-4 text-sm text-white/80">Inclusive of</p>
         <ul className="mt-2 flex flex-wrap gap-2">
           {FEE.includes.map((item) => (
