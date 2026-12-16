@@ -47,12 +47,8 @@ function LinkButton({ href, children, external = false, variant = "red", classNa
   );
 }
 
-const FIRST = PROGRAMS[0];
-const LAST = PROGRAMS[PROGRAMS.length - 1];
-
 function Hero({ onJump }) {
   const facts = [
-    { label: "Dates", value: `${FIRST.date} – ${LAST.date} (${PROGRAMS.length} programs)` },
     { label: "Venue", value: "Kalinga University" },
     { label: "Organised by", value: "Central Instrumentation Facility (CIF)" },
     {
@@ -91,7 +87,7 @@ function Hero({ onJump }) {
               Practical exposure to advanced instruments, emerging technologies and industry-relevant tools
             </p>
             <p className="mt-4 max-w-2xl font-plus-jakarta-sans text-sm md:text-base text-white/85 leading-relaxed">
-              One-day programs across science, engineering, pharmacy, management and more, each with a Certificate of Participation.
+              Explore diverse disciplines across Engineering, Management, Pharmacy, Science, Technology, and more!
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <button type="button" onClick={() => onJump("programs")} className={`${BUTTON} ${BUTTON_STYLES.red}`}>
@@ -244,12 +240,6 @@ function FeeSection() {
       <div className="rounded-2xl bg-[var(--dark-blue)] p-6 md:p-8 text-white shadow-lg">
         <p className="text-xs uppercase tracking-wider text-white/70">{FEE.per}</p>
         <p className="mt-2 font-stix !text-4xl md:!text-5xl text-[var(--dark-orange-red-light)]">{FEE.amount}</p>
-        <p className="mt-4 text-sm text-white/80">Inclusive of</p>
-        <ul className="mt-2 flex flex-wrap gap-2">
-          {FEE.includes.map((item) => (
-            <li key={item} className="rounded-full bg-white/10 border border-white/20 px-3 py-1 text-sm font-medium">{item}</li>
-          ))}
-        </ul>
       </div>
       <div>
         <LinkButton href={KNOW_MORE_URL} variant="outlineDark">

@@ -201,20 +201,13 @@ function ScheduleSection() {
         {WORKSHOPS.map((w) => (
           <li key={w.month}>
             <div className="rounded-2xl border border-gray-200 bg-white p-4 md:p-5 shadow-sm">
-              {/* The January workshop lists its dates day by day, so it carries no date chip. */}
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              {/* The January workshop has no title in the doc: just its day-by-day sessions. */}
+              {w.title && (
                 <h3 className="font-stix !text-xl md:!text-2xl !leading-snug text-[var(--foreground)]">{w.title}</h3>
-                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                  {!w.days && (
-                    <span className="rounded-full bg-[var(--card-sandal)] px-3 py-1 text-[var(--button-red)]">{withOrdinals(w.dates)}</span>
-                  )}
-                  <span className="rounded-full bg-[var(--card-gray)] px-3 py-1 text-[var(--dark-gray)]">{w.duration}</span>
-                  <span className="rounded-full bg-[var(--dark-blue)]/5 px-3 py-1 text-[var(--dark-blue)]">Fee: {w.fee}</span>
-                </div>
-              </div>
+              )}
 
               {w.days && (
-                <div className="mt-4 grid grid-cols-1 xl:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
                   {w.days.map((day) => (
                     <div key={day.date} className="rounded-xl bg-[var(--card-gray)] p-3 md:p-4">
                       <p className="font-bold text-[var(--dark-blue)] text-sm mb-2">{withOrdinals(day.date)}</p>

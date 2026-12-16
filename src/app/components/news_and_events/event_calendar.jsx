@@ -359,9 +359,9 @@ export default function EventCalendar({ items = [], showNews = true, categories 
                               sizes="(max-width: 768px) 100vw, 280px"
                               className="object-contain"
                             />
-                            {item.date && (
+                            {(item.display_date ?? item.date) && (
                               <div className="absolute bottom-4 right-4 bg-[var(--dark-orange-red-light)] bg-opacity-90 px-3 py-1.5 rounded text-black text-xs font-bold">
-                                {item.date}
+                                {item.display_date ?? item.date}
                               </div>
                             )}
                           </div>
@@ -459,7 +459,7 @@ export default function EventCalendar({ items = [], showNews = true, categories 
                   <div className="space-y-4 mb-6 flex-grow overflow-y-auto pr-2 custom-scrollbar">
                     {pinnedNews.map((item) => (
                       <div key={`pinned-${item.id ?? item.slug}`} className="flex flex-col gap-1 pb-4 border-b border-white/20">
-                        {item.date && <p className="text-[var(--dark-orange-red-light)] text-xs mb-1 font-semibold">{item.date}</p>}
+                        {(item.display_date ?? item.date) && <p className="text-[var(--dark-orange-red-light)] text-xs mb-1 font-semibold">{item.display_date ?? item.date}</p>}
                         <h3 className="text-white text-xl leading-snug line-clamp-3 font-medium">
                           {parseHtmlToText(item.heading)}
                         </h3>

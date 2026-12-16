@@ -67,7 +67,7 @@ export default function NewsEvents({ categoryId, categoryIds, title, fallback = 
               id: featured.id,
               title: parseHtmlToText(featured.heading),
               image: featured.images && featured.images.length > 0 ? featured.images[0].image : 'https://cdn.kalingauniversity.ac.in/common/student.jpg',
-              date: featured.date,
+              date: featured.display_date ?? featured.date,
               badgeText: featured.category_name,
               slug: featured.slug
             })
@@ -79,7 +79,7 @@ export default function NewsEvents({ categoryId, categoryIds, title, fallback = 
             .slice(0, 3)
             .map(item => ({
               id: item.id,
-              date: item.date,
+              date: item.display_date ?? item.date,
               title: parseHtmlToText(item.heading),
               image: item.images && item.images.length > 0 ? item.images[0].image : 'https://cdn.kalingauniversity.ac.in/common/student.jpg',
               slug: item.slug
@@ -118,7 +118,7 @@ export default function NewsEvents({ categoryId, categoryIds, title, fallback = 
     }
     return sortNewestFirst(list).map(item => ({
       id: item.id,
-      date: item.date,
+      date: item.display_date ?? item.date,
       title: parseHtmlToText(item.heading),
       image: item.images?.[0]?.image || FALLBACK_IMAGE,
       slug: item.slug,
@@ -209,7 +209,7 @@ export default function NewsEvents({ categoryId, categoryIds, title, fallback = 
                                 />
                               </div>
                               <div className="flex-1 pt-1">
-                                <p className="text-xs text-gray-600 font-semibold !text-[12px]">{news.date}</p>
+                                {news.date && <p className="text-xs text-gray-600 font-semibold !text-[12px]">{news.date}</p>}
                                 <h4 className="text-sm text-gray-800 !font-medium leading-tight mb-1 group-hover:text-[var(--dark-blue)] transition-colors">{news.title}</h4>
                               </div>
                             </Link>
@@ -304,7 +304,7 @@ export default function NewsEvents({ categoryId, categoryIds, title, fallback = 
                             />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="text-xs text-white/70 font-semibold !text-[12px]">{event.date}</p>
+                            {event.date && <p className="text-xs text-white/70 font-semibold !text-[12px]">{event.date}</p>}
                             <p className="text-sm text-white !font-medium leading-snug line-clamp-3 group-hover:text-orange-300 transition-colors">{event.title}</p>
                           </div>
                         </Link>

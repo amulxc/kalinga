@@ -57,16 +57,15 @@ export const OBJECTIVES = [
 ];
 
 /**
- * The six workshops, in order. The January week has two 3-hour sessions a day
- * (1st and 2nd half); the later workshops are a single topic each.
+ * The six workshops, in order. The January week has two sessions a day (1st
+ * and 2nd half); the later workshops are a single topic each. `dates` feeds
+ * the hero's dates strip only: the schedule cards show no date, duration or
+ * fee chips, as the doc has none.
  */
 export const WORKSHOPS = [
   {
     month: "Jan",
     dates: "18th – 23rd January 2027",
-    title: "Opening Six-Day Workshop",
-    duration: "12 sessions · 3 hours each",
-    fee: "INR 1,500 early-bird / INR 2,000 regular",
     days: [
       { date: "18th Jan 2027", sessions: [
         "Scopus-Based Scholarly Information Retrieval, Advanced Search Strategies and Bibliographic Data Mining",
@@ -98,36 +97,26 @@ export const WORKSHOPS = [
     month: "Feb",
     dates: "5th & 6th February 2027",
     title: "Python for Statistical Computing and Research Data Analytics",
-    duration: "12 Hours (6 Hours Per Day)",
-    fee: "INR 1,000",
   },
   {
     month: "Mar",
     dates: "13th March 2027",
     title: "AI-Powered Scholarly Discovery and Responsible AI in Research",
-    duration: "6 Hours",
-    fee: "INR 500",
   },
   {
     month: "Apr",
     dates: "10th April 2027",
     title: "Statistical Analysis and Interpretation for Academic Research Using SPSS",
-    duration: "6 Hours",
-    fee: "INR 500",
   },
   {
     month: "May",
     dates: "8th May 2027",
     title: "Research Data Cleaning with OpenRefine",
-    duration: "6 Hours",
-    fee: "INR 500",
   },
   {
     month: "Jun",
     dates: "10th June 2027",
     title: "Advanced Bibliometric Analysis, Science Mapping & Reference Management: Hands-on Training Using VOSviewer, Biblioshiny and Zotero",
-    duration: "6 Hours",
-    fee: "INR 500",
   },
 ];
 

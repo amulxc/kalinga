@@ -44,10 +44,10 @@ export const BENEFITS = [
 ];
 
 export const TOOLS = [
-  { name: "ChatGPT", logo: `${ASSETS}/tools/chatgpt.webp`, width: 542, height: 160 },
-  { name: "NotebookLM", logo: `${ASSETS}/tools/notebooklm.webp`, width: 288, height: 30 },
-  { name: "Canva AI", logo: `${ASSETS}/tools/canva-ai.webp`, width: 136, height: 160 },
-  { name: "Perplexity", logo: `${ASSETS}/tools/perplexity.webp`, width: 140, height: 160 },
+  { name: "ChatGPT", logo: `${ASSETS}/tools/chatgpt.webp`, width: 542, height: 160, heroClass: "h-8" },
+  { name: "NotebookLM", logo: `${ASSETS}/tools/notebooklm.webp`, width: 288, height: 30, heroClass: "h-4" },
+  { name: "Canva AI", logo: `${ASSETS}/tools/canva-ai.webp`, width: 136, height: 160, heroClass: "h-12" },
+  { name: "Perplexity", logo: `${ASSETS}/tools/perplexity.webp`, width: 140, height: 160, heroClass: "h-12" },
 ];
 
 const form = (id) => `https://docs.google.com/forms/d/e/${id}/viewform`;

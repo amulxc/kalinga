@@ -42,12 +42,16 @@ function images(slug, count, alt, dir = IMG) {
 
 // `unit` tags an event to a cell/committee in the Event Calendar's department
 // filter: "Sports", "NCC", "NSS", "DSW", "IQAC" or "CCRC".
-function record({ id, slug, date, heading, shortPara, content, dept = null, unit = null, photoCount, imgDir = IMG }) {
+// `displayDate` replaces `date` on the cards only; `date` still drives sorting
+// and the date filter, so it must stay a parseable single day. Pass `false` to
+// show no date on the cards at all.
+function record({ id, slug, date, displayDate = null, heading, shortPara, content, dept = null, unit = null, photoCount, imgDir = IMG }) {
   const imgs = images(slug, photoCount, heading, imgDir);
   return {
     id,
     slug,
     date,
+    display_date: displayDate,
     heading: `<p>${heading}</p>`,
     short_para: `<p>${shortPara}</p>`,
     content,
@@ -96,6 +100,7 @@ export const LOCAL_NEWS_EVENTS = [
     id: 900164,
     slug: "six-month-internship-program-2026-27",
     date: "11 Jan, 2027",
+    displayDate: "11 January 2027 Onwards",
     heading: "6-Month Internship Program 2026&ndash;27",
     shortPara: "Your degree is incomplete without real work experience! Hands-on training, research activities and project work in 12 fields, from 11th January 2027 at Kalinga University.",
     photoCount: 1,
@@ -107,6 +112,7 @@ export const LOCAL_NEWS_EVENTS = [
     id: 900166,
     slug: "hands-on-training-programs-2026-27",
     date: "22 Jan, 2027",
+    displayDate: false,
     heading: "Hands-On Training Programs 2026&ndash;27",
     shortPara: "The Central Instrumentation Facility (CIF) is organising a series of one-day Hands-On Training Programs in diverse disciplines, from January to April 2027.",
     photoCount: 1,
@@ -118,6 +124,7 @@ export const LOCAL_NEWS_EVENTS = [
     id: 900165,
     slug: "ai-workshop-2027",
     date: "01 Feb, 2027",
+    displayDate: "01 February 2027 Onwards",
     heading: "AI Workshop 2027: One-Day Hands-On Workshop on AI Tools",
     shortPara: "The Career and Corporate Resource Centre (CCRC) is organising a hands-on AI tools workshop for students of every faculty, from 1st to 17th February 2027.",
     unit: "CCRC",

@@ -423,6 +423,21 @@ export const pageDataMap: Record<string, PageData> = {
         breadcrumbLabel: "Research to Publication Excellence (RPE)",
         banner: "/news-and-events/2026-events/research-to-publication-excellence-2027/1.webp",
     },
+    "/news-and-events/six-month-internship-program-2026-27": {
+        slug: "/news-and-events/six-month-internship-program-2026-27",
+        title: "6-Month Internship Program 2026–27",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
+    },
+    "/news-and-events/hands-on-training-programs-2026-27": {
+        slug: "/news-and-events/hands-on-training-programs-2026-27",
+        title: "Hands-On Training Programs 2026–27",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
+    },
+    "/news-and-events/ai-workshop-2027": {
+        slug: "/news-and-events/ai-workshop-2027",
+        title: "AI Workshop 2027",
+        banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
+    },
     "/news-and-events/[slug]": {
         slug: "/news-and-events/[slug]",
         title: "News & Events",
