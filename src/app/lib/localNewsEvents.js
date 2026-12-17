@@ -101,7 +101,7 @@ export const LOCAL_NEWS_EVENTS = [
     slug: "six-month-internship-program-2026-27",
     date: "11 Jan, 2027",
     displayDate: "11 January 2027 Onwards",
-    heading: "6-Month Internship Program 2026&ndash;27",
+    heading: "6-Month Internship Program 2026\u2060–\u206027",
     shortPara: "Your degree is incomplete without real work experience! Hands-on training, research activities and project work in 12 fields, from 11th January 2027 at Kalinga University.",
     photoCount: 1,
     content: `<p>The internship programs are designed to bridge your classroom knowledge with practical experience through hands-on training, research activities, project work, and exposure to real-world applications.</p>`,
@@ -113,7 +113,7 @@ export const LOCAL_NEWS_EVENTS = [
     slug: "hands-on-training-programs-2026-27",
     date: "22 Jan, 2027",
     displayDate: false,
-    heading: "Hands-On Training Programs 2026&ndash;27",
+    heading: "Hands-On Training Programs 2026\u2060–\u206027",
     shortPara: "The Central Instrumentation Facility (CIF) is organising a series of one-day Hands-On Training Programs in diverse disciplines, from January to April 2027.",
     photoCount: 1,
     content: `<p>The Central Instrumentation Facility (CIF) is organising a series of Hands-On Training Programs in diverse disciplines, enabling students to gain practical exposure to advanced instruments, emerging technologies, research methodologies, and industry-relevant tools. Through these programs, participants will understand the application of tools and techniques in academic, research, and professional settings.</p>`,
@@ -125,7 +125,7 @@ export const LOCAL_NEWS_EVENTS = [
     slug: "ai-workshop-2027",
     date: "01 Feb, 2027",
     displayDate: "01 February 2027 Onwards",
-    heading: "AI Workshop 2027: One-Day Hands-On Workshop on AI Tools",
+    heading: "AI Tools Workshop 2027: One-Day Hands-On Workshop",
     shortPara: "The Career and Corporate Resource Centre (CCRC) is organising a hands-on AI tools workshop for students of every faculty, from 1st to 17th February 2027.",
     unit: "CCRC",
     photoCount: 1,
@@ -142,6 +142,18 @@ export const LOCAL_NEWS_EVENTS = [
     dept: DEPT.informationTechnology,
     photoCount: 1,
     content: `<p>The Department of Computer Science and the Faculty of Information Technology are organizing Hackathon-2027, a 24-hour non-stop innovation challenge at Kalinga University. Students from schools across India work individually or in teams to solve real-world problems using technology and build software prototypes.</p>`,
+  }),
+  // ---- Sheet 17.12.2026 ----
+  record({
+    id: 900167,
+    slug: "mou-with-shaheed-nandkumar-patel-government-college-birgaon",
+    date: "14 Dec, 2026",
+    heading: "MoU Signed with Shaheed Nandkumar Patel Government College, Birgaon, Raipur",
+    shortPara: "We signed a Memorandum of Understanding (MoU) with Shaheed Nandkumar Patel Government College, Birgaon, Raipur, Chhattisgarh.",
+    photoCount: 1,
+    content: `<p>We signed a Memorandum of Understanding (MoU) with Shaheed Nandkumar Patel Government College, Birgaon, Raipur, Chhattisgarh, to promote research and innovation and professional development among faculty members, research scholars and students of both institutions.</p>
+<p>Under this five-year agreement, both institutions will jointly organise seminars, conferences, workshops, symposia, faculty development programmes, mentoring programmes and community outreach activities. The collaboration will also facilitate the mutual sharing of laboratory facilities, research infrastructure, scientific equipment, libraries and specialised research facilities on agreed terms.</p>
+<p>The MoU was signed between Dr. Sandeep Gandhi, Registrar, Kalinga University, and Dr. Preeti Sharma, Principal, Shaheed Nandkumar Patel Government College, Birgaon, Raipur, in the presence of Dr. Manoj Singh, Associate Professor, Department of Zoology, Kalinga University; Ms. Anuradha Sahu, Assistant Professor, Department of Zoology, Shaheed Nandkumar Patel Government College; and Dr. Manoj Kumar Sharma, Assistant Professor, Department of Mathematics.</p>`,
   }),
   // ---- Sheet 14.12.2026 ----
   record({

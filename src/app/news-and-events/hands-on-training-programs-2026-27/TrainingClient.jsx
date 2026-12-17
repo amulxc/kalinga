@@ -81,7 +81,7 @@ function Hero({ onJump }) {
         <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 sm:p-10 lg:p-14">
           <div className="lg:col-span-7 flex flex-col justify-center">
             <h1 className="font-stix text-white !text-3xl sm:!text-4xl lg:!text-5xl !leading-tight">
-              Hands-On Training Programs 2026&ndash;27
+              Hands-On Training Programs <span className="whitespace-nowrap">2026&ndash;27</span>
             </h1>
             <p className="mt-3 font-plus-jakarta-sans text-lg md:text-xl text-[var(--dark-orange-red-light)]">
               Practical exposure to advanced instruments, emerging technologies and industry-relevant tools

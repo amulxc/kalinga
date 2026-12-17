@@ -5,14 +5,14 @@ import { AI_WORKSHOP_ASSETS, AI_WORKSHOP_SLUG } from "./aiWorkshopData";
 // Calendar and Latest News "Read More" links for this event land on this page.
 const URL = `https://kalingauniversity.ac.in/news-and-events/${AI_WORKSHOP_SLUG}`;
 const DESCRIPTION =
-  "AI Workshop 2027: a one-day hands-on workshop on AI tools (ChatGPT, NotebookLM, Canva AI, Perplexity) by the Career and Corporate Resource Centre, Kalinga University, held for each faculty from 1st to 17th February 2027.";
+  "AI Tools Workshop 2027: a one-day hands-on workshop on AI tools (ChatGPT, NotebookLM, Canva AI, Perplexity) by the Career and Corporate Resource Centre, Kalinga University, held for each faculty from 1st to 17th February 2027.";
 
 export const metadata = {
-  title: "AI Workshop 2027 - One-Day Hands-On Workshop on AI Tools",
+  title: "AI Tools Workshop 2027 - One-Day Hands-On Workshop on AI Tools",
   description: DESCRIPTION,
   alternates: { canonical: URL },
   openGraph: {
-    title: "AI Workshop 2027 | Kalinga University",
+    title: "AI Tools Workshop 2027 | Kalinga University",
     description: DESCRIPTION,
     url: URL,
     images: [{ url: `https://kalingauniversity.ac.in${AI_WORKSHOP_ASSETS.thumbnail}` }],
@@ -23,7 +23,7 @@ export default function AiWorkshopPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "EducationEvent",
-    name: "AI Workshop 2027 - One-Day Hands-On Workshop on AI Tools",
+    name: "AI Tools Workshop 2027 - One-Day Hands-On Workshop on AI Tools",
     description: DESCRIPTION,
     startDate: "2027-02-01T10:00:00+05:30",
     endDate: "2027-02-17T15:30:00+05:30",

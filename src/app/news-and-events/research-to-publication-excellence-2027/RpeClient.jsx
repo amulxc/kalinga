@@ -6,7 +6,7 @@ import SustainabilitySectionPicker from "../../components/sustainability/Sustain
 import SectionBlock from "../../components/sustainability/SectionBlock";
 import useScrollSpy from "../../components/sustainability/useScrollSpy";
 import {
-  RPE_ASSETS, REGISTRATION_URL, RPE_SECTIONS, OVERVIEW, RESOURCE_PERSONS, TOOLS,
+  RPE_ASSETS, REGISTRATION_URL, RPE_SECTIONS, OVERVIEW, RESOURCE_PERSONS,
   OBJECTIVES, WORKSHOPS, FEES, GUIDELINES, LOGISTICS, CERTIFICATION_INTRO, CERTIFICATES,
   BANK_DETAILS, COMMITTEE,
 } from "./rpeData";
@@ -14,7 +14,7 @@ import {
 /**
  * Research to Publication Excellence (RPE) programme page. Same reading
  * pattern as the Sustainability page (sticky section rail on the left, picker
- * on mobile), with an event hero that puts dates, fee and the two actions
+ * on mobile), with an event hero that puts the dates and the two actions
  * people come for (register, brochure) above the fold.
  */
 
@@ -125,10 +125,6 @@ function Hero({ onJump }) {
                   <dd className="mt-1 text-white font-semibold font-plus-jakarta-sans text-sm md:text-base">{fact.value}</dd>
                 </div>
               ))}
-              <div className="rounded-xl bg-[var(--dark-orange-red-light)] px-4 py-3 text-black font-plus-jakarta-sans">
-                <p className="text-xs font-bold uppercase tracking-wide">Early-bird fee</p>
-                <p className="text-sm md:text-base"><strong>INR 1,500</strong> for registrations on or before <strong>31<sup>st</sup> December 2026</strong></p>
-              </div>
             </dl>
           </div>
         </div>
@@ -159,16 +155,6 @@ function OverviewSection() {
   return (
     <SectionBlock id="overview" title="Programme Overview">
       <p>{OVERVIEW}</p>
-      <div className="pt-2">
-        <p className="font-semibold text-[var(--foreground)] mb-3">Tools you will work with</p>
-        <ul className="flex flex-wrap gap-2">
-          {TOOLS.map((tool) => (
-            <li key={tool} className="rounded-full border border-[var(--dark-blue)]/20 bg-[var(--dark-blue)]/5 px-3 py-1 text-sm text-[var(--dark-blue)] font-medium">
-              {tool}
-            </li>
-          ))}
-        </ul>
-      </div>
       <div className="rounded-xl border-l-4 border-[var(--dark-blue)] bg-[var(--card-gray)] p-5">
         <p className="font-semibold text-[var(--foreground)] mb-1">Resource Persons</p>
         <p>{RESOURCE_PERSONS}</p>
@@ -203,7 +189,13 @@ function ScheduleSection() {
             <div className="rounded-2xl border border-gray-200 bg-white p-4 md:p-5 shadow-sm">
               {/* The January workshop has no title in the doc: just its day-by-day sessions. */}
               {w.title && (
-                <h3 className="font-stix !text-xl md:!text-2xl !leading-snug text-[var(--foreground)]">{w.title}</h3>
+                <>
+                  <h3 className="font-stix !text-xl md:!text-2xl !leading-snug text-[var(--foreground)]">{w.title}</h3>
+                  <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-semibold">
+                    <span className="rounded-full bg-[var(--card-sandal)] px-3 py-1 text-[var(--button-red)]">{withOrdinals(w.dates)}</span>
+                    <span className="rounded-full bg-[var(--card-gray)] px-3 py-1 text-[var(--dark-gray)]">{w.duration}</span>
+                  </div>
+                </>
               )}
 
               {w.days && (
@@ -215,7 +207,7 @@ function ScheduleSection() {
                         {day.sessions.map((session, s) => (
                           <li key={session} className="flex flex-col sm:flex-row gap-1 sm:gap-2 text-sm">
                             <span className="mt-0.5 h-fit w-fit flex-shrink-0 rounded bg-white px-1.5 py-0.5 text-[10px] font-bold uppercase text-[var(--button-red)]">
-                              {s === 0 ? "1st half" : "2nd half"}
+                              3 Hours &middot; {s === 0 ? "1st Half" : "2nd Half"}
                             </span>
                             <span>{session}</span>
                           </li>
@@ -247,12 +239,9 @@ function FeeSection() {
               ? "bg-[var(--dark-blue)] text-white shadow-lg"
               : "bg-[var(--card-gray)]"}`}
           >
-            {fee.highlight && (
-              <span className="absolute right-4 top-4 rounded-full bg-[var(--dark-orange-red-light)] px-2.5 py-0.5 text-[11px] font-bold uppercase text-black">
-                Ends 31 Dec 2026
-              </span>
+            {fee.note && (
+              <p className={`text-xs uppercase tracking-wider ${fee.highlight ? "text-white/70" : "text-[var(--light-text-gray)]"}`}>{fee.note}</p>
             )}
-            <p className={`text-xs uppercase tracking-wider ${fee.highlight ? "text-white/70" : "text-[var(--light-text-gray)]"}`}>{withOrdinals(fee.note)}</p>
             <p className={`mt-1 font-semibold ${fee.highlight ? "text-white" : "text-[var(--foreground)]"}`}>{fee.category}</p>
             <p className={`mt-3 font-stix !text-3xl ${fee.highlight ? "text-[var(--dark-orange-red-light)]" : "text-[var(--button-red)]"}`}>{fee.amount}</p>
             <p className={`mt-2 text-sm ${fee.highlight ? "text-white/80" : ""}`}>{withOrdinals(fee.detail)}</p>
@@ -293,8 +282,10 @@ function CertificationSection() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {CERTIFICATES.map((cert) => (
           <div key={cert.title} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-            <span className="inline-block rounded-full bg-[var(--card-sandal)] px-3 py-1 text-xs font-bold text-[var(--button-red)]">{cert.tag}</span>
-            <h3 className="mt-3 font-semibold text-[var(--foreground)] !text-base !leading-snug">{cert.title}</h3>
+            {cert.tag && (
+              <span className="inline-block mb-3 rounded-full bg-[var(--card-sandal)] px-3 py-1 text-xs font-bold text-[var(--button-red)]">{cert.tag}</span>
+            )}
+            <h3 className="font-semibold text-[var(--foreground)] !text-base !leading-snug">{cert.title}</h3>
             <p className="mt-2 text-sm">{cert.text}</p>
           </div>
         ))}
