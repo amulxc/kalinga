@@ -425,17 +425,17 @@ export const pageDataMap: Record<string, PageData> = {
     },
     "/news-and-events/six-month-internship-program-2026-27": {
         slug: "/news-and-events/six-month-internship-program-2026-27",
-        title: "6-Month Internship Program 2026–27",
+        title: "6-Month Internship Program 2026\u2060–\u206027",
         banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
     },
     "/news-and-events/hands-on-training-programs-2026-27": {
         slug: "/news-and-events/hands-on-training-programs-2026-27",
-        title: "Hands-On Training Programs 2026–27",
+        title: "Hands-On Training Programs 2026\u2060–\u206027",
         banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
     },
     "/news-and-events/ai-workshop-2027": {
         slug: "/news-and-events/ai-workshop-2027",
-        title: "AI Workshop 2027",
+        title: "AI Tools Workshop 2027",
         banner: "https://cdn.kalingauniversity.ac.in/about/about-banner.webp",
     },
     "/news-and-events/[slug]": {

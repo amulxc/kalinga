@@ -11,7 +11,7 @@ import {
 } from "./aiWorkshopData";
 
 /**
- * AI Workshop 2027 page. Same layout as the Research to Publication
+ * AI Tools Workshop 2027 page. Same layout as the Research to Publication
  * Excellence (RPE) page: event hero with the key facts and actions, then a
  * sticky section rail (picker on mobile) beside the content.
  */
@@ -81,7 +81,7 @@ function Hero({ onJump }) {
           <div className="lg:col-span-7 flex flex-col justify-center">
             <p className="font-plus-jakarta-sans text-sm uppercase tracking-wider text-white/70">One-Day Hands-On Workshop On</p>
             <h1 className="mt-2 font-stix text-white !text-3xl sm:!text-4xl lg:!text-5xl !leading-tight">
-              AI Tools &ndash; AI Workshop 2027
+              AI Tools
             </h1>
             <p className="mt-4 max-w-2xl font-plus-jakarta-sans text-sm md:text-base text-white/85 leading-relaxed">
               Use AI to understand complex topics, create study notes, work on research projects, generate ideas and improve your writing.
@@ -256,7 +256,7 @@ function RegisterSection() {
             <a href={REGISTRATION_URL} target="_blank" rel="noopener noreferrer">
               <Image
                 src={AI_WORKSHOP_ASSETS.registerQr}
-                alt="Scan to register - AI Workshop 2027 registration form QR code"
+                alt="Scan to register - AI Tools Workshop 2027 registration form QR code"
                 width={212}
                 height={211}
                 className="mx-auto w-36 h-auto rounded-lg border border-gray-200 p-2 bg-white"

@@ -19,6 +19,10 @@ const ccrcEvents = getLocalEventActivities([
   "ai-masterclass-for-business-professionals",
   "training-session-on-group-discussion-and-personal-interview",
   "webinar-on-tips-to-excel-in-boards",
+  // 2025
+  "one-day-masterclass-on-operational-excellence-with-six-sigma-2025",
+  "one-day-sales-master-class-on-master-your-market-sales-marketing-negotiating-2025",
+  "1-day-mba-program-2025",
 ]);
 const cards = [
   {

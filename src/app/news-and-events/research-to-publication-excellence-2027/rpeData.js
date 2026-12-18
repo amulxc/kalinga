@@ -37,8 +37,6 @@ export const OVERVIEW =
 export const RESOURCE_PERSONS =
   "The intensive workshop will feature eminent subject experts, distinguished academicians, experienced researchers, and renowned professionals from leading institutions across India. Each session will be delivered by carefully selected resource persons with proven expertise in their respective domains, ensuring high-quality, practical, and research-oriented learning experiences.";
 
-export const TOOLS = ["Python", "SPSS", "AI Research Tools", "OpenRefine", "PRISMA", "VOSviewer", "Biblioshiny", "Zotero"];
-
 export const OBJECTIVES = [
   "To strengthen participants' knowledge of advanced research methodologies, research design and hypothesis formulation.",
   "To develop effective scholarly literature search, retrieval and evaluation skills using academic databases and digital platforms.",
@@ -57,10 +55,10 @@ export const OBJECTIVES = [
 ];
 
 /**
- * The six workshops, in order. The January week has two sessions a day (1st
- * and 2nd half); the later workshops are a single topic each. `dates` feeds
- * the hero's dates strip only: the schedule cards show no date, duration or
- * fee chips, as the doc has none.
+ * The six workshops, in order, as the doc's Schedule table lists them. The
+ * January week has two 3-hour sessions a day (1st and 2nd half); the later
+ * workshops are a single topic each, shown with the doc's duration and date.
+ * No fees here: the doc gives them only in the Programme Fee table.
  */
 export const WORKSHOPS = [
   {
@@ -97,34 +95,39 @@ export const WORKSHOPS = [
     month: "Feb",
     dates: "5th & 6th February 2027",
     title: "Python for Statistical Computing and Research Data Analytics",
+    duration: "12 Hours (6 Hours Per Day)",
   },
   {
     month: "Mar",
     dates: "13th March 2027",
     title: "AI-Powered Scholarly Discovery and Responsible AI in Research",
+    duration: "6 Hours",
   },
   {
     month: "Apr",
     dates: "10th April 2027",
     title: "Statistical Analysis and Interpretation for Academic Research Using SPSS",
+    duration: "6 Hours",
   },
   {
     month: "May",
     dates: "8th May 2027",
     title: "Research Data Cleaning with OpenRefine",
+    duration: "6 Hours",
   },
   {
     month: "Jun",
     dates: "10th June 2027",
     title: "Advanced Bibliometric Analysis, Science Mapping & Reference Management: Hands-on Training Using VOSviewer, Biblioshiny and Zotero",
+    duration: "6 Hours",
   },
 ];
 
 export const FEES = [
   { category: "Early-Bird Registration", note: "January 6-Day Workshop", amount: "INR 1,500", detail: "For registrations completed on or before 31st December 2026", highlight: true },
   { category: "Regular Registration", note: "January 6-Day Workshop", amount: "INR 2,000", detail: "For registrations received after 31st December 2026" },
-  { category: "February Workshop", note: "Python, 5th & 6th Feb 2027", amount: "INR 1,000", detail: "For participation in the February 2027 workshop" },
-  { category: "Monthly Workshops", note: "March – June 2027", amount: "INR 500", detail: "Per selected workshop from March 2027 to June 2027" },
+  { category: "February Workshop", note: null, amount: "INR 1,000", detail: "For participation in the February 2027 workshop" },
+  { category: "Monthly Workshops", note: null, amount: "INR 500", detail: "Per selected workshop from March 2027 to June 2027" },
 ];
 
 export const GUIDELINES = [
@@ -144,7 +147,7 @@ export const CERTIFICATION_INTRO =
 export const CERTIFICATES = [
   { title: "Individual Workshop Certificates", tag: "6 Certificates", text: "A separate certificate of participation will be awarded upon successful completion of each workshop attended during the January 2027 – June 2027 programme series." },
   { title: "RPE Programme Series Completion Certificate", tag: "7th Certificate", text: "Participants who register for and successfully participate in all six workshops in the series will receive an additional Certificate of Successful Completion of the Research to Publication Excellence (RPE) Six-Month Programme Series." },
-  { title: "Recognition of Continuous Engagement", tag: "Series Award", text: "The seventh certificate will recognise participants' consistent participation, commitment to research capacity building and successful completion of the entire programme series." },
+  { title: "Recognition of Continuous Engagement", text: "The seventh certificate will recognise participants' consistent participation, commitment to research capacity building and successful completion of the entire programme series." },
 ];
 
 export const BANK_DETAILS = [
