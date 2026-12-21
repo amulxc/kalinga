@@ -741,6 +741,29 @@ export default function DynamicCoursePage() {
             imageUrl={mainIntroContent.imageUrl}
             imageAlt={mainIntroContent.imageAlt}
             showKnowMore={true}
+            extraContent={['bachelor-of-pharmacy', 'diploma-in-pharmacy'].includes(slug) && (
+              <div className="mt-6 flex items-center gap-4 sm:gap-5 rounded-2xl border border-[var(--card-skin)]/50 bg-[var(--card-skin)]/15 p-3 sm:p-4 shadow-sm w-full sm:w-fit">
+                <div className="flex-shrink-0 rounded-xl bg-white p-2 shadow-sm">
+                  <img
+                    src="/accreditation/qci-logo.webp"
+                    alt="QCI accredited for B.Pharmacy and D.Pharmacy"
+                    className="h-20 w-20 sm:h-24 sm:w-24 object-contain"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="pr-2">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[var(--button-red)]">
+                    Accredited Program
+                  </p>
+                  <p className="mt-1 text-base sm:text-lg font-semibold text-[var(--foreground)] leading-snug">
+                    Quality Council of India (QCI)
+                  </p>
+                  <p className="mt-1 text-sm text-[var(--light-text-gray)] leading-snug">
+                    Accredited for B.Pharmacy &amp; D.Pharmacy
+                  </p>
+                </div>
+              </div>
+            )}
           />
         </div>
       )}
