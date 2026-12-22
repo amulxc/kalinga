@@ -11,6 +11,7 @@ import { getEventContent, getEventLink, getEventLinkCard } from './eventContentO
 import { getEventGlimpses } from './eventGlimpses';
 import { getEventImage, shouldHideInlineImage } from './eventImageOverrides';
 import Gallery from '@/app/components/general/gallery';
+import Breadcrumb from '@/app/components/layout/Breadcrumb';
 
 // Generate metadata for SEO
 export async function generateMetadata({ params }) {
@@ -123,6 +124,8 @@ export default async function NewsEventDetailsPage({ params }) {
 
     return (
         <>
+            {/* Banner titled with the event's own heading (the layout skips event pages) */}
+            <Breadcrumb title={parseHtmlToText(newsEvent.heading)} fromEventPage />
             <EventDetailContent
                 tags={tags}
                 title={parseHtmlToText(newsEvent.heading)}
