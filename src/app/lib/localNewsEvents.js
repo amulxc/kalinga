@@ -31,11 +31,17 @@ const DEPT = {
 
 const EVENTS_CATEGORY = { id: 2, name: "Events" };
 
+// Alt text is plain text, not HTML: turn the entities used in headings into
+// real characters so screen readers don't read out "&ldquo;" etc.
+const ENTITIES = { ndash: "–", mdash: "—", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”", amp: "&", nbsp: " " };
+const decodeEntities = (text) =>
+  typeof text === "string" ? text.replace(/&(\w+);/g, (m, name) => ENTITIES[name] ?? m) : text;
+
 function images(slug, count, alt, dir = IMG) {
   return Array.from({ length: count }, (_, i) => ({
     id: `${slug}-${i + 1}`,
     image: `${dir}/${slug}/${i + 1}.webp`,
-    alt,
+    alt: decodeEntities(alt),
     caption: null,
     is_featured: i === 0,
   }));
@@ -818,14 +824,16 @@ export const LOCAL_NEWS_EVENTS = [
     heading: "Two-Day Global Conference on Emerging Trends in Artificial Intelligence: Comparative Approaches of Legal Governance",
     shortPara: "The Faculty of Law organised a two-day global conference in which participants from India and abroad participated.",
     dept: DEPT.law,
-    photoCount: 4,
-    content: `<p>The Faculty of Law organised a two-day global conference on Emerging Trends in Artificial Intelligence: Comparative Approaches to Legal Governance, in which participants from India and abroad included judges, academicians, legal professionals, industry experts, researchers, and students. The conference witnessed a total of 528 registrations and 220 research paper presentations across 11 technical sessions. The chief guest of the conference was Hon&rsquo;ble Justice Indira Banerjee, Former Judge of the Supreme Court of India.</p>
-<p>The keynote addresses were delivered by Dr. Pavan Duggal, Senior Advocate, Supreme Court of India, and Prof. Andrii Paziuk, Ukraine, an international law and cybersecurity scholar and Fulbright Fellow. International speakers included Prof. Alfredo M. Ronchi (Italy), Prof. (Dr.) Farhana Helal Mehtab (Bangladesh), and Dr. Sara Jane Fox (United Kingdom). Eminent Indian academicians included Prof. (Dr.) Shashikala Gurpur and Prof. (Dr.) Tabrez Ahmad. Legal and industry perspectives were also shared by Adv. Raunak Rane, Adv. Rodney D. Ryder, Adv. Sameet Gambhir, Mr. Sanjay Kumar Mishra, I.B.S., and Adv. Rupal Vijay Pandey, Principal Associate, CGIAM and Advocate, High Court of Chhattisgarh.</p>
-<p>The inaugural ceremony recognised distinguished industry experts and legal professionals, including Mr. Zoheb Amin, Mr. Sameet Gambhir, Mr. Vijaykanth S., Mr. Nitin Namdeo, Dr. Chandrashekhar Sahu, Ms. Priyal Shrivastava, Adv. Aashutosh Shrivastava, Adv. Hamida Siddique, and Adv. Dr. K. Riju Raj S. Jamwal. The Young Professional Excellence Awards were conferred upon Adv. Prashant Jain and Adv. Shivani Bose.</p>
-<p>In her inaugural address, Justice Indira Banerjee emphasised fairness, transparency, accountability, and human dignity in the responsible adoption of AI. The Conference Abstract Proceedings were also released during the ceremony. A panel discussion was held on &ldquo;Artificial Intelligence, Law and the Future of Governance: Can Regulation Keep Pace with Technological Transformation?&rdquo; in which participants explored the emerging challenges of AI.</p>
-<p>The valedictory ceremony on 21 November 2026 was graced virtually by Hon&rsquo;ble Prof. Dr. (Mrs.) Viney Kapoor Mehra, Former Vice Chancellor, NLU Sonipat and Former Commissioner, State Information Commission, Punjab, as the Chief Guest. The Guests of Honour were Prof. (Dr.) Om Prakash Vyas, Director, IIIT Naya Raipur; Prof. (Dr.) Deepak Kumar Srivastava, Dean and Registrar (I/c), HNLU; and Dr. Satyanarayana Vollala, Associate Professor, IIIT Naya Raipur.</p>
-<p>The conference was organised under the academic leadership of Prof. (Dr.) Azimkhan B. Pathan, Professor and Dean, Faculty of Law. Ms. Ekta Chandrakar, Head of Department (In-Charge) and Assistant Professor of Law, served as the Convenor, supported by Dr. Payal Bohria and Dr. Savyasanchi Pandey, Assistant Professors, as Co-Convenors. Ms. Vishakha Sakharkar, Assistant Professor of Law, served as the Master of Ceremonies for the inaugural and valedictory ceremonies.</p>
-<p>The conference received support from several academic and industry partners, including Zycus, JRD &amp; Partners, Miss Lucy, Law Teachers of India, Cyber Law University, Knowledge Steez, IIIT Naya Raipur, CGIAM, Amritsar Law College, Aditya Law College, SLX Consultants, Shree Vashudev Dental and Implant Clinic, and The Chanakyaa Law Academy.</p>`,
+    photoCount: 31,
+    content: `<p>The Faculty of Law organised a two-day global conference on Emerging Trends in Artificial Intelligence: Comparative Approaches of Legal Governance, in hybrid mode. Judges, legal professionals, policymakers, industry experts, researchers, academicians, and students from India and abroad, including Italy, Ukraine, Bangladesh, England and Mauritius, actively participated. The conference witnessed 528 registrations and 220 research paper presentations across 11 technical sessions.</p>
+<p>On day one, the chief guest of the conference was Hon&rsquo;ble Justice Indira Banerjee, Former Judge of the Supreme Court of India. She emphasised that technological advancement must remain guided by fairness, transparency, accountability, and human dignity, while AI should be used responsibly in the justice system.</p>
+<p>The keynote addresses were delivered by Dr. Pavan Duggal, Senior Advocate, Supreme Court of India, and Prof. Andrii Paziuk, Professor, International and European Law. International speakers included Prof. Alfredo M. Ronchi (Italy), Prof. Dr. Farhana Helal Mehtab (Bangladesh), and Dr. Sara Jane Fox (United Kingdom). Eminent Indian academicians included Prof. Dr. Shashikala Gurpur and Prof. Dr. Tabrez Ahmad. Legal and industry perspectives were also shared by Adv. Raunak Rane, Adv. Rodney D. Ryder, Adv. Sameet Gambhir, Mr. Sanjay Kumar Mishra, I.B.S., Adv. Hamida Siddiqui, and Adv. Rupal Vijay Pandey.</p>
+<p>A major highlight was the panel discussion on &ldquo;Artificial Intelligence, Law and the Future of Governance: Can Regulation Keep Pace with Technological Transformation?&rdquo; The conference also recognised distinguished contributions by presenting 10 Professional Excellence Awards and 2 Young Professional Excellence Awards. The Professional Excellence Awards were presented to Adv. Dr. K. Riju Raj S. Jamwal, Mr. Zoheb Amin, Adv. Hamida Siddiqui, Dr. Chandrashekhar Sahu, Mr. Nitin Namdeo, Mr. Sameet Gambhir, Ms. Priyal Shrivastava, Adv. Aashutosh Shrivastava and Miss Lucy (Aiverilex Technologies Private Limited). The Young Professional Excellence Awards were presented to Adv. Prashant Jain and Adv. Shivani Bose.</p>
+<p>The technical sessions covered a wide range of themes, including Artificial Intelligence in Commercial Law and Financial Regulation, Artificial Intelligence in Criminal Law, Intellectual Property Law and Innovation in Artificial Intelligence, Access to Justice through Artificial Intelligence, Digital Sovereignty and Ethical Challenges, Artificial Intelligence, Healthcare, and Legal Governance, Data Protection, Privacy, and Cybersecurity, and more.</p>
+<p>The dignitaries also released the conference abstract proceedings during the inaugural ceremony, featuring scholarly contributions on the emerging legal, ethical and regulatory dimensions of artificial intelligence. The abstracts were published as Conference Proceedings with an ISBN.</p>
+<p>The valedictory ceremony was graced virtually by Hon&rsquo;ble Prof. Dr. (Mrs.) Viney Kapoor Mehra, Former Vice Chancellor, NLU Sonipat and Former Commissioner, State Information Commission, Punjab, as the Chief Guest. The Guests of Honour were Prof. Dr. Om Prakash Vyas, Director, IIIT Naya Raipur; Prof. Dr. Deepak Kumar Srivastava, Dean and Registrar (In-charge), HNLU; and Dr. Satyanarayana Vollala, Associate Professor, IIIT Naya Raipur.</p>
+<p>The conference was organised under the academic leadership of Prof. Dr. Azimkhan B. Pathan, Professor and Dean, Faculty of Law. Ms. Ekta Chandrakar, Head of Department (In-Charge) and Assistant Professor of Law, served as the Convenor, supported by Dr. Payal Bohria and Dr. Savyasanchi Pandey, Assistant Professors, as Co-Convenors. Ms. Vishakha Sakharkar, Assistant Professor of Law, served as the Master of Ceremonies for the inaugural and valedictory ceremonies.</p>
+<p>The conference received support from several academic and industry partners, including Zycus, JRD &amp; Partners, Miss Lucy, Law Teachers of India, Cyberlaw University, Knowledge Steez, IIIT Naya Raipur, Chhattisgarh Institute of Arbitration and Mediation (CGIAM), Amritsar Law College, Aditya College of Law (ACL), SLX Consultants, Shree Vashudev Dental and Implant Clinic, and The Chanakyaa Law Academy.</p>`,
   }),
   record({
     id: 900017,
@@ -1373,7 +1381,7 @@ export const LOCAL_NEWS_EVENTS = [
     id: 902005,
     slug: "ideathon-5-0-2025",
     date: "04 Nov, 2025",
-    displayDate: "04&ndash;05 Nov, 2025",
+    displayDate: "04–05 Nov, 2025",
     heading: "Ideathon 5.0",
     shortPara: "We successfully organised Ideathon 5.0, where students under Category A - Schools and Category B - Colleges and Universities pitched their impactful business ideas.",
     dept: DEPT.commerceManagement,
@@ -1418,7 +1426,7 @@ export const LOCAL_NEWS_EVENTS = [
     id: 902009,
     slug: "cyber-security-extravaganza-2025",
     date: "26 Sep, 2025",
-    displayDate: "26&ndash;27 Sep, 2025",
+    displayDate: "26–27 Sep, 2025",
     heading: "Cyber Security Extravaganza 2025",
     shortPara: "In collaboration with the IEEE Education Society MP Section, the event was successfully organised for students of Classes 8 to 12 to educate them about potential cybercrimes.",
     photoCount: 5,
@@ -1450,7 +1458,7 @@ export const LOCAL_NEWS_EVENTS = [
     id: 902012,
     slug: "international-conference-on-chhattisgarh-2047-transforming-education-through-2025",
     date: "19 Sep, 2025",
-    displayDate: "19&ndash;20 Sep, 2025",
+    displayDate: "19–20 Sep, 2025",
     heading: "International Conference on &ldquo;Chhattisgarh@2047: Transforming Education through Sustainability, Inclusion, Innovation &amp; Indian Knowledge Systems&rdquo;",
     shortPara: "The Faculty of Education organised a two-day international conference on Chhattisgarh@2047 in which keynote speakers from various National and International institutes shared valuable insights.",
     dept: DEPT.education,
@@ -1504,7 +1512,7 @@ export const LOCAL_NEWS_EVENTS = [
     id: 902017,
     slug: "a-two-day-seminar-and-workshop-on-the-save-wetlands-campaign-2025",
     date: "22 Aug, 2025",
-    displayDate: "22&ndash;23 Aug, 2025",
+    displayDate: "22–23 Aug, 2025",
     heading: "A Two-Day Seminar and Workshop on the &ldquo;Save Wetlands Campaign&rdquo;",
     shortPara: "On day one, students were informed about the Save Water Movement, safe water usage practices, and on day two, our students and special guests actively participated in the cleanliness drive at Sendh Lake and also took a pledge.",
     photoCount: 8,
@@ -1525,7 +1533,7 @@ export const LOCAL_NEWS_EVENTS = [
     id: 902019,
     slug: "block-coding-bootcamp-hands-on-training-workshop-for-young-coders-2025",
     date: "18 Aug, 2025",
-    displayDate: "18&ndash;22 Aug, 2025",
+    displayDate: "18–22 Aug, 2025",
     heading: "Block Coding Bootcamp: Hands-on Training Workshop for Young Coders",
     shortPara: "The bootcamp gave the young students an excellent opportunity to learn coding in an engaging and enjoyable manner through an activity-based and interactive learning approach.",
     photoCount: 3,
@@ -1547,7 +1555,7 @@ export const LOCAL_NEWS_EVENTS = [
     id: 902021,
     slug: "first-step-2025-induction-program",
     date: "28 Jul, 2025",
-    displayDate: "28 Jul &ndash; 02 Sep, 2025",
+    displayDate: "28 Jul – 02 Sep, 2025",
     heading: "&lsquo;First Step 2025&rsquo; Induction Program",
     shortPara: "We enthusiastically welcomed all freshers with the &lsquo;First Step 2025&rsquo; Induction Programs 2025. The events were organised for different programs by the Dean of Student Welfare (DSW) Department.",
     unit: "DSW",
@@ -1580,7 +1588,7 @@ export const LOCAL_NEWS_EVENTS = [
     id: 902024,
     slug: "3rd-world-conference-on-communication-and-computing-ieee-wconf-2025",
     date: "25 Jul, 2025",
-    displayDate: "25&ndash;27 Jul, 2025",
+    displayDate: "25–27 Jul, 2025",
     heading: "3rd World Conference on Communication and Computing (IEEE WCONF 2025)",
     shortPara: "The conference brought together researchers, academicians, industry professionals, and students, enabling them to share their opinions on Artificial Intelligence, Internet of Things, Blockchain, Cloud Computing, and Computational Intelligence.",
     photoCount: 5,
@@ -1611,7 +1619,7 @@ export const LOCAL_NEWS_EVENTS = [
     id: 902027,
     slug: "a-5-day-faculty-development-program-fdp-on-next-gen-stem-teaching-with-python-2025",
     date: "30 Jun, 2025",
-    displayDate: "30 Jun &ndash; 04 Jul, 2025",
+    displayDate: "30 Jun – 04 Jul, 2025",
     heading: "A 5-Day Faculty Development Program (FDP) on &ldquo;Next-Gen STEM Teaching with Python and Intelligent Machines&rdquo;",
     shortPara: "Our IEEE Student Branch, in collaboration with Bharat Drone Systems (BDS) Education, hosted a 5-Day Faculty Development Program (FDP) on &ldquo;Next-Gen STEM Teaching with Python and Intelligent Machines&rdquo;.",
     photoCount: 9,
@@ -1694,7 +1702,7 @@ export const LOCAL_NEWS_EVENTS = [
     id: 902035,
     slug: "a-two-day-national-conference-on-viksit-bharat-2047-progress-and-development-2025",
     date: "21 Mar, 2025",
-    displayDate: "21&ndash;22 Mar, 2025",
+    displayDate: "21–22 Mar, 2025",
     heading: "A Two-Day National Conference on \"Viksit Bharat @2047: Progress and Development&rdquo;",
     shortPara: "The conference Viksit Bharat @2047 was a part of India&rsquo;s vision to become a developed country by 2047, and more than 100+ research papers were presented.",
     dept: DEPT.artsHumanities,
@@ -1706,7 +1714,7 @@ export const LOCAL_NEWS_EVENTS = [
     id: 902036,
     slug: "15-day-summer-camp-2025-on-python-coding-robotics",
     date: "20 Mar, 2025",
-    displayDate: "20 Mar &ndash; 05 Apr, 2025",
+    displayDate: "20 Mar – 05 Apr, 2025",
     heading: "15-Day Summer Camp 2025 on Python, Coding &amp; Robotics",
     shortPara: "Our IEEE Kalinga University Student Branch, in association with Bharat Drones System, organised a 15-Day Summer Camp on Python, Coding &amp; Robotics for school students from Classes 4 to 8 at MM School, Raipur.",
     photoCount: 6,
@@ -1759,13 +1767,13 @@ export const LOCAL_NEWS_EVENTS = [
     id: 902041,
     slug: "trainers-training-certification-course-on-the-prevention-of-sexual-harassment-2025",
     date: "01 Feb, 2025",
-    displayDate: "Jan &ndash; Feb, 2025",
-    heading: "Trainers&rsquo; Training Certification Course&rdquo; on the Prevention of Sexual Harassment (POSH) Act, 2013",
-    shortPara: "The Faculty of Law, in collaboration with the Indian National Bar Association (INBA), organized Trainers&rsquo; Training Certification Course&rdquo; to educate and train participants on the legal and practical aspects of sexual harassment in the workplace.",
+    displayDate: "Jan – Feb, 2025",
+    heading: "&ldquo;Trainers&rsquo; Training Certification Course&rdquo; on the Prevention of Sexual Harassment (POSH) Act, 2013",
+    shortPara: "The Faculty of Law, in collaboration with the Indian National Bar Association (INBA), organized &ldquo;Trainers&rsquo; Training Certification Course&rdquo; to educate and train participants on the legal and practical aspects of sexual harassment in the workplace.",
     dept: DEPT.law,
     photoCount: 2,
     imgDir: IMG_2025,
-    content: `<p>The Faculty of Law, in collaboration with the Indian National Bar Association (INBA), organized Trainers&rsquo; Training Certification Course&rdquo; on the Prevention of Sexual Harassment (POSH) Act, 2013,  aimed at educating and training participants on the legal and practical aspects of sexual harassment in the workplace. Held on every Saturday and Sunday via the Microsoft Teams platform, the training program saw an active participation of over 200 people from various sectors, including industry professionals, HR experts, and academicians. Participants were informed about employer accountability, the functioning of Internal Complaint Committees (ICC), and implementing communication strategies to address and prevent harassment. Mrs. Vinakshi Kadan Singh, Advocate at the Supreme Court, put emphasis on workplace equality, Ms. Neetika Bajaj, Advocate at the Delhi High Court, focused on the various forms of sexual harassment, Dr. Badrinath Srinivasan from Bharat Petroleum explained the role of the Internal Complaint Committee (ICC) and the legal framework surrounding POSH, and many other legal experts presented impactful sessions. This training program was an important step toward creating a safer and more inclusive work environment.</p>`,
+    content: `<p>The Faculty of Law, in collaboration with the Indian National Bar Association (INBA), organized &ldquo;Trainers&rsquo; Training Certification Course&rdquo; on the Prevention of Sexual Harassment (POSH) Act, 2013,  aimed at educating and training participants on the legal and practical aspects of sexual harassment in the workplace. Held on every Saturday and Sunday via the Microsoft Teams platform, the training program saw an active participation of over 200 people from various sectors, including industry professionals, HR experts, and academicians. Participants were informed about employer accountability, the functioning of Internal Complaint Committees (ICC), and implementing communication strategies to address and prevent harassment. Mrs. Vinakshi Kadan Singh, Advocate at the Supreme Court, put emphasis on workplace equality, Ms. Neetika Bajaj, Advocate at the Delhi High Court, focused on the various forms of sexual harassment, Dr. Badrinath Srinivasan from Bharat Petroleum explained the role of the Internal Complaint Committee (ICC) and the legal framework surrounding POSH, and many other legal experts presented impactful sessions. This training program was an important step toward creating a safer and more inclusive work environment.</p>`,
   }),
   record({
     id: 902042,
@@ -1802,7 +1810,7 @@ export const LOCAL_NEWS_EVENTS = [
     id: 902045,
     slug: "international-conference-on-innovative-educational-strategies-nep-2020-2025",
     date: "21 Jan, 2025",
-    displayDate: "21&ndash;22 Jan, 2025",
+    displayDate: "21–22 Jan, 2025",
     heading: "International Conference on Innovative Educational Strategies: NEP 2020 &ndash; Chhattisgarh and Beyond",
     shortPara: "The Faculty of Education successfully hosted an ICSSR-sponsored International Conference, featuring global academicians and policy leaders. ________________",
     dept: DEPT.education,
@@ -1877,7 +1885,7 @@ export const CMS_EVENT_PATCHES = {
     heading: "<p>Global Conference on &ldquo;Cyber Violence and Digital Deception: Understanding, Preventing, and Responding to Technology-Facilitated Crimes&rdquo;</p>",
     short_para: "<p>The Global Conference featured four technical sessions with eminent speakers and over 20 participants in each session.</p>",
     date: "20 Nov, 2025",
-    display_date: "20&ndash;21 Nov, 2025",
+    display_date: "20–21 Nov, 2025",
     content: `<p>Our Faculty of Law organised a Global Conference 2025 on &ldquo;Cyber Violence and Digital Deception&rdquo; with an inspiring session led by the Chief Guest, Adv. Riju Raj Jamwal, Advocate, Supreme Court of India and Managing Partner, JRD &amp; Partners, New Delhi, along with Guests of Honour, Adv. Amishan Hussain and Adv. Divyansh Mishra. Their remarkable journey encouraged students to think beyond textbooks and prepare for the evolving demands of the legal world. Guest of Honour Adv. Rodney D. Ryder, Founding Partner, Scriboard, New Delhi, highlighted the need to understand the emerging domains such as cyber law, digital privacy, artificial intelligence, and intellectual property rights for legal professionals. This two-day event featured four technical sessions with eminent speakers and over 20 participants in each session. The conference stands as a testament to academic excellence and producing future-ready legal professionals.</p>`,
     extraImages: images("global-conference", 3, "Global Conference on &ldquo;Cyber Violence and Digital Deception: Understanding, Preventing, and Responding to Technology-Facilitated Crimes&rdquo;", IMG_2025).map((img) => ({ ...img, is_featured: false })),
   },
@@ -1910,7 +1918,7 @@ export const CMS_EVENT_PATCHES = {
     heading: "<p>International Conference on &ldquo;Smart Technologies and Digital Transformation for Sustainable Development&rdquo; (ICSTDTSD 2025)</p>",
     short_para: "<p>The Faculty of Computer Science and Information Technology organised a two-day international conference, which saw an active participation of speakers and researchers from India and abroad.</p>",
     date: "30 Oct, 2025",
-    display_date: "30&ndash;31 Oct, 2025",
+    display_date: "30–31 Oct, 2025",
     content: `<p>The Faculty of Computer Science and Information Technology organised a two-day international conference on &ldquo;Smart Technologies and Digital Transformation for Sustainable Development&rdquo;. The Chief Guests of the event were Dr. O. P. Vyas, Director of the International Institute of Information Technology (IIIT), Naya Raipur, and Dr. Sanjay Kumar, Professor and Head of the Department of Computer Science and Information Technology, and speakers and researchers from India and abroad. The conference featured technical sessions on innovation, renewable energy, and technological transformation. Over 700 participants, including faculty members, research scholars, and students, actively took part in discussions and paper presentations.</p>`,
     extraImages: images("international-conference", 10, "International Conference on &ldquo;Smart Technologies and Digital Transformation for Sustainable Development&rdquo; (ICSTDTSD 2025)", IMG_2025).map((img) => ({ ...img, is_featured: false })),
   },
@@ -1935,7 +1943,7 @@ export const CMS_EVENT_PATCHES = {
     heading: "<p>Grand Book Fair 2025</p>",
     short_para: "<p>Our Central Library organised a two-day book Fair as part of the instructions received from the Department of Higher Education to organise special programs in celebration of the 25 years of Chhattisgarh Statehood.</p>",
     date: "18 Sep, 2025",
-    display_date: "18&ndash;19 Sep, 2025",
+    display_date: "18–19 Sep, 2025",
     content: `<p>Our Central Library organised a two-day book Fair as part of the instructions received from the Department of Higher Education to organise special programs in celebration of the 25 years of Chhattisgarh Statehood (Silver Jubilee Year). The event began with Hon&rsquo;ble Chairman of Kalinga University Dr. Rajeev Kumar, in the presence of Shri Harendra Singh, Retired District Session Judge, Mewat (Haryana), along with Dr. Mohammad Nasir, University Librarian and staff members and faculty members from various departments. The Book Fair transformed the library into a lively hub, bringing book lovers together in one place. A major highlight was the &ldquo;Author Interaction Session,&rdquo; in which our faculty members who published their books shared their writing experiences. A total of six popular vendors were invited to the Book Fair, who showcased a wide range of books. This literary festival promoted knowledge and a culture of reading among students.</p>`,
     extraImages: images("grand-book-fair-2025", 3, "Grand Book Fair 2025", IMG_2025).map((img) => ({ ...img, is_featured: false })),
   },
@@ -1944,7 +1952,7 @@ export const CMS_EVENT_PATCHES = {
     heading: "<p>International Conference &lsquo;SCISUSTAIN 2025&rsquo;</p>",
     short_para: "<p>Our Faculty of Science successfully organised a two-day International Conference - SCISUSTAIN 2025 in collaboration with the Council of Industrial Research, New Delhi, in a hybrid mode.</p>",
     date: "17 Sep, 2025",
-    display_date: "17&ndash;18 Sep, 2025",
+    display_date: "17–18 Sep, 2025",
     content: `<p>Our Faculty of Science successfully organised a two-day International Conference - SCISUSTAIN 2025 in collaboration with Council of Industrial Research, New Delhi, on &ldquo;Fostering Sustainable Development through Interdisciplinary Scientific Research&rdquo;, in Hybrid Mode. The conference was inaugurated by Dr. Varnika Sharma, Chairperson, Chhattisgarh State Child Rights Protection Commission, and Mr. Raju Agasimani, Chief Conservator, Forest Department, Government of Chhattisgarh. The program began with a welcome address by Dr. Sandeep Gandhi, Registrar, Kalinga University. Other keynote speakers highlighted the role of youth towards environmental responsibility and scientific innovation. National and international experts from leading institutions in India, the USA, and South Korea covered topics such as cancer research, artificial intelligence for sustainability, forensic science, and energy technologies. Over 720 participants from across India and abroad joined the conference, presenting 66+ Online Presentations, 44 Oral Presentations, and 30 Poster Presentations. The afternoon session began with cultural performances by students, followed by the valedictory ceremony. The conference was successfully coordinated by the faculty members with the help of student volunteers. SCISUSTAIN 2025 promoted scientific collaboration and sustainable innovation.</p>`,
     extraImages: images("international-conference-scisustain-2025", 5, "International Conference &lsquo;SCISUSTAIN 2025&rsquo;", IMG_2025).map((img) => ({ ...img, is_featured: false })),
   },
@@ -1953,7 +1961,7 @@ export const CMS_EVENT_PATCHES = {
     heading: "<p>A 3-day National Seminar on Waste Optimisation and Sustainable Practices</p>",
     short_para: "<p>The three-day National Seminar inspired participants to adopt sustainable practices for a cleaner and greener future and even promoted cross-cultural collaboration.</p>",
     date: "03 Sep, 2025",
-    display_date: "03&ndash;05 Sep, 2025",
+    display_date: "03–05 Sep, 2025",
     content: `<p>Under the auspices of AICTE-ATAL VAANI, we organised a three-day National Seminar on &ldquo;Waste Optimisation and Sustainable Practices&rdquo;: A Sustainable Approach to Solid and E-Waste Management, Energy Recovery, and Climate Change Mitigation.&rdquo; Experts, researchers, students, and faculty members discussed solid and e-waste management, climate change mitigation, and energy recovery. The seminar promoted cross-cultural collaboration by featuring resource persons from Tamil Nadu. The inaugural speech was delivered by Chief Guest Dr. C.R. Prasanna, IAS, who delivered a speech on waste-to-wealth strategies. Guest of Honour Mr. Gurunanthan, IFS, mentioned sustainability policies, while other dignitaries shared their knowledge on cleaner technologies and energy recovery to seaweed-based recycling innovations. The seminar inspired participants to adopt sustainable practices for a cleaner and greener future.</p>`,
     extraImages: images("national-seminar-on-waste-optimization-and-sustainable-practices", 3, "A 3-day National Seminar on Waste Optimisation and Sustainable Practices", IMG_2025).map((img) => ({ ...img, is_featured: false })),
   },
@@ -1978,7 +1986,7 @@ export const CMS_EVENT_PATCHES = {
     heading: "<p>Judex 3.0 Moot Court Competition 2025-26</p>",
     short_para: "<p>Virtual: 11.7.2025 - 12.7.2025 On-Campus: 01.08.2025 - 02.08.2025 The Judex 3.0 Human Rights Law Moot Court Competition 2025-26 featured Hon&rsquo;ble Justice Gautam Chourdiya, who shared insights on the role of law in protecting human rights.</p>",
     date: "11 Jul, 2025",
-    display_date: "11 Jul &ndash; 02 Aug, 2025",
+    display_date: "11 Jul – 02 Aug, 2025",
     content: `<p>Jointly organised by Surana &amp; Surana International Attorneys and our Faculty of Law, the Judex 3.0 Human Rights Law Moot Court Competition 2025-26 featured Hon&rsquo;ble Justice Gautam Chourdiya, who shared insights on the role of law in protecting human rights. Dr. R. Shridhar, Vice-Chancellor of Kalinga University, commenced the ceremony by welcoming all participants, while Dr. Azim Khan B. Pathan, Dean, Faculty of Law, highlighted the Faculty&rsquo;s commitment towards legal excellence. Mr. Preetam Surana, Partner &ndash; Dispute Resolution and Head of Academic Initiatives, shared the vision behind JUDEX. Twenty teams from across India presented arguments on human rights issues, among which eight top-performing teams were selected for the quarter-final round. The entire competition was effectively managed by Prof. (Mrs.) Saloni Tyagi Shrivastava, HOD in charge, along with Ms. Paluck Sharma, Mrs. Darshi Sharma Guhey, and student coordinators, ensured smooth coordination.</p>`,
     extraImages: images("judex-30-moot-court-competition-2025-26", 4, "Judex 3.0 Moot Court Competition 2025-26", IMG_2025).map((img) => ({ ...img, is_featured: false })),
   },
@@ -1987,7 +1995,7 @@ export const CMS_EVENT_PATCHES = {
     heading: "<p>International Conference on Emerging Technology for Sustainable Development (ICETSD) 2025</p>",
     short_para: "<p>Our Faculty of Technology successfully organised a Two-Day International Conference on &ldquo;Emerging Technology for Sustainable Development&rdquo; (ICETSD) 2025.</p>",
     date: "17 Apr, 2025",
-    display_date: "17&ndash;18 Apr, 2025",
+    display_date: "17–18 Apr, 2025",
     content: `<p>Our Faculty of Technology successfully organised a Two-Day International Conference on &ldquo;Emerging Technology for Sustainable Development&rdquo; (ICETSD) 2025. It was in collaboration with Government Engineering College Raipur, Guru Ghasidas University Bilaspur, Visvesvaraya Group of Institutions Gautam Buddha Nagar, Ultra Tech Cement and Centre for Energy and Environmental Sustainability. Students, faculty members, researchers, industry experts, and policymakers explored the impact of emerging technologies on sustainable development. The Chief Guest of the event was Dr. S.P. Pandey, Advisor, Visvesvaraya Group of Institutions. The keynote speakers of the event were Dr. Sharad Chandra Srivastava, Professor and Dean, School of Engineering, Guru Ghasidas Vishwavidyalaya Bilaspur, who shared his thoughts on Industry 5.0, also known as Human-Tech Partnership, and Dr. Brijesh Patel, Research Professor, National Taiwan University, informed the participants on how new technologies are being used in Taiwan through social work and administrative actions. With over 550 participants, a total of 305 research papers were presented on different topics and a total of 7 technical sessions were conducted.</p>`,
     extraImages: images("icetsd-2025", 2, "International Conference on Emerging Technology for Sustainable Development (ICETSD) 2025", IMG_2025).map((img) => ({ ...img, is_featured: false })),
   },
@@ -1996,7 +2004,7 @@ export const CMS_EVENT_PATCHES = {
     heading: "<p>A Two-Day International Conference on 'Emerging Technology for Sustainable Innovation Management and Development' (ICETSIMD) 2025</p>",
     short_para: "<p>The Faculty of Information Technology and the IPR Cell organised a Two-Day International Conference on &ldquo;Emerging Technology for Sustainable Innovation Management and Development&rdquo;.</p>",
     date: "27 Mar, 2025",
-    display_date: "27&ndash;28 Mar, 2025",
+    display_date: "27–28 Mar, 2025",
     content: `<p>The Faculty of Information Technology and the IPR Cell organised a Two-Day International Conference on 'Emerging Technology for Sustainable Innovation Management and Development'. The chief guests were Mr. Ravi Singh, Abhanpur, Sub-Divisional Officer (Revenue), Dr. R. Shridhar, Vice-Chancellor, Dr. Byju John, Director General, Dr. R. Udaya Kumar, Director of IPR Cell and Chairman of the conference Dr. O. P. Dewangan. Mr. Ravi Singh addressed in his speech that we should empower students with knowledge and skills to use existing technologies effectively. The Keynote speakers of the conference were Senior professors of Deakin University, Australia, Dr. Saman A. Gorji, Associate Professor of Mariano Marcos State University, Philippines, Dr. Erlin L. Gonzales, Associate Professor of Kamphaengphet Rajabhat University, Thailand and Dr. Khamphicha, Vice President, Kamphaengphet Rajabhat University, Thailand. There were various technical sessions conducted in which professors, academicians, and technology experts from India and abroad participated through a hybrid mode. Out of 1200 registered research scholars, a total of 319 research papers were selected, and 300 were presented in technical rounds. The event was well-coordinated by the students and faculty members of the IT department.</p>`,
     extraImages: images("international-conference-icetsimd-2025", 5, "A Two-Day International Conference on 'Emerging Technology for Sustainable Innovation Management and Development' (ICETSIMD) 2025", IMG_2025).map((img) => ({ ...img, is_featured: false })),
   },
@@ -2013,7 +2021,7 @@ export const CMS_EVENT_PATCHES = {
     heading: "<p>Two&ndash;Day International Conference on \"Emerging Perspectives and Future Trends in Pharmaceuticals and Allied Sciences for Global Health and Well-being&rdquo;</p>",
     short_para: "<p>Our Faculty of Pharmacy successfully organised a Two-Day DST-SERB/ANRF, Govt. of India Sponsored International Conference to discuss advancements and challenges in the field of pharmaceuticals and allied sciences.</p>",
     date: "25 Mar, 2025",
-    display_date: "25&ndash;26 Mar, 2025",
+    display_date: "25–26 Mar, 2025",
     content: `<p>Our Faculty of Pharmacy successfully organised a Two-Day DST-SERB/ANRF, Govt. of India Sponsored International Conference on &ldquo;Emerging Perspectives and Future Trends in Pharmaceuticals and Allied Sciences for Global Health and Well-being&rdquo; under the guidance of Conference Convener and Principal of Faculty of Pharmacy, Dr. Sandip Prasad Tiwari. Students, researchers, and industry professionals participated in the discussions related to advancements and challenges in the field of pharmaceuticals and allied sciences. Various dignitaries from around the globe gave remarkable speeches on global healthcare, innovations and well-being. The conference welcomed 640 students as participants. Day 2 welcomed 20 participants in online oral presentations, 10 participants in offline oral presentations and 18 participants in poster presentations. Winners of the competitions were awarded with certificates and trophies. The conference was concluded by Dr. Sandip Prasad Tiwari, Convenor and Principal of the Faculty of Pharmacy, Kalinga University, with a vote of thanks to all the Chief Guests, Guest of Honours, Special Guests, Keynote Speakers, Esteemed Delegates and Participants for their presence to make this event successful.</p>`,
     extraImages: images("emerging-perspectives-and-future-trends-in-pharmaceuticals", 4, "Two&ndash;Day International Conference on \"Emerging Perspectives and Future Trends in Pharmaceuticals and Allied Sciences for Global Health and Well-being&rdquo;", IMG_2025).map((img) => ({ ...img, is_featured: false })),
   },
@@ -2022,7 +2030,7 @@ export const CMS_EVENT_PATCHES = {
     heading: "<p>Kalinga University Clinches Gold at AIU Woodball Championship 2024-25 in Vadodara, Gujarat</p>",
     short_para: "<p>Among 44 universities of India, our Woodball team secured a Gold Medal in the Mixed Double Event and a Bronze Medal in the Women&rsquo;s Team Stroke category.</p>",
     date: "07 Mar, 2025",
-    display_date: "07&ndash;10 Mar, 2025",
+    display_date: "07–10 Mar, 2025",
     unit: "Sports",
     content: `<p>Among 44 universities of India, our Woodball team secured a Gold Medal in the Mixed Double Event and a Bronze Medal in the Women&rsquo;s Team Stroke category at the AIU Woodball Championship 2024-25, held at Parul University, Vadodara, Gujarat. Our athletes were accompanied by Dr. Sanjeev Kumar Yadav (Assistant Professor, Faculty of Physical Education) and Ms. Anamika Shukla (Assistant, Department of Sports), under the mentorship of Dr. D. Kalidoss, Director, Sports of Kalinga University. Their outstanding performance is proof of their hard work and exceptional sportsmanship.</p>`,
     extraImages: images("kalinga-university-clinches-gold-at-woodball", 3, "Kalinga University Clinches Gold at AIU Woodball Championship 2024-25 in Vadodara, Gujarat", IMG_2025).map((img) => ({ ...img, is_featured: false })),
@@ -2040,7 +2048,7 @@ export const CMS_EVENT_PATCHES = {
     heading: "<p>Two Days Global Conference On Recent Trends in Law, Arbitration, Mediation, Economy and Society</p>",
     short_para: "<p>Our Faculty of Law, in collaboration with several prestigious institutions, organised a Two-Day Global Conference which was attended by legal experts, policymakers, and academicians.</p>",
     date: "28 Feb, 2025",
-    display_date: "28 Feb &ndash; 01 Mar, 2025",
+    display_date: "28 Feb – 01 Mar, 2025",
     content: `<p>Our Faculty of Law, in collaboration with several prestigious institutions, organised a Two-Day Global Conference on Recent Trends in Law, Arbitration, Mediation, Economy and Society, which was attended by legal experts, policymakers, and academicians. The welcome speech was given by Prof. (Dr.) Azimkhan B. Pathan, Dean, Faculty of Law, which was further carried on by Dr. R. Shridhar, Vice-Chancellor and Dr. Sandeep Gandhi, Registrar, Kalinga University. The keynote address was given by Hon&rsquo;ble Justice Saleem Marsoof, Former Judge of the Supreme Court of Sri Lanka, who presented a detailed analysis of global dispute resolution mechanisms, particularly focusing on arbitration and alternative dispute resolution (ADR). Adv. K. Riju Raj S. Jamwal, Advocate &amp; Legal Consultant, Supreme Court of India and Managing Partner, JRD &amp; Partners, highlighted the impact of artificial intelligence on the legal profession. Panel discussions formed an integral part of the event, covering topics such as the role of law and mediation in economic growth and social justice. The Vote of Thanks was delivered by Mrs. Saloni Tyagi Shrivastava, HOD, Faculty of Law, Kalinga University. The second day of the conference continued with technical sessions, research paper presentations, and interactive discussions. The conference saw the participation of 200 research paper presenters and 150 attendees, and Certificates of Merit were awarded to the top three best paper presentations.</p>`,
     extraImages: images("two-days-global-conference-on-recent-trends-in-law", 4, "Two Days Global Conference On Recent Trends in Law, Arbitration, Mediation, Economy and Society", IMG_2025).map((img) => ({ ...img, is_featured: false })),
   },
@@ -2049,7 +2057,7 @@ export const CMS_EVENT_PATCHES = {
     heading: "<p>Hackathon-2025</p>",
     short_para: "<p>The Faculty of Information Technology successfully conducted the 24-hour KU Hackathon-2025 at its campus, bringing together 26 teams from six different states.</p>",
     date: "13 Feb, 2025",
-    display_date: "13&ndash;14 Feb, 2025",
+    display_date: "13–14 Feb, 2025",
     content: `<p>The Faculty of Information Technology successfully conducted the 24-hour KU Hackathon-2025 at its campus, bringing together 26 teams from six different states. The Chief Guest was Mr. Vinod Pande, Project Manager at Yasham Software Services and the Guest of Honour was Dr. Piyush Mehta, CEO of Foresight Edge Private Limited. Dr. Omprakash Dewangan, Head of the Department of CS and IT and Convener of the event, delivered the opening speech, followed by Dr. R. Shridhar, Vice-Chancellor of Kalinga University and Dr. Byju John, Director General of Kalinga University.</p>
 <p>The winners were:</p>
 <ul><li>1st Prize (INR 10,000/-) &ndash; Team BW Zero Waste Pioneers (Hirak Ganguly &amp; Ipsita Tanaya Phukan, Braneware University, Kolkata)</li><li>2nd Prize (INR 7,500/-) &ndash; Team Spartans (Amarjit Singh &amp; Priyanshu Prasad, IIT Madras)</li><li>3rd Prize (INR 5,000/-) &ndash; Team Kavach (Arhasi Soni &amp; Jasleen Kaur Matharoo, Amity University, Raipur)</li></ul>

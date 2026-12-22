@@ -74,9 +74,12 @@ export const FIELDS = [
   { title: "Strength and Durability of Concrete", poster: "concrete", applyUrl: form("1FAIpQLScIRC7AHy10JHiB9UJh5XPqtqqRJ5EQy4dFODZxpZ9ZKcORWQ") },
   { title: "Electric Vehicle", poster: "electric-vehicle", applyUrl: form("1FAIpQLSc_KmqNOOf0etWk53PiFg3vZnm7UpDZshUiAfboQ2k1cGj6Mg") },
   { title: "Geotechnical Engineering: Soil & Fly Ash Stabilisation", poster: "soil-flyash", applyUrl: form("1FAIpQLSe9pIuD6rVadlLquHYMbHt_A9lZq7FQuBu_ngilQZ4q5De7fg") },
+  // Added 22.12.2026 (Drive poster dated 17.12.2026); its fee differs, see FEE.note
+  { title: "Full Stack Web Development with MERN", poster: "full-stack-mern", applyUrl: form("1FAIpQLSe_FJo2wu9pDTln-NIAEax-GXHz2LwMjwx7pt5yT2aPdcjLBw") },
 ].map((field) => ({ ...field, poster: `${ASSETS}/posters/${field.poster}.webp` }));
 
 export const FEE = {
   amount: "INR 22,500/-",
   includes: ["Participation Certificate", "Tea & Lunch", "Soft Copy of Handouts"],
+  note: "The registration fee for Full Stack Web Development with MERN is INR 25,000/-.",
 };

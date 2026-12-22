@@ -8,11 +8,21 @@ import { pageDataMap, formatSlugToTitle } from '@/lib/pageData';
 /**
  * Breadcrumb Component - Data-driven and synchronized with centralized lib/pageData.
  */
-const Breadcrumb = () => {
+// Event detail pages (/news-and-events/<slug>) served by the [slug] route.
+// Their real heading lives in the CMS/local event data, not in the URL, so the
+// layout skips them and the event page renders <Breadcrumb title={heading} />.
+// Events with their own folder (and a pageDataMap entry) are not included.
+export const isEventDetailPath = (pathname) =>
+  /^\/news-and-events\/[^/]+$/.test(pathname) && !pageDataMap[pathname];
+
+const Breadcrumb = ({ title: titleOverride, fromEventPage = false } = {}) => {
   const pathname = usePathname();
 
   // Exclusions (same as original + current requirements)
   if (pathname === '/' || pathname === '/thank-you') return null;
+
+  // The event page draws its own copy with the right title
+  if (!fromEventPage && isEventDetailPath(pathname)) return null;
 
   // Fetch page data from central map
   const pageData = pageDataMap[pathname];
@@ -32,7 +42,7 @@ const Breadcrumb = () => {
     pathname.startsWith('/sustainability/policies/');
 
   // Default fallbacks if data is missing
-  const title = pageData?.title || formatSlugToTitle(pathname.split('/').pop() || '');
+  const title = titleOverride || pageData?.title || formatSlugToTitle(pathname.split('/').pop() || '');
   const banner = pageData?.banner || 'https://cdn.kalingauniversity.ac.in/about/about-banner.webp';
 
   // Generate breadcrumbs using central labels
@@ -40,11 +50,12 @@ const Breadcrumb = () => {
   const breadcrumbs = [{ label: 'Home', href: '/' }];
 
   let accumulatedPath = '';
-  paths.forEach((segment) => {
+  paths.forEach((segment, index) => {
     accumulatedPath += `/${segment}`;
     const segmentData = pageDataMap[accumulatedPath];
+    const isLastSegment = index === paths.length - 1;
     breadcrumbs.push({
-      label: segmentData?.breadcrumbLabel || segmentData?.title || formatSlugToTitle(segment),
+      label: (isLastSegment && titleOverride) || segmentData?.breadcrumbLabel || segmentData?.title || formatSlugToTitle(segment),
       href: accumulatedPath,
     });
   });

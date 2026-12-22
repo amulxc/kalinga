@@ -26,6 +26,17 @@ function pageItems(current, total) {
   return items;
 }
 
+// Lower-case plain text for searching: drops HTML tags, turns entities such
+// as &ndash; / &rsquo; into spaces and collapses punctuation.
+function normalizeForSearch(value) {
+  return String(value ?? "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&[a-z]+;|&#\d+;/gi, " ")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+
 function DoubleChevron({ direction }) {
   const d = direction === "left" ? "M10 4L6 8L10 12" : "M6 4L10 8L6 12";
   return (
@@ -46,6 +57,11 @@ export default function EventCalendar({ items = [], showNews = true, categories 
   const [selectedDate, setSelectedDate] = useState(null); // event date timestamp, null = whole year
   const [selectedCategory, setSelectedCategory] = useState(defaultCategory);
   const [selectedDepartment, setSelectedDepartment] = useState("");
+  // Search covers every year at once (2025, 2026, 2027): while there is a
+  // query, the year tabs, date strip and category dropdown are ignored.
+  const [searchQuery, setSearchQuery] = useState("");
+  const searchWords = useMemo(() => normalizeForSearch(searchQuery).split(" ").filter(Boolean), [searchQuery]);
+  const isSearching = searchWords.length > 0;
   const [latestNewsEvents, setLatestNewsEvents] = useState([]);
 
   useEffect(() => {
@@ -72,6 +88,11 @@ export default function EventCalendar({ items = [], showNews = true, categories 
   // 1. Year tabs (2026, 2025, Both) and the date strip for the active year:
   // one entry per event date, latest first.
   const yearTabs = useMemo(() => yearTabsFor(items), [items]);
+  // "2025, 2026 and 2027" for the search box and its results line
+  const searchYears = useMemo(() => {
+    const years = yearTabs.filter((y) => y !== "both").sort((a, b) => a - b);
+    return years.length > 1 ? `${years.slice(0, -1).join(", ")} and ${years[years.length - 1]}` : String(years[0] ?? "");
+  }, [yearTabs]);
   // Until a year is picked, open on the latest year that has an event in the
   // default category, so the first view isn't an empty year.
   const latestYearFor = (categoryId) => {
@@ -104,6 +125,18 @@ export default function EventCalendar({ items = [], showNews = true, categories 
   const filteredEvents = useMemo(() => {
     let filtered = items;
 
+    // Search: every word must appear in the title, summary or date, in any year
+    if (isSearching) {
+      filtered = filtered.filter((item) => {
+        const text = normalizeForSearch(`${item.heading} ${item.short_para} ${item.display_date ?? ""} ${item.date}`);
+        return searchWords.every((word) => text.includes(word));
+      });
+      if (selectedDepartment) {
+        filtered = filtered.filter(item => matchesDepartment(item, selectedDepartment));
+      }
+      return sortNewestFirst(filtered);
+    }
+
     // Filter by Year / Month
     if (activeYear !== "both") {
       filtered = filtered.filter(item => eventYear(item) === activeYear);
@@ -130,7 +163,7 @@ export default function EventCalendar({ items = [], showNews = true, categories 
     const sorted = sortNewestFirst(filtered);
     const activeCat = selectedCategory && filteredCategories.find(c => String(c.id) === String(selectedCategory));
     return activeCat?.oldestFirst ? sorted.reverse() : sorted;
-  }, [items, selectedDepartment, selectedCategory, activeYear, selectedDate, filteredCategories]);
+  }, [items, selectedDepartment, selectedCategory, activeYear, selectedDate, filteredCategories, isSearching, searchWords]);
 
 
   // 3. Side Bar "Latest News" (Fixed logic: Top 5 items with category 'News' or just top 5 recent?)
@@ -157,6 +190,7 @@ export default function EventCalendar({ items = [], showNews = true, categories 
   };
 
   const handleYearSelect = (year) => {
+    setSearchQuery("");
     setSelectedYear(year);
     setSelectedDate(null);
     setCurrentPage(1);
@@ -164,6 +198,7 @@ export default function EventCalendar({ items = [], showNews = true, categories 
 
   // Clicking the active date again goes back to the whole year
   const handleDateSelect = (time) => {
+    setSearchQuery("");
     setSelectedDate(selectedDate === time ? null : time);
     setCurrentPage(1);
   };
@@ -178,7 +213,7 @@ export default function EventCalendar({ items = [], showNews = true, categories 
             <h2 className="text-white text-2xl sm:text-3xl md:text-[32px] lg:!text-[35px] w-full md:w-auto text-center md:text-left font-stix">Event Calendar</h2>
 
             {/* Year Tabs + Date Navigation */}
-            <div className="flex flex-col sm:flex-row items-center gap-3 flex-1 justify-center w-full md:w-auto max-w-full">
+            <div className={`flex flex-col sm:flex-row items-center gap-3 flex-1 justify-center w-full md:w-auto max-w-full transition-opacity ${isSearching ? "opacity-50" : ""}`}>
               <div className="flex bg-white/10 rounded-lg p-1 flex-shrink-0" role="tablist" aria-label="Event year">
                 {yearTabs.map((year) => {
                   const isActive = year === activeYear;
@@ -259,8 +294,8 @@ export default function EventCalendar({ items = [], showNews = true, categories 
             </div>
             </div>
 
-            {/* Filters Group (Department + Category) */}
-            <div className="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+            {/* Filters Group (Department + Category, search on the right) */}
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 w-full">
               {/* Department Dropdown */}
               <div className="relative w-full sm:w-auto">
                 <select
@@ -311,7 +346,45 @@ export default function EventCalendar({ items = [], showNews = true, categories 
                   </svg>
                 </div>
               </div>
+
+              {/* Search (all years) */}
+              <div role="search" className="relative w-full sm:w-[300px] sm:ml-auto">
+                <label htmlFor="event-calendar-search" className="sr-only">Search events of {searchYears}</label>
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
+                  <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2" />
+                  <path d="M20 20L16.5 16.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+                <input
+                  id="event-calendar-search"
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }}
+                  placeholder={`Search events of ${searchYears}`}
+                  autoComplete="off"
+                  className="bg-[var(--light-gray)] w-full pl-9 pr-9 py-2 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[var(--dark-orange-red-light)] [&::-webkit-search-cancel-button]:hidden"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => { setSearchQuery(""); setCurrentPage(1); }}
+                    aria-label="Clear search"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 flex h-6 w-6 items-center justify-center rounded-full text-gray-600 hover:bg-black/10"
+                  >
+                    <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none">
+                      <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    </svg>
+                  </button>
+                )}
+              </div>
             </div>
+
+            {/* Search status: results come from all three years */}
+            {isSearching && (
+              <p className="w-full text-white/90 text-xs sm:text-sm font-plus-jakarta-sans" aria-live="polite">
+                {filteredEvents.length} {filteredEvents.length === 1 ? "event" : "events"} found for &ldquo;{searchQuery.trim()}&rdquo; across {searchYears}
+                {selectedDepartment ? " in the selected department" : ""}.
+              </p>
+            )}
 
           </div>
         </div>
@@ -391,7 +464,14 @@ export default function EventCalendar({ items = [], showNews = true, categories 
                 </div>
               ) : (
                 <div className="py-16 text-center text-gray-500 bg-gray-50 rounded-lg">
-                  No events found matching your filters.
+                  {isSearching ? (
+                    <>
+                      No events found for &ldquo;{searchQuery.trim()}&rdquo;.{" "}
+                      <button type="button" onClick={() => { setSearchQuery(""); setCurrentPage(1); }} className="font-semibold text-[var(--button-red)] underline">
+                        Clear search
+                      </button>
+                    </>
+                  ) : "No events found matching your filters."}
                 </div>
               )}
 

@@ -153,7 +153,7 @@ export const lawFaqs = [
   },
   {
     id: "newsletters-law",
-    question: "Newsletters",
+    question: "Newsletter/Magazine",
     component: (
       <div className="flex flex-col gap-4">
         <p className="text-gray-700">View Faculty of Law Newsletters:</p>
@@ -164,6 +164,15 @@ export const lawFaqs = [
           rel="noopener noreferrer"
         >
           View Newsletters PDF
+        </GlobalArrowButton>
+        <p className="text-gray-700 mt-2">View Faculty of Law Annual Magazine:</p>
+        <GlobalArrowButton
+          as="a"
+          href="/departments/faculty-of-law/law-annual-magazine-2025-26.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View Annual Magazine 2025-26
         </GlobalArrowButton>
       </div>
     )

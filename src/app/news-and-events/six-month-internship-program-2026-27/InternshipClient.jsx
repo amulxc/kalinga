@@ -217,6 +217,11 @@ function FeeSection() {
     <SectionBlock id="fee" title="Registration Fee">
       <div className="rounded-2xl bg-[var(--dark-blue)] p-6 md:p-8 text-white shadow-lg">
         <p className="font-stix !text-4xl md:!text-5xl text-[var(--dark-orange-red-light)]">{FEE.amount}</p>
+        {FEE.note && (
+          <p className="mt-3 text-sm text-white/90">
+            <strong className="text-[var(--dark-orange-red-light)]">Note:</strong> {FEE.note}
+          </p>
+        )}
         <p className="mt-4 text-sm text-white/80">Inclusive of</p>
         <ul className="mt-2 flex flex-wrap gap-2">
           {FEE.includes.map((item) => (
