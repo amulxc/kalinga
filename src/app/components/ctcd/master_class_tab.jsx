@@ -457,7 +457,8 @@ export default function MasterClassTab({
   upcomingActivities = defaultUpcomingActivities,
   upcomingTabLabel = "Upcoming Masterclasses 2026-27",
 }) {
-  const [activeTab, setActiveTab] = useState('tab1');
+  // Open on the first tab in the row
+  const [activeTab, setActiveTab] = useState(showUpcomingTab ? 'tab3' : 'tab2');
   const [showCalendar, setShowCalendar] = useState(false);
   const [selectedMasterclass, setSelectedMasterclass] = useState(null);
   const prevRef = useRef(null);
@@ -499,10 +500,11 @@ export default function MasterClassTab({
 
   const upcoming = (upcomingActivities && upcomingActivities.length > 0) ? upcomingActivities : defaultUpcomingActivities;
 
+  // Newest first: Upcoming (when shown), then this year's calendar, then last year's
   const tabs = [
-    { id: 'tab1', label: 'Our Successful Masterclasses 2024-25' },
-    { id: 'tab2', label: 'Annual Masterclass Calendar 2025-26' },
     ...(showUpcomingTab ? [{ id: 'tab3', label: upcomingTabLabel }] : []),
+    { id: 'tab2', label: 'Annual Masterclass Calendar 2025-26' },
+    { id: 'tab1', label: 'Our Successful Masterclasses 2024-25' },
   ];
 
   return (
