@@ -90,7 +90,8 @@ export default function UpcomingConference({
             return {
               id: item.id,
               title: parseHtmlToText(item.heading),
-              date: item.date,
+              // display_date: the full range for multi-day events; false hides the date
+              date: item.display_date === false ? null : (item.display_date ?? item.date),
               category: item.category_name,
               description: descText,
               image: item.images && item.images.length > 0 ? item.images[0].image : 'https://cdn.kalingauniversity.ac.in/common/student.jpg',
