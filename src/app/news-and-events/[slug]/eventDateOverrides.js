@@ -13,6 +13,7 @@ export const EVENT_DATE_OVERRIDES = {
     "six-month-internship-program-2026-27": "January 2027 - June 2027",
     "ai-workshop-2027": "01.02.2027 - 17.02.2027",
     "hands-on-training-programs-2026-27": "January 2027 - April 2027",
+    "icssr-capacity-building-programme-for-young-social-science-faculty": "07.12.2026 - 19.12.2026",
     "fdp-on-innovation-ai-and-research-in-higher-education": "17.08.2026 - 24.08.2026",
     "atal-vaani-seminar-on-green-energy-and-climate-solutions": "24.09.2026 - 25.09.2026",
     "national-conference-on-bhartiya-bhasha-pariwar": "09.01.2026 - 10.01.2026",
