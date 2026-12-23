@@ -146,7 +146,8 @@ export default function StudentActivities({
             fullDescription: parseHtmlToText(item.content),
             imageSrc: item.primary_image?.image || item.images?.[0]?.image || "https://cdn.kalingauniversity.ac.in/departments/image+15.png",
             imageAlt: item.primary_image?.alt || item.images?.[0]?.alt || parseHtmlToText(item.heading) || "Events & Activities",
-            date: item.date,
+            // display_date: the full range for multi-day events; false hides the date
+            date: item.display_date === false ? null : (item.display_date ?? item.date),
             buttonText: "Read More",
             slug: item.slug
           }));
