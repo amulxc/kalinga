@@ -150,6 +150,21 @@ export const LOCAL_NEWS_EVENTS = [
     photoCount: 1,
     content: `<p>The Department of Computer Science and the Faculty of Information Technology are organizing Hackathon-2027, a 24-hour non-stop innovation challenge at Kalinga University. Students from schools across India work individually or in teams to solve real-world problems using technology and build software prototypes.</p>`,
   }),
+  // ---- Sheet 22.12.2026 ----
+  record({
+    id: 900168,
+    slug: "icssr-capacity-building-programme-for-young-social-science-faculty",
+    date: "07 Dec, 2026",
+    displayDate: "07–19 Dec, 2026",
+    heading: "ICSSR-Sponsored Two-Week Capacity Building Programme for Young Social Science Faculty",
+    shortPara: "The Two-Week Capacity Building Programme aimed at strengthening the professional capabilities of early-career Social Science faculty.",
+    unit: "IQAC",
+    photoCount: 4,
+    content: `<p>The Internal Quality Assurance Cell (IQAC) organised an ICSSR-sponsored Two-Week Capacity Building Programme for Young Social Science Faculty at the University campus. The inaugural session was attended by Dr. R. Shridhar, Vice-Chancellor, Dr. Monika Sethi Sharma, Pro-Vice-Chancellor, and Dr. Sandeep Gandhi, Registrar, Kalinga University.</p>
+<p>Through expert lectures, interactive discussions, workshops, research exercises and participant presentations, it aimed to strengthen the professional capabilities of early-career Social Science faculty.</p>
+<p>The programme brought together resource persons from various academic institutions, government organisations, and industries. The sessions covered entrepreneurship development, traditional ecological knowledge, biodiversity conservation, government welfare schemes, financial literacy, digital banking, tribal livelihoods, environmental sustainability, and more.</p>
+<p>The concluding day of the programme featured group presentations, participatory rural appraisal (PRA) exercises, assessments, feedback sessions, and certificate distribution.</p>`,
+  }),
   // ---- Sheet 17.12.2026 ----
   record({
     id: 900167,
