@@ -10,6 +10,78 @@ if (typeof window !== 'undefined') {
 
 export default function Page() {
   const books = [
+    // Added 24.12.2026 from the Drive folder (posters of 19.12.2026)
+    {
+      img: "/book-publications/emotions-thoughts-and-behaviour.webp",
+      title: "Emotions, Thoughts and Behaviour",
+      author_1: "Dr. Babhuti Kashyap",
+      author_2: "Dr. Garima Diwan",
+      designation_1: "Associate Professor",
+      designation_2: "Assistant Professor",
+      faculty: "Department of Psychology",
+    },
+    {
+      img: "/book-publications/green-synthesis-of-copper-nanoparticles.webp",
+      title: "Plant-Mediated Green Synthesis of Copper Nanoparticles Using Blueberry Ethanolic Extract: A Sustainable Nanotechnological Approach",
+      author: "Dr. Sanyogita Shahi",
+      designation: "Professor",
+      faculty: "Department of Chemistry",
+    },
+    {
+      img: "/book-publications/integrated-yoga-and-physiotherapy.webp",
+      title: "Integrated Yoga and Physiotherapy: A Practical Guide",
+      author: "Dr. Dhananjay Kumar Jain",
+      designation: "Assistant Professor",
+    },
+    {
+      img: "/book-publications/cyber-violence-and-digital-deception.webp",
+      title: "Cyber Violence and Digital Deception: A Comparative Legal Analysis",
+      author_1: "Ms. Saloni Tyagi Shrivastava",
+      author_2: "Prof. Dr. Azimkhan B. Pathan",
+      designation_1: "Assistant Professor",
+      designation_2: "Dean and Professor",
+      faculty: "Faculty of Law",
+    },
+    {
+      img: "/book-publications/business-regulation-in-the-digital-era.webp",
+      title: "Business Regulation in the Digital Era: Law, ESG, Compliance and Innovation",
+      author: "Dr. Roopam Jain Hazra",
+      designation: "Assistant Professor",
+    },
+    {
+      img: "/book-publications/banking-and-insurance.webp",
+      title: "Banking and Insurance: An Indian Perspective",
+      author: "Dr. Deepti Pattnaik",
+      faculty: "Faculty of Commerce & Management",
+    },
+    {
+      img: "/book-publications/intersection-of-law-and-ai.webp",
+      title: "The Intersection of Law and Artificial Intelligence: Exploring Legal Challenges and Ethical Questions in the AI Era",
+      author: "Dr. Sayed Athar Ali Hashmi",
+      designation: "Assistant Professor",
+      faculty: "Faculty of CS & IT",
+    },
+    {
+      img: "/book-publications/cyber-law-and-cyber-crime-in-india.webp",
+      title: "Cyber Law & Cyber Crime in India: With Network Security Fundamentals",
+      author: "Dr. Sayed Athar Ali Hashmi",
+      designation: "Assistant Professor",
+      faculty: "Faculty of CS & IT",
+    },
+    {
+      img: "/book-publications/managerial-lessons-from-the-ramayana.webp",
+      title: "Managerial Lessons from the Ramayana: Timeless Wisdom for Modern Management and Leadership",
+      author: "Mr. Shubham Singh Chandel",
+      designation: "Assistant Professor",
+      faculty: "Department of Management",
+    },
+    {
+      img: "/book-publications/reinventing-next-gen-libraries.webp",
+      title: "Reinventing Next-Gen Libraries Through Artificial Intelligence",
+      author: "Prof. Dr. Mohammad Nasir",
+      designation: "Professor cum University Librarian",
+      faculty: "Department of Library & Information Science",
+    },
     {
       img: "https://cdn.kalingauniversity.ac.in/book-publications/banner(1).webp",
       title: "Beyond the Womb",

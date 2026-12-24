@@ -11,6 +11,7 @@ import "swiper/css/navigation";
 import { useRef, useEffect, useMemo, useState } from "react";
 import { fetchNewsEvents, parseHtmlToText } from "@/app/lib/api";
 import { matchesDepartment, UNIT_PREFIX } from "@/app/lib/eventFilters";
+import { getCourseEvents } from "@/app/lib/localNewsEvents";
 import Modal from "../general/Modal";
 import DataTable from "../general/data-table";
 
@@ -76,6 +77,7 @@ export default function StudentActivities({
   activities: providedActivities,
   departmentId,
   unit,
+  courseSlug,
   limit,
   paddingClassName = "py-16",
   cardHeightClass = "h-full w-full",
@@ -119,7 +121,8 @@ export default function StudentActivities({
     // Only events that belong to this page: a faculty (departmentId) or a
     // cell/committee (unit, e.g. "NCC"). Never fall back to every event on
     // the site; with nothing to filter by, the section stays hidden.
-    if (!departmentId && !unit) {
+    const courseEvents = getCourseEvents(courseSlug);
+    if (!departmentId && !unit && courseEvents.length === 0) {
       setActivities([]);
       setLoading(false);
       return;
@@ -131,12 +134,17 @@ export default function StudentActivities({
         const params = {};
         if (departmentId) params.department = departmentId;
 
-        const data = await fetchNewsEvents(params);
-
-        let results = data?.results || [];
-        if (unit) {
-          results = results.filter(item => matchesDepartment(item, `${UNIT_PREFIX}${unit}`));
+        let results = [];
+        if (departmentId || unit) {
+          const data = await fetchNewsEvents(params);
+          results = data?.results || [];
+          if (unit) {
+            results = results.filter(item => matchesDepartment(item, `${UNIT_PREFIX}${unit}`));
+          }
         }
+        // Events tagged to this course page only (not to its whole faculty)
+        const seen = new Set(results.map(item => item.slug));
+        results = [...results, ...courseEvents.filter(item => !seen.has(item.slug))];
 
         if (results.length > 0) {
           let mappedActivities = results.map(item => ({
@@ -173,7 +181,7 @@ export default function StudentActivities({
     };
 
     loadActivities();
-  }, [departmentId, unit, providedActivities, limit]);
+  }, [departmentId, unit, courseSlug, providedActivities, limit]);
 
   const showAsSlider = activities && activities.length > 3;
 

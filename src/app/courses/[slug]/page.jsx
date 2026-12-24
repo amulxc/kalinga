@@ -916,6 +916,7 @@ export default function DynamicCoursePage() {
               ? courseData?.department?.id
               : courseData?.department
           }
+          courseSlug={slug}
         />
       </div>
       <AdmissionCareer />
