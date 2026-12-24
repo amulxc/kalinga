@@ -52,12 +52,17 @@ function images(slug, count, alt, dir = IMG) {
 // `displayDate` replaces `date` on the cards only; `date` still drives sorting
 // and the date filter, so it must stay a parseable single day. Pass `false` to
 // show no date on the cards at all.
-function record({ id, slug, date, displayDate = null, heading, shortPara, content, dept = null, unit = null, photoCount, imgDir = IMG }) {
-  const imgs = images(slug, photoCount, heading, imgDir);
+// `courses` lists course slugs whose "Events and Activities" section shows the
+// event even though it is not tagged to the course's whole faculty.
+// `createdAt` gives an undated event its year in the Event Calendar.
+function record({ id, slug, date, displayDate = null, heading, shortPara, content, dept = null, unit = null, courses = [], createdAt = null, photoCount, imgDir = IMG, imgs: givenImgs = null }) {
+  const imgs = givenImgs || images(slug, photoCount, heading, imgDir);
   return {
     id,
     slug,
     date,
+    created_at: createdAt,
+    courses,
     display_date: displayDate,
     heading: `<p>${heading}</p>`,
     short_para: `<p>${shortPara}</p>`,
@@ -469,6 +474,27 @@ export const LOCAL_NEWS_EVENTS = [
     content: `<p>We successfully organised a Six-Day Faculty Development Programme (FDP) on Advanced Functional Materials for Societal Applications. The programme was sponsored by AICTE Training and Learning (ATAL) Academy and conducted in association with the IEEE Education Society, Madhya Pradesh Chapter. The Chief Guest of the program was Dr. Celia Shahnaz, IEEE Fellow and 2023&ndash;2024 Chair of the IEEE Women in Engineering (WIE) Committee, and Professor, Department of Electrical and Electronics Engineering, Bangladesh University of Engineering and Technology. Prof. (Dr.) G. S. Tomar, Chairperson, IEEE Madhya Pradesh Section, joined as the Guest of Honour. Dr. R. Shridhar, Vice-Chancellor, Kalinga University, highlighted that faculty members, researchers, and industry professionals should continuously upgrade their knowledge and research competencies.</p>
 <p>A total of 164 participants registered for the programme, including faculty members and researchers from various disciplines. Dr. Sandeep Gandhi, Registrar, highlighted that advanced functional materials integrate science, engineering, and technology to drive innovation, and Dr. Vijayalaxmi Biradar, Director, IQAC, emphasised the importance of training programs. The FDP expert sessions were delivered by academicians, scientists, and researchers from both India and abroad.</p>
 <p>The FDP covered topics like fundamentals of advanced functional materials, modern synthesis and characterisation techniques, polymer-based functional materials, smart and responsive materials, nanomaterials, biomaterials for healthcare, sensors and actuators, and more. On the final day of the programme, following three online technical sessions, participants successfully submitted their online assessments and feedback through the AICTE ATAL portal.</p>`,
+  }),
+  // The sheet gives no date, write-up or photos: shown undated, filed under
+  // 2026 by the sheet tab's date, with the partner's logo as its image.
+  record({
+    id: 900169,
+    slug: "partnership-with-hi-tech-animation",
+    date: "",
+    displayDate: false,
+    createdAt: "2026-12-07T00:00:00+05:30",
+    heading: "Kalinga University Enters into Partnership with Hi Tech Animation Pvt. Ltd.",
+    shortPara: "Kalinga University has entered into a partnership with Hi Tech Animation Pvt. Ltd. for its BCA in Game Development with AI programme.",
+    courses: ["bca-in-game-development-with-ai"],
+    imgs: [{
+      id: "partnership-with-hi-tech-animation-1",
+      image: "https://cdn.kalingauniversity.ac.in/Academic-and-Industry-Collaborations/Hi+Tech+Animation+Pvt.+Ltd.webp",
+      alt: "Hi Tech Animation Pvt. Ltd.",
+      caption: null,
+      is_featured: true,
+    }],
+    content: `<p>Kalinga University has entered into a partnership with Hi Tech Animation Pvt. Ltd. for its BCA in Game Development with AI programme.</p>
+<p>Hi-Tech Animation is an India-based animation production studio with a state-of-the-art production facility with offices located in Kolkata and Mumbai. Known for its work with reputed national and international clients such as Sony Yay, Nick, Byju&rsquo;s, Cartoon Network, and Zee News, the studio brings extensive industry expertise in animation, VFX, and filmmaking.</p>`,
   }),
   // ---- Sheet 04.12.2026 ----
   record({
@@ -2206,6 +2232,11 @@ export function getLocalEventActivities(slugs) {
       buttonText: "Read More",
       slug: item.slug,
     }));
+}
+
+/** Local events tagged to a course page outside its faculty's events. */
+export function getCourseEvents(courseSlug) {
+  return courseSlug ? LOCAL_NEWS_EVENTS.filter((item) => item.courses?.includes(courseSlug)) : [];
 }
 
 /** Local record for a slug, if any. */
