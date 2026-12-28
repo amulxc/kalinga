@@ -2,34 +2,23 @@
 
 import Script from "next/script";
 
+/*
+ * Meritto (NPF) chatbot.
+ *
+ * Currently using the classic "Niaa" chatbot (bot 83d92d42...). The newer AI agent
+ * (4763de4ad8644825a87bf95197289cd6, loader on 952l3jx2nj.in1.agent.mymio.ai) returns an
+ * empty script from Meritto's side, so nothing renders. To switch back once Meritto
+ * re-activates it, restore the AI-agent version of this file from git history
+ * (commit before "switch to classic Meritto chatbot").
+ */
+const BOT_ID = "83d92d42d8cc4c839d761d929fc3211c";
+const BOT_SRC = `https://chatbot.in1.nopaperforms.com/en-gb/backend/bots/niaachtbtscpt.js/6426019081578b6b/${BOT_ID}`;
+
 export default function NPFChatbot() {
   return (
     <>
-      {/* Keep the injected AI-agent widget above the sticky bottom bar / other fixed elements */}
-      <style
-        dangerouslySetInnerHTML={{
-          __html: `
-            .npf_ai_agents,
-            [class*="npf_ai_agent"],
-            [id*="npf_ai_agent"],
-            iframe[src*="agent.mymio.ai"],
-            iframe[src*="agent.nopaperforms.com"],
-            iframe[id*="npf_ai_agent"] {
-              z-index: 2147483647 !important;
-            }
-          `,
-        }}
-      />
-      <div
-        className="npf_ai_agents"
-        data-w="4763de4ad8644825a87bf95197289cd6"
-        style={{ display: "none" }}
-      ></div>
-      <Script
-        id="npf-ai-agents-script"
-        strategy="afterInteractive"
-        src="https://952l3jx2nj.in1.agent.mymio.ai/en-gb/backend/agents/aiagentscpt.js/6426019081578b6b/4763de4ad8644825a87bf95197289cd6"
-      />
+      <div className="npf_chatbots" data-w={BOT_ID} style={{ display: "none" }}></div>
+      <Script id="npf-chatbot-script" strategy="afterInteractive" src={BOT_SRC} />
     </>
   );
 }
