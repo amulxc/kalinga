@@ -51,7 +51,7 @@ function DoubleChevron({ direction }) {
 }
 
 // pinnedNews: events shown at the top of the Latest News sidebar, each with a Read More link
-export default function EventCalendar({ items = [], showNews = true, categories = [], hideNewsCategory = false, defaultCategory = "", pinnedNews = [] }) {
+export default function EventCalendar({ items = [], showNews = true, categories = [], hideNewsCategory = false, defaultCategory = "", pinnedNews = [], loading = false }) {
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedYear, setSelectedYear] = useState(null); // null = latest year with events
   const [selectedDate, setSelectedDate] = useState(null); // event date timestamp, null = whole year
@@ -489,7 +489,7 @@ export default function EventCalendar({ items = [], showNews = true, categories 
                         Clear search
                       </button>
                     </>
-                  ) : "No events found matching your filters."}
+                  ) : loading ? "Loading events..." : "No events found matching your filters."}
                 </div>
               )}
 

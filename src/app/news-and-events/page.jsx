@@ -380,6 +380,7 @@ function NewsAndEvents() {
         categories={CALENDAR_CATEGORIES}
         defaultCategory="event-highlights"
         pinnedNews={registrationsOpenItems}
+        loading={loading}
       />
 
       {/* 3. Newly Adds (This Week) */}
