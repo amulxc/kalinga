@@ -108,7 +108,7 @@ export default function Home() {
       <Map backgroundColor="bg-[var(--dark-blue)]" textColor="text-white" subtitleTextColor="!text-white" textColorClass="text-white" />
 
       <Scroll
-        texts={['Admission Open 2026']}
+        texts={['Admission Open 2027']}
         velocity={100}
         numCopies={6}
         className="font-stix !stroke-pink-500	 !text-var(--button-red)"
