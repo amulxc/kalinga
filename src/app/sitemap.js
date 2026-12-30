@@ -1,4 +1,5 @@
-import { fetchAllDepartments, fetchAllCourses, fetchNewsEvents, fetchBlogs } from '@/app/lib/api';
+import { fetchAllDepartments, fetchAllCourses, fetchNewsEvents } from '@/app/lib/api';
+import { getAllBlogCards } from '@/app/lib/blogArchive';
 import { BASE_URL, LAST_MOD, staticPages, EXCLUDED_DEPT_SLUGS } from '@/lib/sitemap-data';
 
 // Revalidate sitemap every hour so live sitemap.xml includes API-driven pages (departments, courses, news)
@@ -68,12 +69,12 @@ export default async function sitemap() {
         console.warn('[sitemap] News/events API failed:', e?.message || e);
     }
 
-    // ── 5. Blogs (from API) ───────────────────────────────────────────────────────
+    // ── 5. Blogs (from API, plus the old Kalinga Plus ones) ───────────────────────────────────────────────────────
     let blogEntries = [];
     try {
-        blogEntries = (await fetchBlogs()).map((item) => ({
-            url: `${BASE_URL}/blogs/${item.slug}`,
-            lastModified: item.updated_at || LAST_MOD,
+        blogEntries = (await getAllBlogCards()).map((item) => ({
+            url: `${BASE_URL}/blogs/${encodeURIComponent(item.slug)}`,
+            lastModified: item.updatedAt || LAST_MOD,
             changeFrequency: 'monthly',
             priority: 0.6,
         }));

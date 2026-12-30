@@ -3,12 +3,35 @@ import { notFound } from "next/navigation";
 import EventDetailContent from "@/app/components/news_and_events/event_detail_content";
 import AdmissionCareer from "@/app/components/general/admission_cta";
 import Breadcrumb from "@/app/components/layout/Breadcrumb";
-import { fetchNewsEventDetails, parseHtmlToParagraphs, parseHtmlToText } from "@/app/lib/api";
+import { fetchBlogs, fetchNewsEventDetails, parseHtmlToParagraphs, parseHtmlToText } from "@/app/lib/api";
+import { getArchivedBlog, getArchivedBlogHtml, withTimeout } from "@/app/lib/blogArchive";
 import { blogCategories, isBlog } from "@/app/lib/blogs";
 
+/** An old Kalinga Plus blog, shaped like a CMS entry. */
+async function fromArchive(post) {
+  return {
+    slug: post.slug,
+    heading: post.title,
+    short_para: post.summary,
+    content: await getArchivedBlogHtml(post),
+    date: post.date,
+    author: post.author,
+    images: post.image ? [{ id: post.id, image: post.image, is_featured: true }] : [],
+    category_name: "Blog",
+    tags: post.categories.map((tag_name) => ({ tag_name })),
+  };
+}
+
 async function getBlog(params) {
-  const { slug } = await params;
-  const item = await fetchNewsEventDetails(decodeURIComponent(slug));
+  const slug = decodeURIComponent((await params).slug);
+  const archived = getArchivedBlog(slug);
+  if (archived) {
+    // A CMS blog with the same slug wins. The shared, cached list is used so that crawling
+    // 1,000 old blogs doesn't send 1,000 requests to the CMS; if it is down, the old blog shows.
+    const cms = await withTimeout(fetchBlogs(), 3000).catch(() => []);
+    return cms.find((item) => item.slug === slug) || fromArchive(archived);
+  }
+  const item = await fetchNewsEventDetails(slug);
   return item && isBlog(item) && item.is_published !== false ? item : null;
 }
 
@@ -24,7 +47,7 @@ export async function generateMetadata({ params }) {
   return {
     title,
     description,
-    alternates: { canonical: `https://kalingauniversity.ac.in/blogs/${item.slug}` },
+    alternates: { canonical: `https://kalingauniversity.ac.in/blogs/${encodeURIComponent(item.slug)}` },
     openGraph: { type: "article", title: item.og_title || title, description: item.og_description || description, images: image ? [image] : [] },
   };
 }
@@ -37,6 +60,7 @@ export default async function BlogPage({ params }) {
   const banner = bannerOf(item);
   const tags = [
     ...(item.date ? [{ label: item.date, color: "orange" }] : []),
+    ...(item.author ? [{ label: `By ${item.author}`, color: "red" }] : []),
     ...blogCategories(item).map((label) => ({ label, color: "blue" })),
   ];
   const gallery = (item.images || [])
