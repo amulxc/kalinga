@@ -14,20 +14,13 @@ const paymentOptions = [
     image: "https://cdn.kalingauniversity.ac.in/common/student.jpg",
     name: "National Online Payment"
   },
-  {
-    id: 2,
-    title: "Click here to pay online (International)",
-    href: "https://payments.kalingauniversity.ac.in/",
-    image: "https://cdn.kalingauniversity.ac.in/international-students/international-students-intro.jpg",
-    name: "International Online Payment"
-  },
 ];
 
 export default function KalingaBuzz() {
   return (
     <section className="py-12 md:py-16">
       <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="max-w-md mx-auto grid grid-cols-1 gap-8">
           {paymentOptions.map((option) => (
             <Link key={option.id} href={option.href} target="_blank" className="block h-full group">
               <LeadershipCard
