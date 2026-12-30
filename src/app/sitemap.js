@@ -1,4 +1,4 @@
-import { fetchAllDepartments, fetchAllCourses, fetchNewsEvents } from '@/app/lib/api';
+import { fetchAllDepartments, fetchAllCourses, fetchNewsEvents, fetchBlogs } from '@/app/lib/api';
 import { BASE_URL, LAST_MOD, staticPages, EXCLUDED_DEPT_SLUGS } from '@/lib/sitemap-data';
 
 // Revalidate sitemap every hour so live sitemap.xml includes API-driven pages (departments, courses, news)
@@ -68,10 +68,23 @@ export default async function sitemap() {
         console.warn('[sitemap] News/events API failed:', e?.message || e);
     }
 
-    const total = staticEntries.length + departmentEntries.length + courseEntries.length + newsEntries.length;
+    // ── 5. Blogs (from API) ───────────────────────────────────────────────────────
+    let blogEntries = [];
+    try {
+        blogEntries = (await fetchBlogs()).map((item) => ({
+            url: `${BASE_URL}/blogs/${item.slug}`,
+            lastModified: item.updated_at || LAST_MOD,
+            changeFrequency: 'monthly',
+            priority: 0.6,
+        }));
+    } catch (e) {
+        console.warn('[sitemap] Blogs API failed:', e?.message || e);
+    }
+
+    const total = staticEntries.length + departmentEntries.length + courseEntries.length + newsEntries.length + blogEntries.length;
     if (process.env.NODE_ENV !== 'test') {
         console.info(`[sitemap] Generated ${total} URLs (static: ${staticEntries.length}, departments: ${departmentEntries.length}, courses: ${courseEntries.length}, news: ${newsEntries.length})`);
     }
 
-    return [...staticEntries, ...departmentEntries, ...courseEntries, ...newsEntries];
+    return [...staticEntries, ...departmentEntries, ...courseEntries, ...newsEntries, ...blogEntries];
 }

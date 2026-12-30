@@ -11,14 +11,16 @@ import { fetchNewsEvents, fetchAllDepartments, parseHtmlToText } from '../lib/ap
 import MediaCardSlider from "../components/general/media-card-slider";
 import StudentActivities from "../components/department/student_activities";
 import MomentsGallery from "../components/news_and_events/moments_gallery";
-import { EVENT_CALENDAR_SLUGS, REGISTRATION_CLOSED_SLUGS } from '../lib/localNewsEvents';
+import { EVENT_CALENDAR_SLUGS, REGISTRATION_CLOSED_SLUGS, mergeLocalNewsEvents } from '../lib/localNewsEvents';
 import { sortNewestFirst } from '../lib/eventFilters';
+import { isBlog, isEventBlog, isNewsBlog } from '../lib/blogs';
 
 const MONTH_INDEX = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
 
 // An event is upcoming when its date ("23 Nov, 2026") is today or later, or,
 // when it has no date, when the CMS files it under "Upcoming Events".
 function isUpcomingEvent(item) {
+  if (isBlog(item)) return false; // a blog's date is its publishing date
   const m = /(\d{1,2})\s+([A-Za-z]{3})[A-Za-z]*,?\s+(\d{4})/.exec(item.date || '');
   if (m && MONTH_INDEX[m[2].toLowerCase()] !== undefined) {
     const today = new Date();
@@ -116,10 +118,13 @@ function NewsAndEvents() {
 
   const loadNews = useCallback(async () => {
     setLoading(true);
+    // Show the events bundled with the site right away, so the calendar is never
+    // empty while the CMS is slow or unreachable; CMS events are merged in below.
+    setNewsItems(mergeLocalNewsEvents({ results: [] }).results);
     try {
       // Fetch all items to handle distinct sections client-side for smoother transition
       const params = {};
-      const data = await fetchNewsEvents(params);
+      const data = await fetchNewsEvents(params, { includeTickedBlogs: true });
 
       if (data && data.results) {
         setNewsItems(data.results);
@@ -202,7 +207,7 @@ function NewsAndEvents() {
   // events promoted to the Upcoming Events section
   const calendarItems = useMemo(
     () => newsItems.filter(item =>
-      EVENT_CALENDAR_SLUGS.has(item.slug) && !eventsHiddenFromCalendar.includes(item.slug)
+      (EVENT_CALENDAR_SLUGS.has(item.slug) || isEventBlog(item)) && !eventsHiddenFromCalendar.includes(item.slug)
     ),
     [newsItems]
   );
@@ -212,6 +217,9 @@ function NewsAndEvents() {
     const open = CALENDAR_CATEGORIES.find(c => c.id === 'registrations-open');
     return sortNewestFirst(calendarItems.filter(open.match)).reverse();
   }, [calendarItems]);
+
+  // The latest blogs ticked "News" follow them in the sidebar
+  const newsBlogs = useMemo(() => sortNewestFirst(newsItems.filter(isNewsBlog)).slice(0, 5), [newsItems]);
 
   // 2. Newly Adds (This Week) - For Bottom Section
   const newlyAdds = useMemo(() => {
@@ -379,7 +387,7 @@ function NewsAndEvents() {
         departments={departments}
         categories={CALENDAR_CATEGORIES}
         defaultCategory="event-highlights"
-        pinnedNews={registrationsOpenItems}
+        pinnedNews={[...registrationsOpenItems, ...newsBlogs]}
         loading={loading}
       />
 

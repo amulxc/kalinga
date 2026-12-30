@@ -146,6 +146,7 @@ export default function Footer() {
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/radio">Kalinga Radio</a></li>
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/podcast">Kalinga Podcast</a></li>
                     <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/kalinga-buzz">Kalinga Buzz</a></li>
+                    <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="/blogs">Kalinga Blogs</a></li>
                     {/* <li><a className="hover:text-white transition-colors lg:whitespace-nowrap break-words" href="https://kusis.kalingauniversity.edu.in/" target="_blank" rel="noopener noreferrer">ERP Login</a></li> */}
                   </ul>
 

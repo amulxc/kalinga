@@ -412,6 +412,12 @@ export const pageDataMap: Record<string, PageData> = {
         title: "National Council For Teacher Education",
         banner: "https://cdn.kalingauniversity.ac.in/contact-us/contact-us-banner.webp",
     },
+    "/blogs": {
+        slug: "/blogs",
+        title: "Kalinga Blogs",
+        breadcrumbLabel: "Blogs",
+        banner: "https://cdn.kalingauniversity.ac.in/campus-life/campuslife.webp",
+    },
     "/news-and-events": {
         slug: "/news-and-events",
         title: "News & Events",
