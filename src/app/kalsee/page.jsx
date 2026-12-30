@@ -297,7 +297,7 @@ export default function KalseePage() {
         buttonLink="/admissions"
         showForm={false}
         customForm={<KalseeApplicationForm />}
-        subtitle="KALSEE - Entrance Exam [2026-27]"
+        subtitle="KALSEE - Entrance Exam [2027-28]"
       />
       <KalseeMilestone />
       <MainIntro

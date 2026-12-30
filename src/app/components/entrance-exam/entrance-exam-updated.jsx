@@ -10,7 +10,7 @@ const EntranceExamUpdated = () => {
   const exams = [
     {
       id: 'kalsee',
-      title: 'KALSEE 2026-27',
+      title: 'KALSEE 2027-28',
       subtitle: 'Kalinga Scholastic Entrance Examination',
       features: [
         'UG / PG / PhD Programs',
@@ -23,7 +23,7 @@ const EntranceExamUpdated = () => {
     },
     {
       id: 'kal-mat',
-      title: 'KAL-MAT 2026-27',
+      title: 'KAL-MAT 2027-28',
       subtitle: 'Kalinga Management Aptitude Test',
       features: [
         'BBA / MBA Programs',
