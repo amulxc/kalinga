@@ -9,8 +9,11 @@ import { useState, useEffect } from "react";
  * - Closes via the X button, backdrop click, or the Escape key.
  * - Locks body scroll only while open; fully self-contained so it can't affect other features.
  */
-const DESKTOP_IMAGE = "https://cdn.kalingauniversity.ac.in/Home/popup-desktop";
-const MOBILE_IMAGE = "https://cdn.kalingauniversity.ac.in/Home/mobile-popup";
+const DESKTOP_IMAGE = "/Home/popup/jan-2027-desktop.webp";
+const MOBILE_IMAGE = "/Home/popup/jan-2027-mobile.webp";
+// Clicking the creative opens the admissions landing page.
+const LINK_URL = "https://admissions.kalingauniversity.ac.in/";
+const IMAGE_ALT = "Admissions open - January 2027 intake. Register for KALSEE/KAL-MAT entrance examinations. Apply now";
 const STORAGE_KEY = "kuHomePopupDismissed";
 
 export default function HomePopup() {
@@ -92,20 +95,28 @@ export default function HomePopup() {
           </svg>
         </button>
 
+        <a
+          href={LINK_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={close}
+          className="block"
+        >
         {/* Desktop image */}
         <img
           src={DESKTOP_IMAGE}
-          alt="Kalinga University announcement"
+          alt={IMAGE_ALT}
           className="hidden md:block rounded-xl object-contain shadow-2xl"
           style={{ width: "auto", height: "auto", maxWidth: "600px", maxHeight: "80vh" }}
         />
         {/* Mobile image */}
         <img
           src={MOBILE_IMAGE}
-          alt="Kalinga University announcement"
+          alt={IMAGE_ALT}
           className="block md:hidden rounded-xl object-contain shadow-2xl"
           style={{ width: "auto", height: "auto", maxWidth: "70vw", maxHeight: "85vh" }}
         />
+        </a>
       </div>
     </div>
   );

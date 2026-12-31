@@ -60,7 +60,7 @@ const phdContent = {
     "Paper 2 – As per the specialisation applied; 50 MCQs",
   ],
 
-  fee: "India and SAARC – INR 3,000/-",
+  fee: "India and SAARC – INR 4,000/-",
 };
 
 export default function KalseeExamPattern() {

@@ -8,6 +8,7 @@ import SectionHeading from '../general/SectionHeading'
 
 import { fetchNewsEvents, parseHtmlToText } from '../../lib/api'
 import { EVENT_CALENDAR_SLUGS } from '../../lib/localNewsEvents'
+import { isEventBlog, pickNewsListItems } from '../../lib/blogs'
 import { DEPARTMENT_OPTIONS, matchesDepartment, eventYear, sortNewestFirst, yearTabsFor } from '../../lib/eventFilters'
 
 const FALLBACK_IMAGE = 'https://cdn.kalingauniversity.ac.in/common/student.jpg'
@@ -24,7 +25,8 @@ export default function NewsEvents({ categoryId, categoryIds, title, fallback = 
   useEffect(() => {
     const loadNews = async () => {
       try {
-        const data = await fetchNewsEvents()
+        // Blogs ticked "News" or "Event" in the CMS show here too
+        const data = await fetchNewsEvents({}, { includeTickedBlogs: true })
         if (data && data.results) {
           let results = data.results
 
@@ -74,9 +76,7 @@ export default function NewsEvents({ categoryId, categoryIds, title, fallback = 
           }
 
           // 2. News List Logic (Exclude featured, top 3, no desc)
-          const listItems = results
-            .filter(item => item.id !== featured?.id)
-            .slice(0, 3)
+          const listItems = pickNewsListItems(results, featured?.id)
             .map(item => ({
               id: item.id,
               date: item.display_date ?? item.date,
@@ -92,7 +92,7 @@ export default function NewsEvents({ categoryId, categoryIds, title, fallback = 
           // pages), everything in `results`.
           const isCategoryMode = categoryId || (categoryIds && categoryIds.length > 0)
           setCalendarEvents(
-            isCategoryMode ? results : results.filter(item => EVENT_CALENDAR_SLUGS.has(item.slug))
+            isCategoryMode ? results : results.filter(item => EVENT_CALENDAR_SLUGS.has(item.slug) || isEventBlog(item))
           )
         }
       } catch (error) {

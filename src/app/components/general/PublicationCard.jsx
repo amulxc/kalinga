@@ -1,16 +1,31 @@
 "use client";
 import React from "react";
 
-const PublicationCard = ({ data, className = "" }) => {
+const PublicationCard = ({ data, className = "", onImageClick }) => {
+    const image = (
+        <img
+            src={data.img || data.imageSrc}
+            alt={data.title || data.name}
+            className="w-full h-full object-cover"
+        />
+    );
+
     return (
         <div className={`rounded-xl p-4 flex gap-5 hover:shadow-lg transition-all duration-300 flex-wrap md:flex-nowrap h-full ${className || "bg-[#eef2f5]"}`}>
             {/* Left side: Image */}
             <div className="w-full md:w-2/5 flex-shrink-0 max-h-52 overflow-hidden rounded-lg shadow-sm border border-black/5">
-                <img
-                    src={data.img || data.imageSrc}
-                    alt={data.title || data.name}
-                    className="w-full h-full object-cover"
-                />
+                {onImageClick ? (
+                    <button
+                        type="button"
+                        onClick={onImageClick}
+                        aria-label={`View larger image: ${data.title || data.name}`}
+                        className="block w-full h-full cursor-pointer"
+                    >
+                        {image}
+                    </button>
+                ) : (
+                    image
+                )}
             </div>
 
             {/* Right side: Metadata */}
@@ -86,7 +101,7 @@ const PublicationCard = ({ data, className = "" }) => {
                                     );
                                 })()}
                                 {(data.faculty || data.department) && (
-                                    <p className="text-xs tracking-tight mt-1 truncate w-full" title={data.faculty || data.department}>
+                                    <p className="text-xs tracking-tight mt-1 w-full" title={data.faculty || data.department}>
                                         {data.faculty || data.department}
                                     </p>
                                 )}

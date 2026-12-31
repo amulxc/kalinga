@@ -19,6 +19,7 @@ const AccreditationRanking = ({
     { id: 6, name: 'NCTE', logo: 'https://cdn.kalingauniversity.ac.in/about/accerdation/Group+1000002978.png' },
     { id: 7, name: 'BCI', logo: 'https://cdn.kalingauniversity.ac.in/about/accerdation/bci.webp', caption: 'Bar Council of India (BCI)' },
     { id: 8, name: 'PCI', logo: 'https://cdn.kalingauniversity.ac.in/about/accerdation/Group+1000002980.png', caption: 'Pharmacy Council of India (PCI)' },
+    { id: 10, name: 'QCI', logo: '/accreditation/qci-logo.webp' },
     { id: 9, name: 'CG Government', logo: 'https://cdn.kalingauniversity.ac.in/about/accerdation/cg-government.webp' },
 
 

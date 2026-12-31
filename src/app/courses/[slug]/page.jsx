@@ -730,7 +730,7 @@ export default function DynamicCoursePage() {
   }
 
   return (
-    <div>
+    <div className="roomy-words">
       {navigationTabs && <CourseNavigation tabs={navigationTabs} />}
       {mainIntroContent && (
         <div id="about" className="scroll-mt-24 md:scroll-mt-28">

@@ -155,6 +155,40 @@ export const LOCAL_NEWS_EVENTS = [
     photoCount: 1,
     content: `<p>The Department of Computer Science and the Faculty of Information Technology are organizing Hackathon-2027, a 24-hour non-stop innovation challenge at Kalinga University. Students from schools across India work individually or in teams to solve real-world problems using technology and build software prototypes.</p>`,
   }),
+  // ---- Sheet 29.12.2026 ----
+  record({
+    id: 900171,
+    slug: "christmas-and-new-year-celebration-2027",
+    date: "23 Dec, 2026",
+    heading: "Christmas and New Year Celebration",
+    shortPara: "The Dean of Students&rsquo; Welfare (DSW) organised the Christmas and New Year Celebration 2027 with great enthusiasm.",
+    unit: "DSW",
+    photoCount: 10,
+    content: `<p>The Dean of Students&rsquo; Welfare (DSW) organised the Christmas and New Year Celebration 2027 for students, faculty members, and university staff. The programme began with a warm welcome to the Guest of Honour, Father George C. Mary Claret, Director, Seva Niketan, who led a special prayer with the students and staff members.</p>
+<p>The celebration featured a welcome dance and a special appearance by Santa Claus, a cake-cutting ceremony, and distribution of sweets among the hostel students. An Open Mic session was also organised, inviting students to showcase their talents through singing, dancing, and other creative performances, followed by a bonfire, DJ night, and a special dinner arrangement for everyone.</p>`,
+  }),
+  record({
+    id: 900170,
+    slug: "mou-with-dr-harisingh-gour-vishwavidyalaya-sagar",
+    date: "22 Dec, 2026",
+    heading: "Kalinga University and Dr. Harisingh Gour Vishwavidyalaya Join Hands to Strengthen Research and Academic Excellence",
+    shortPara: "The MoU aims to strengthen interdisciplinary research and innovation, scientific publications, faculty and student exchange programmes, and more.",
+    photoCount: 3,
+    content: `<p>Kalinga University, Naya Raipur, and Dr. Harisingh Gour Vishwavidyalaya (DHSGSU), Sagar, Madhya Pradesh, signed an MoU to strengthen interdisciplinary research and innovation, scientific publications, faculty and student exchange programmes, and specialised training and academic workshops.</p>
+<p>The welcome address was given by Dr. Sandeep Gandhi, Registrar, Kalinga University, and Prof. Umesh K. Patil, Coordinator of the MoU Cell at DHSGSU. The MoU was signed by Dr. S. P. Upadhyay, Registrar, DHSGSU, and Dr. Sandeep Gandhi in the presence of faculty members from both universities.</p>
+<p>Prof. Nagesh Dubey, Vice-Chancellor, Dr. Harisingh Gour Vishwavidyalaya, and Dr. R. Shridhar, Vice-Chancellor, Kalinga University, emphasised the importance of inter-university partnerships in addressing scientific and societal challenges. Prof. Naveen Kango, Head, Department of Environmental Sciences, DHSGSU, highlighted the potential for research and collaboration in environmental sciences, biological sciences and allied disciplines. The collaboration was jointly initiated by Dr. Manoj Singh, Head, Department of Zoology, Kalinga University, and Dr. Amit Kumar, Assistant Professor, Department of Environmental Sciences, Dr. Harisingh Gour Vishwavidyalaya, Sagar.</p>`,
+  }),
+  record({
+    id: 900172,
+    slug: "cii-national-higher-education-awards-2026-special-mention",
+    date: "16 Dec, 2026",
+    heading: "Kalinga University Received Special Mention at CII National Higher Education Awards 2026 for Excellence in Doctoral Research",
+    shortPara: "Kalinga University has been honoured with the CII National Higher Education Awards for Institutional Excellence in Doctoral Research 2026.",
+    photoCount: 4,
+    content: `<p>Kalinga University has been honoured with the CII National Higher Education Awards for Institutional Excellence in Doctoral Research 2026, organised by the Confederation of Indian Industry (CII). The award was received by Dr. Vijayalaxmi Biradar on behalf of Kalinga University. The University received this recognition in the STEM &ndash; Impactful Ph.D. Doctoral Research &amp; Innovation category.</p>
+<p>The award was presented at the 16th CII Global Higher Education Summit &amp; Awards, held at Hyatt Regency, New Delhi. The summit, themed &ldquo;Education to Impact: Reimagining India&rsquo;s Higher Education Ecosystem&rdquo;, brought together distinguished academicians, industry leaders, policymakers and representatives of leading higher education institutions to deliberate on the future of India&rsquo;s higher education and research ecosystem.</p>
+<p>Kalinga University congratulates the In-Charge of the Research Department Dr. Harsha Patil, and its entire academic and research community on this achievement.</p>`,
+  }),
   // ---- Sheet 22.12.2026 ----
   record({
     id: 900168,

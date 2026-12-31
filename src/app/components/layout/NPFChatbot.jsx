@@ -2,34 +2,30 @@
 
 import Script from "next/script";
 
+/*
+ * Meritto MIO AI chatbot ("Mio Guide - Kalinga University Raipur" embed).
+ * The loader injects the chat widget into the .mio_iframe_id container.
+ */
+const MIO_SRC = "https://821.in1.teams.mymio.ai/api/teams/9ddc4191c3e348e2bf596e731be6cfce";
+
 export default function NPFChatbot() {
   return (
     <>
-      {/* Keep the injected AI-agent widget above the sticky bottom bar / other fixed elements */}
+      {/* Keep the injected widget above the sticky bottom bar / other fixed elements */}
       <style
         dangerouslySetInnerHTML={{
           __html: `
-            .npf_ai_agents,
-            [class*="npf_ai_agent"],
-            [id*="npf_ai_agent"],
-            iframe[src*="agent.mymio.ai"],
-            iframe[src*="agent.nopaperforms.com"],
-            iframe[id*="npf_ai_agent"] {
+            .mio_iframe_id,
+            [class*="mio_iframe"],
+            [id*="mio_iframe"],
+            iframe[src*="mymio.ai"] {
               z-index: 2147483647 !important;
             }
           `,
         }}
       />
-      <div
-        className="npf_ai_agents"
-        data-w="4763de4ad8644825a87bf95197289cd6"
-        style={{ display: "none" }}
-      ></div>
-      <Script
-        id="npf-ai-agents-script"
-        strategy="afterInteractive"
-        src="https://952l3jx2nj.in1.agent.mymio.ai/en-gb/backend/agents/aiagentscpt.js/6426019081578b6b/4763de4ad8644825a87bf95197289cd6"
-      />
+      <div className="mio_iframe_id" style={{ display: "none" }}></div>
+      <Script id="mio-ai-chatbot-script" strategy="afterInteractive" src={MIO_SRC} />
     </>
   );
 }

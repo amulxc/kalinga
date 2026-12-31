@@ -1,11 +1,12 @@
 import React from 'react';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import EventDetailContent from '@/app/components/news_and_events/event_detail_content';
 import { CMS_EVENT_PATCHES } from '@/app/lib/localNewsEvents';
 import CareerApplicationForm from '@/app/components/careers/CareerApplicationForm';
 import AdmissionCareer from '@/app/components/general/admission_cta';
 import UpcomingEvents from '@/app/components/admissions/upcoming_events';
 import { fetchNewsEvents, fetchNewsEventDetails, fetchNewsEventSEO, parseHtmlToParagraphs, parseHtmlListItems, parseHtmlToText } from '@/app/lib/api';
+import { isBlog } from '@/app/lib/blogs';
 import { getEventDisplayDate } from './eventDateOverrides';
 import { getEventContent, getEventLink, getEventLinkCard } from './eventContentOverrides';
 import { getEventGlimpses } from './eventGlimpses';
@@ -77,6 +78,9 @@ export default async function NewsEventDetailsPage({ params }) {
     if (!newsEvent) {
         notFound();
     }
+
+    // Blogs listed among the news & events have their own page
+    if (isBlog(newsEvent)) redirect(`/blogs/${newsEvent.slug}`);
 
     // Transform API data for the UI component
     const tags = [];

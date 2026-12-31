@@ -276,7 +276,7 @@ export default function KalseePage() {
     },
     {
       title: "Exam Fee",
-      description: "India & SAARC candidates: INR 1,400 for all UG and PG courses, and INR 3,500 for Ph.D. courses.",
+      description: "India & SAARC candidates: INR 1,500 for all UG and PG courses, and INR 4,000 for Ph.D. courses.",
       icon: <Image src="https://cdn.kalingauniversity.ac.in/kalsee/hand.png" alt="Exam Fee" width={64} height={64} className="object-contain" />
     },
     {
@@ -297,7 +297,7 @@ export default function KalseePage() {
         buttonLink="/admissions"
         showForm={false}
         customForm={<KalseeApplicationForm />}
-        subtitle="KALSEE - Entrance Exam [2026-27]"
+        subtitle="KALSEE - Entrance Exam [2027-28]"
       />
       <KalseeMilestone />
       <MainIntro

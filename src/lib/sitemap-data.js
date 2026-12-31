@@ -20,6 +20,7 @@ export const staticPages = [
     { url: '/entrance-exam', priority: 0.8, changefreq: 'monthly' },
     { url: '/scholarships', priority: 0.8, changefreq: 'monthly' },
     { url: '/value-additions', priority: 0.7, changefreq: 'monthly' },
+    { url: '/blogs', priority: 0.7, changefreq: 'weekly' },
     { url: '/ku-fees', priority: 0.7, changefreq: 'monthly' },
     { url: '/departments/commerce', priority: 0.8, changefreq: 'monthly' },
     { url: '/departments/management', priority: 0.8, changefreq: 'monthly' },

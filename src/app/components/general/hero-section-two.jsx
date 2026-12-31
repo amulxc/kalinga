@@ -10,7 +10,7 @@ const HeroSectionTwo = ({
   logoImage,
   logoAlt = '',
   title = 'Corporate Training and Consultancy Division (CTCD)',
-  subtitle = 'Admission Open 2026-2027',
+  subtitle = 'Admission Open 2027-2028',
   description = 'Due to increasing competition in the domestic and international markets, political influence, and technological advancements, organisations find it difficult to compete in the marketplace. Corporate Training and Consultancy Division (CTCD) at Kalinga helps businesses effectively utilise their most valuable asset, i.e., THEIR PEOPLE.',
   buttonText = 'Learn More',
   buttonLink = '/about-us',

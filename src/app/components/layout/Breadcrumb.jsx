@@ -8,12 +8,12 @@ import { pageDataMap, formatSlugToTitle } from '@/lib/pageData';
 /**
  * Breadcrumb Component - Data-driven and synchronized with centralized lib/pageData.
  */
-// Event detail pages (/news-and-events/<slug>) served by the [slug] route.
+// Event and blog detail pages (/news-and-events/<slug>, /blogs/<slug>) served by the [slug] routes.
 // Their real heading lives in the CMS/local event data, not in the URL, so the
 // layout skips them and the event page renders <Breadcrumb title={heading} />.
 // Events with their own folder (and a pageDataMap entry) are not included.
 export const isEventDetailPath = (pathname) =>
-  /^\/news-and-events\/[^/]+$/.test(pathname) && !pageDataMap[pathname];
+  /^\/(news-and-events|blogs)\/[^/]+$/.test(pathname) && !pageDataMap[pathname];
 
 const Breadcrumb = ({ title: titleOverride, fromEventPage = false } = {}) => {
   const pathname = usePathname();

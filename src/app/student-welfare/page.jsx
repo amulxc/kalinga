@@ -14,6 +14,7 @@ import DataTable from "@/app/components/general/data-table";
 import MediaCardSlider from '../components/general/media-card-slider';
 import GlobalArrowButton from '../components/general/global-arrow_button';
 import FlipbookTrigger from "@/app/components/general/FlipbookTrigger";
+import StudentActivities from "../components/department/student_activities";
 
 const page = () => {
   const pathname = usePathname();
@@ -213,6 +214,7 @@ const page = () => {
       <SectionHeading title="Sports & Cultural Activities"
         titleClassName="text-center" />
       <SportsFacilitiesTabs />
+      <StudentActivities title="News & Events" unit="DSW" />
       <FAQ
         title="Extension activities"
 

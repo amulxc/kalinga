@@ -21,9 +21,8 @@ import { ScrollScene } from "./components/gsap/Scrollscene";
 import QuickLinks from "./components/home/QuickLinks";
 import ValueAdditionVideoInterview from "./components/value-additions/valueadditionvideointerview";
 import MediaCardSlider from "./components/general/media-card-slider";
-// Promotional popup — disabled on request. Restore this import and the
-// <HomePopup /> below to bring it back.
-// import HomePopup from "./components/home/HomePopup";
+// Promotional popup (January 2027 intake creative, links to the admissions LP).
+import HomePopup from "./components/home/HomePopup";
 
 
 
@@ -68,7 +67,7 @@ export default function Home() {
   return (
     <>
       {/* Home page promotional popup (desktop + mobile) — disabled on request */}
-      {/* <HomePopup /> */}
+      <HomePopup />
       {/* Hero Section */}
       <HeroSection />
 
@@ -109,7 +108,7 @@ export default function Home() {
       <Map backgroundColor="bg-[var(--dark-blue)]" textColor="text-white" subtitleTextColor="!text-white" textColorClass="text-white" />
 
       <Scroll
-        texts={['Admission Open 2026']}
+        texts={['Admission Open 2027']}
         velocity={100}
         numCopies={6}
         className="font-stix !stroke-pink-500	 !text-var(--button-red)"

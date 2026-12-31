@@ -1,4 +1,5 @@
 import { fetchAllDepartments, fetchAllCourses, fetchNewsEvents } from '@/app/lib/api';
+import { getAllBlogCards } from '@/app/lib/blogArchive';
 import { BASE_URL, LAST_MOD, staticPages, EXCLUDED_DEPT_SLUGS } from '@/lib/sitemap-data';
 
 // Revalidate sitemap every hour so live sitemap.xml includes API-driven pages (departments, courses, news)
@@ -68,10 +69,23 @@ export default async function sitemap() {
         console.warn('[sitemap] News/events API failed:', e?.message || e);
     }
 
-    const total = staticEntries.length + departmentEntries.length + courseEntries.length + newsEntries.length;
+    // ── 5. Blogs (from API, plus the old Kalinga Plus ones) ───────────────────────────────────────────────────────
+    let blogEntries = [];
+    try {
+        blogEntries = (await getAllBlogCards()).map((item) => ({
+            url: `${BASE_URL}/blogs/${encodeURIComponent(item.slug)}`,
+            lastModified: item.updatedAt || LAST_MOD,
+            changeFrequency: 'monthly',
+            priority: 0.6,
+        }));
+    } catch (e) {
+        console.warn('[sitemap] Blogs API failed:', e?.message || e);
+    }
+
+    const total = staticEntries.length + departmentEntries.length + courseEntries.length + newsEntries.length + blogEntries.length;
     if (process.env.NODE_ENV !== 'test') {
         console.info(`[sitemap] Generated ${total} URLs (static: ${staticEntries.length}, departments: ${departmentEntries.length}, courses: ${courseEntries.length}, news: ${newsEntries.length})`);
     }
 
-    return [...staticEntries, ...departmentEntries, ...courseEntries, ...newsEntries];
+    return [...staticEntries, ...departmentEntries, ...courseEntries, ...newsEntries, ...blogEntries];
 }

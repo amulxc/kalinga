@@ -51,7 +51,7 @@ function DoubleChevron({ direction }) {
 }
 
 // pinnedNews: events shown at the top of the Latest News sidebar, each with a Read More link
-export default function EventCalendar({ items = [], showNews = true, categories = [], hideNewsCategory = false, defaultCategory = "", pinnedNews = [] }) {
+export default function EventCalendar({ items = [], showNews = true, categories = [], hideNewsCategory = false, defaultCategory = "", pinnedNews = [], loading = false }) {
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedYear, setSelectedYear] = useState(null); // null = latest year with events
   const [selectedDate, setSelectedDate] = useState(null); // event date timestamp, null = whole year
@@ -189,18 +189,36 @@ export default function EventCalendar({ items = [], showNews = true, categories 
     document.getElementById("events-activities")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  // If the chosen year/date has events but none in the selected category (e.g.
+  // 2027 only has upcoming events, not "Event Highlights"), fall back to
+  // All Categories so the list shows the same events as the homepage calendar.
+  const ensureCategoryHasEvents = (inScope) => {
+    if (!selectedCategory) return;
+    const cat = filteredCategories.find(c => String(c.id) === String(selectedCategory));
+    const match = cat?.match ?? (item => String(item.category) === String(selectedCategory));
+    const scoped = items.filter(inScope);
+    if (scoped.length && !scoped.some(match)) setSelectedCategory("");
+  };
+
   const handleYearSelect = (year) => {
     setSearchQuery("");
     setSelectedYear(year);
     setSelectedDate(null);
     setCurrentPage(1);
+    ensureCategoryHasEvents(item => year === "both" || eventYear(item) === year);
   };
 
   // Clicking the active date again goes back to the whole year
   const handleDateSelect = (time) => {
     setSearchQuery("");
-    setSelectedDate(selectedDate === time ? null : time);
+    const next = selectedDate === time ? null : time;
+    setSelectedDate(next);
     setCurrentPage(1);
+    ensureCategoryHasEvents(item =>
+      next !== null
+        ? parseEventDate(item.date)?.getTime() === next
+        : activeYear === "both" || eventYear(item) === activeYear
+    );
   };
 
   return (
@@ -471,7 +489,7 @@ export default function EventCalendar({ items = [], showNews = true, categories 
                         Clear search
                       </button>
                     </>
-                  ) : "No events found matching your filters."}
+                  ) : loading ? "Loading events..." : "No events found matching your filters."}
                 </div>
               )}
 

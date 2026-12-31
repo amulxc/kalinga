@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import SectionNavLink from "./SectionNavLink";
 
 /**
@@ -15,6 +18,22 @@ export default function SustainabilitySideNav({
     className = "",
     ariaLabel = "Sustainability sections",
 }) {
+    const listRef = useRef(null);
+
+    // On long pages the list scrolls: keep the current section's entry in view.
+    // Only the list moves (scrollIntoView could also move the page).
+    useEffect(() => {
+        const list = listRef.current;
+        const current = list?.querySelector("[aria-current]");
+        if (!current) return;
+
+        const listBox = list.getBoundingClientRect();
+        const box = current.getBoundingClientRect();
+        if (box.top < listBox.top || box.bottom > listBox.bottom) {
+            list.scrollTop += box.top - listBox.top - (listBox.height - box.height) / 2;
+        }
+    }, [activeId]);
+
     return (
         <nav
             aria-label={ariaLabel}
@@ -25,7 +44,7 @@ export default function SustainabilitySideNav({
                     {/* Height budget: 7rem sticky offset + the fixed "Admission
                         Open" bar at the bottom of every page (60px) + breathing
                         room, so the last item never hides behind that bar. */}
-                    <div className="max-h-[calc(100vh-12rem)] overflow-y-auto">
+                    <div ref={listRef} className="max-h-[calc(100vh-12rem)] overflow-y-auto">
                         {sections.map((section) => (
                             <SectionNavLink
                                 key={section.id}

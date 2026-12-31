@@ -1,6 +1,8 @@
 // API utility functions
 import { getApiUrl, API_CONFIG } from '../config/api';
 import { mergeLocalNewsEvents, getLocalNewsEvent, patchNewsEventDetail } from './localNewsEvents';
+import { isBlog, isTickedBlog } from './blogs';
+import { sortNewestFirst } from './eventFilters';
 
 /**
  * Fetches complete course details from the API
@@ -540,33 +542,59 @@ export async function fetchAllCourseAbout() {
 }
 
 /**
- * Fetches news and events from the API
- * @param {Object} params - Query parameters (slug, department, category, is_published, etc.)
- * @returns {Promise<Object>} News and events data
+ * Fetches every page of the CMS `/news-events/` list (events and blogs)
  */
-export async function fetchNewsEvents(params = {}) {
-  try {
+async function fetchNewsEventPages(params = {}, revalidate = 3600) {
+  let data = null;
+  for (let page = 1; page <= 50; page++) {
     const searchParams = new URLSearchParams();
-    Object.entries(params).forEach(([key, value]) => {
+    Object.entries({ ...params, page: page > 1 ? page : '' }).forEach(([key, value]) => {
       if (value !== null && value !== undefined && value !== '') {
         searchParams.append(key, value);
       }
     });
-
     const queryString = searchParams.toString() ? `?${searchParams.toString()}` : '';
-    const url = getApiUrl(API_CONFIG.newsEvents.list(queryString));
-
-    // Using no-store to ensure fresh data for news
-    const response = await fetch(url, {
+    const response = await fetch(getApiUrl(API_CONFIG.newsEvents.list(queryString)), {
       method: 'GET',
-      next: { revalidate: 3600 },
+      next: { revalidate },
     });
-
     if (!response.ok) {
       throw new Error(`API error: ${response.status} ${response.statusText}`);
     }
+    const body = await response.json();
+    data = data ? { ...data, results: [...data.results, ...(body.results || [])] } : body;
+    if (!body.next) break;
+  }
+  return data;
+}
 
-    const data = await response.json();
+/**
+ * Fetches the published blogs, newest first (see lib/blogs.js)
+ * @returns {Promise<Array>} Blog entries
+ */
+export async function fetchBlogs() {
+  try {
+    const data = await fetchNewsEventPages({}, 300);
+    return sortNewestFirst((data?.results || []).filter((item) => isBlog(item) && item.slug && item.is_published !== false));
+  } catch (error) {
+    console.error('Error fetching blogs:', error);
+    throw error;
+  }
+}
+
+/**
+ * Fetches news and events from the API
+ * @param {Object} params - Query parameters (slug, department, category, is_published, etc.)
+ * @param {Object} options - includeTickedBlogs: also return the blogs ticked "News" or "Event"
+ * @returns {Promise<Object>} News and events data, without blogs unless asked for
+ */
+export async function fetchNewsEvents(params = {}, { includeTickedBlogs = false } = {}) {
+  try {
+    const data = await fetchNewsEventPages(params);
+    if (data?.results) {
+      data.results = data.results.filter((item) =>
+        !isBlog(item) || (includeTickedBlogs && isTickedBlog(item) && item.is_published !== false));
+    }
     // Events not yet in the CMS live in localNewsEvents.js
     return mergeLocalNewsEvents(data, params);
   } catch (error) {
