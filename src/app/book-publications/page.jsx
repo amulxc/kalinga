@@ -2,6 +2,7 @@
 import React from "react";
 import SectionHeading from "../components/general/SectionHeading";
 import PublicationCard from "../components/general/PublicationCard";
+import ImageLightbox, { useImageLightbox } from "../components/general/ImageLightbox";
 
 
 if (typeof window !== 'undefined') {
@@ -22,7 +23,7 @@ export default function Page() {
     },
     {
       img: "/book-publications/green-synthesis-of-copper-nanoparticles.webp",
-      title: "Plant-Mediated Green Synthesis of Copper Nanoparticles Using Blueberry Ethanolic Extract: A Sustainable Nanotechnological Approach",
+      title: "Plant-Mediated Green Synthesis of Copper Nanoparticles Using Blueberry Ethanolic Extract: Sustainable Nanotechnological Approach",
       author: "Dr. Sanyogita Shahi",
       designation: "Professor",
       faculty: "Department of Chemistry",
@@ -59,14 +60,14 @@ export default function Page() {
       title: "The Intersection of Law and Artificial Intelligence: Exploring Legal Challenges and Ethical Questions in the AI Era",
       author: "Dr. Sayed Athar Ali Hashmi",
       designation: "Assistant Professor",
-      faculty: "Faculty of CS & IT",
+      faculty: "Department of Computer Science & Faculty of Information Technology",
     },
     {
       img: "/book-publications/cyber-law-and-cyber-crime-in-india.webp",
       title: "Cyber Law & Cyber Crime in India: With Network Security Fundamentals",
       author: "Dr. Sayed Athar Ali Hashmi",
       designation: "Assistant Professor",
-      faculty: "Faculty of CS & IT",
+      faculty: "Department of Computer Science & Faculty of Information Technology",
     },
     {
       img: "/book-publications/managerial-lessons-from-the-ramayana.webp",
@@ -80,7 +81,7 @@ export default function Page() {
       title: "Reinventing Next-Gen Libraries Through Artificial Intelligence",
       author: "Prof. Dr. Mohammad Nasir",
       designation: "Professor cum University Librarian",
-      faculty: "Department of Library & Information Science",
+      faculty: "Head, Department of Library & Information Science",
     },
     {
       img: "https://cdn.kalingauniversity.ac.in/book-publications/banner(1).webp",
@@ -481,6 +482,10 @@ export default function Page() {
     },
   ];
 
+  // Clicking a poster opens it full size
+  const posters = books.map((book) => ({ src: book.img, alt: book.title }));
+  const lightbox = useImageLightbox(posters.length);
+
   const BookCard = ({ book }) => {
     const authors = book.author
       ? [book.author]
@@ -554,10 +559,18 @@ export default function Page() {
       <section className="container mx-auto px-4 md:px-6 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 max-w-7xl mx-auto">
           {books.map((book, index) => (
-            <PublicationCard key={index} data={book} />
+            <PublicationCard key={index} data={book} onImageClick={() => lightbox.open(index)} />
           ))}
         </div>
       </section>
+
+      <ImageLightbox
+        images={posters}
+        index={lightbox.index}
+        onClose={lightbox.close}
+        onPrev={lightbox.showPrev}
+        onNext={lightbox.showNext}
+      />
     </div>
   );
 }
